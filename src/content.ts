@@ -4398,47 +4398,12 @@ for ch in word:
         count[ch] = 1
 print(count)`,
           },
-          { type: 'h3', text: 'The shorter way with get()' },
-          {
-            type: 'p',
-            text: '`count.get(ch, 0)` gives `0` for a new letter, so one line does the whole job.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`word = "banana"
-count = {}
-for ch in word:
-    count[ch] = count.get(ch, 0) + 1
-print(count)`,
-          },
-          {
-            type: 'note',
-            tone: 'tip',
-            title: 'Think',
-            text: 'Walk through the loop for `"banana"` on paper. What is `count` after each letter?',
-          },
         ],
       },
       {
         id: 's9-counting-words',
         title: 'Counting words',
         blocks: [
-          {
-            type: 'p',
-            text: 'Use `split()` to get the words, then count them the same way.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`text = "the cat and the dog and the bird"
-words = text.split()
-count = {}
-for w in words:
-    count[w] = count.get(w, 0) + 1
-print(count)
-print(len(count))`,
-          },
           { type: 'h3', text: 'The most common word' },
           {
             type: 'code',
