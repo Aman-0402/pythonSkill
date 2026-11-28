@@ -267,7 +267,6 @@
   "What is printed?\n\nx, y = (3, 4)\nprint(x + y)": "Unpacking",
   "What happens here?\n\na, b = (1, 2, 3)": "The wrong count is an error",
   "What is printed?\n\na, b = 1, 2\na, b = b, a\nprint(a, b)": "Swap two variables",
-  "What type does min_max give back?\n\ndef min_max(nums):\n    return min(nums), max(nums)": "A function can return two values",
   "What is a set in Python?": "What is a set?",
   "Which of these is a set?": "What is a set?",
   "What is printed?\n\ns = {3, 1, 2, 3, 1}\nprint(len(s))": "Duplicates disappear",

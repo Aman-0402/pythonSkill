@@ -3587,28 +3587,6 @@ print(city)`,
 a, b = b, a
 print(a, b)`,
           },
-          { type: 'h3', text: 'Unpacking in a for loop' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`pairs = [(1, "one"), (2, "two")]
-for n, word in pairs:
-    print(n, word)`,
-          },
-          { type: 'h3', text: 'A function can return two values' },
-          {
-            type: 'p',
-            text: 'The two values come back as **one tuple**, so we can unpack them.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`def pair():
-    return 1, 2
-
-a, b = pair()
-print(a, b)`,
-          },
         ],
       },
       {
