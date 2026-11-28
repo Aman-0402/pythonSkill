@@ -45,7 +45,6 @@ programs/session-02/age_next_year.py  (session 2): uses input() and int()
 programs/session-04/check_age.py  (session 4): uses input() with if
 programs/session-05/password.py  (session 5): a while loop with input()
 programs/session-09/marks_manager.py  (session 9): the marks manager project
-programs/session-09/contact_book.py  (session 9): the contact book project
 programs/session-10/read_number.py  (session 10): a function that keeps asking until the input is valid
 programs/session-12/shapes.py  (session 12): your own module
 programs/session-12/main.py  (session 12): imports shapes.py from the same folder

@@ -4659,8 +4659,8 @@ print(len(d))`,
   },
   {
     slug: 'revision-and-mini-project',
-    title: 'Revision and Mini Project',
-    summary: 'Revise sessions 1 to 8, then build a student marks manager and a contact book step by step.',
+    title: 'Mini Project: Marks Manager',
+    summary: 'Build a student marks manager step by step, using everything learned in sessions 1 to 8.',
     tag: 'Project',
     hero: {
       file: 'marks_manager.py',
@@ -4674,734 +4674,319 @@ print(len(d))`,
         blocks: [
           {
             type: 'p',
-            text: 'Today has **two parts**. First a quick **revision** of everything so far. Then a **mini project**, built one small step at a time, using only what we have learned.',
+            text: 'Today we build **one project**, a **Student Marks Manager**, step by step. We use only what we have learned so far.',
           },
           {
-            type: 'ol',
+            type: 'ul',
             items: [
-              '**Revise** sessions 1 to 8 with short examples.',
-              '**Project 1:** a student marks manager.',
-              '**Project 2:** a contact book.',
-              'Practice and homework.',
+              'Save the marks of students',
+              'Show a report with **average** and **Pass / Fail**',
+              'Find the **topper**',
+              'Take **commands** from the user',
             ],
           },
-          {
-            type: 'note',
-            tone: 'tip',
-            title: 'Remember',
-            text: 'A program is built **in small steps**. Make each step work and print the result before you start the next one.',
-          },
-        ],
-      },
-      {
-        id: 's10-revision-map',
-        title: 'What we learned',
-        blocks: [
+          { type: 'h3', text: 'What we will use' },
           {
             type: 'table',
-            head: ['Session', 'Topic', 'The big idea'],
+            head: ['We learned', 'In the project'],
             rows: [
-              ['1', 'Introduction and setup', '`print()`, running a `.py` file'],
-              ['2', 'Variables and data types', '`int`, `float`, `str`, `bool`, `input()`, casting'],
-              ['3', 'Strings and operators', 'indexing, slicing, methods, f-strings, comparison and logical operators'],
-              ['4', 'Conditional statements', '`if`, `elif`, `else`, nested conditions'],
-              ['5', 'Loops', '`for`, `while`, `range()`, `break`, `continue`'],
-              ['6', 'Lists', 'indexing, slicing, methods, loops over lists'],
-              ['7', 'Tuples and sets', 'immutability, unpacking, set operations'],
-              ['8', 'Dictionaries', 'key-value pairs, nested data, counting'],
+              ['variables and strings', 'names and messages'],
+              ['`if` / `else`', 'pass or fail'],
+              ['loops', 'go through all students'],
+              ['list', 'the marks of one student'],
+              ['tuple', 'the fixed subject names'],
+              ['set', 'names without repeats'],
+              ['dictionary', 'name and marks together'],
             ],
           },
         ],
       },
       {
-        id: 's10-rev-basics',
-        title: 'Revision: variables and strings',
+        id: 's10-step1',
+        title: 'Step 1: one student',
         blocks: [
+          {
+            type: 'p',
+            text: 'Start small: **one name** and **one list** of marks.',
+          },
           {
             type: 'code',
             runnable: true,
             code: raw`name = "Aman"
-age = 20
-height = 5.9
-student = True
-print(type(name), type(age), type(height), type(student))
-print(int("42") + 1, str(7) + "8", float("2.5"))`,
+scores = [90, 80, 85]
+print(name, scores)`,
+          },
+          { type: 'h3', text: 'Total and average' },
+          {
+            type: 'code',
+            runnable: true,
+            code: raw`name = "Aman"
+scores = [90, 80, 85]
+total = sum(scores)
+average = total / len(scores)
+print(total)
+print(average)`,
+          },
+          { type: 'h3', text: 'A neat message' },
+          {
+            type: 'p',
+            text: 'An **f-string** puts the values inside the text.',
           },
           {
             type: 'code',
             runnable: true,
-            code: raw`word = "Python Programming"
-print(word[0], word[-1], word[:6], word[::-1])
-print(word.upper(), word.lower(), word.replace("P", "J"))
-print(len(word), word.count("o"), word.split())
-name = "Aman"
-marks = 86.456
-print(f"{name} scored {marks:.1f}")`,
+            code: raw`name = "Aman"
+average = 85.0
+print(f"{name} has an average of {average:.1f}")`,
           },
-          {
-            type: 'note',
-            tone: 'tip',
-            title: 'Ask',
-            text: 'What type is `input()` always? What do you do to do maths on it?',
-          },
-        ],
-      },
-      {
-        id: 's10-rev-conditions',
-        title: 'Revision: conditions and loops',
-        blocks: [
+          { type: 'h3', text: 'Pass or fail' },
           {
             type: 'code',
             runnable: true,
-            code: raw`marks = 72
-if marks >= 90:
-    grade = "A"
-elif marks >= 70:
-    grade = "B"
-elif marks >= 50:
-    grade = "C"
+            code: raw`average = 85.0
+if average >= 40:
+    print("Pass")
 else:
-    grade = "F"
-print(grade)
-print(marks > 50 and marks < 80, not marks > 50)`,
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`for i in range(1, 6):
-    if i == 4:
-        continue
-    print(i, end=" ")
-print()
-
-n = 5
-total = 0
-while n > 0:
-    total += n
-    n -= 1
-print(total)`,
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`for row in range(1, 5):
-    print("*" * row)`,
+    print("Fail")`,
           },
         ],
       },
       {
-        id: 's10-rev-collections',
-        title: 'Revision: the four collections',
-        blocks: [
-          {
-            type: 'table',
-            head: ['', 'List', 'Tuple', 'Set', 'Dictionary'],
-            rows: [
-              ['Brackets', '`[ ]`', '`( )`', '`{ }`', '`{k: v}`'],
-              ['Find by', 'index', 'index', 'membership', '**key**'],
-              ['Duplicates', 'allowed', 'allowed', '**removed**', 'keys **unique**'],
-              ['Can change', '**Yes**', '**No**', '**Yes**', '**Yes**'],
-            ],
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`nums = [4, 8, 2, 8, 6]
-nums.append(10)
-nums.sort()
-print(nums, nums[-1], nums[1:3])
-
-point = (3, 4)
-x, y = point
-print(x, y)
-
-print(set(nums))
-print({1, 2, 3} & {2, 3, 4})
-
-marks = {"maths": 90, "science": 85}
-marks["english"] = 78
-print(marks.get("hindi", 0), sum(marks.values()))`,
-          },
-        ],
-      },
-      {
-        id: 's10-rev-output',
-        title: 'Revision: find the output',
-        blocks: [
-          {
-            type: 'code',
-            label: 'Work out the output first, then press Run to check',
-            runnable: true,
-            code: raw`a = [1, 2, 3]
-b = a
-b.append(4)
-print(a)
-t = (1, 2, 3)
-x, *y = t
-print(y)
-s = {1, 2, 2, 3}
-print(len(s))
-d = {"a": 1}
-d["b"] = d.get("b", 0) + 5
-print(d)`,
-          },
-          {
-            type: 'code',
-            label: 'Work out the output first, then press Run to check',
-            runnable: true,
-            code: raw`text = "to be or not to be"
-count = {}
-for w in text.split():
-    count[w] = count.get(w, 0) + 1
-print(count)
-print(max(count, key=count.get))`,
-          },
-        ],
-      },
-      {
-        id: 's10-project-intro',
-        title: 'Project 1: student marks manager',
+        id: 's10-step2',
+        title: 'Step 2: subject names',
         blocks: [
           {
             type: 'p',
-            text: 'We will build a small program that **stores the marks of students** and shows a **report**, the **topper** and the **ranking**.',
-          },
-          { type: 'h3', text: 'What it must do' },
-          {
-            type: 'ul',
-            items: [
-              '**Add** a student with some marks, or add more marks later.',
-              'Show a **report**: total, average and grade for each student.',
-              'Show the **topper** and the **class average**.',
-              'Show the **ranking** from best to worst.',
-              '**Remove** a student.',
-            ],
-          },
-          { type: 'h3', text: 'Choosing the data' },
-          {
-            type: 'p',
-            text: 'One **dictionary**: the **key** is the student name and the **value** is a **list of marks**.',
+            text: 'The subjects never change, so we keep them in a **tuple**.',
           },
           {
             type: 'code',
             runnable: true,
-            code: raw`students = {
-    "Aman": [90, 80, 70],
-    "Ankit": [85, 95, 88],
-}
-print(students["Ankit"])
-print(students["Ankit"][0])`,
+            code: raw`subjects = ("Maths", "Science", "English")
+for subject in subjects:
+    print(subject)`,
           },
+          { type: 'h3', text: 'Subject with its marks' },
           {
-            type: 'note',
-            tone: 'tip',
-            title: 'Ask',
-            text: 'Why a dictionary and not a list of lists? Think about how we find one student.',
+            type: 'code',
+            runnable: true,
+            code: raw`subjects = ("Maths", "Science", "English")
+scores = [90, 80, 85]
+for i in range(len(subjects)):
+    print(subjects[i], scores[i])`,
           },
         ],
       },
       {
-        id: 's10-p1-add',
-        title: 'Step 1: adding students and marks',
+        id: 's10-step3',
+        title: 'Step 3: many students',
         blocks: [
           {
             type: 'p',
-            text: '`setdefault(name, [])` creates an **empty list** for a new student and leaves an old one alone, so one line works for **both**.',
+            text: 'A **dictionary** keeps each name with its list of marks.',
           },
           {
             type: 'code',
             runnable: true,
-            code: raw`students = {}
-students.setdefault("Aman", []).extend([90, 80, 70])
-students.setdefault("Ankit", []).extend([85, 95, 88])
-students.setdefault("Aman", []).append(100)
-print(students)`,
+            code: raw`marks = {"Aman": [90, 80, 85], "Riya": [70, 95, 88], "Kabir": [35, 30, 42]}
+print(marks["Aman"])`,
+          },
+          { type: 'h3', text: 'Add a new student' },
+          {
+            type: 'code',
+            runnable: true,
+            code: raw`marks = {}
+marks["Aman"] = [90, 80, 85]
+marks["Riya"] = [70, 95, 88]
+print(marks)
+print(len(marks))`,
+          },
+          { type: 'h3', text: 'Do not add twice' },
+          {
+            type: 'code',
+            runnable: true,
+            code: raw`marks = {"Aman": [90, 80, 85]}
+name = "Aman"
+if name in marks:
+    print(name, "is already saved")
+else:
+    marks[name] = [60, 60, 60]`,
+          },
+          { type: 'h3', text: 'Clean the name' },
+          {
+            type: 'p',
+            text: '`strip()` removes spaces and `title()` fixes the capital letter.',
+          },
+          {
+            type: 'code',
+            runnable: true,
+            code: raw`name = "  aMAN "
+name = name.strip().title()
+print(name)`,
           },
         ],
       },
       {
-        id: 's10-p1-report',
-        title: 'Step 2: the report',
+        id: 's10-step4',
+        title: 'Step 4: the report',
         blocks: [
           {
             type: 'p',
-            text: 'Loop through `items()`, work out the **total**, the **average** and the **grade**, and print one neat row for each student.',
+            text: 'Loop over the dictionary to see **every student**.',
           },
           {
             type: 'code',
             runnable: true,
-            code: raw`students = {
-    "Aman": [90, 80, 70],
-    "Ankit": [85, 95, 88],
-    "Kabir": [60, 55, 72],
-}
-
-print(f"{'Name':<8}{'Total':>6}{'Average':>9}  Grade")
-for name, marks in students.items():
-    total = sum(marks)
-    avg = total / len(marks)
-    if avg >= 85:
-        grade = "A"
-    elif avg >= 70:
-        grade = "B"
-    elif avg >= 50:
-        grade = "C"
-    else:
-        grade = "F"
-    print(f"{name:<8}{total:>6}{avg:>9.1f}  {grade}")`,
+            code: raw`marks = {"Aman": [90, 80, 85], "Riya": [70, 95, 88], "Kabir": [35, 30, 42]}
+for name, scores in marks.items():
+    print(name, scores)`,
           },
+          { type: 'h3', text: 'Add the average' },
           {
-            type: 'note',
-            tone: 'tip',
-            title: 'Note',
-            text: '`:<8` pads to 8 characters on the left, `:>6` on the right, and `:.1f` keeps one decimal.',
+            type: 'code',
+            runnable: true,
+            code: raw`marks = {"Aman": [90, 80, 85], "Riya": [70, 95, 88], "Kabir": [35, 30, 42]}
+for name, scores in marks.items():
+    average = sum(scores) / len(scores)
+    print(f"{name}: {average:.1f}")`,
+          },
+          { type: 'h3', text: 'Add pass or fail' },
+          {
+            type: 'code',
+            runnable: true,
+            code: raw`marks = {"Aman": [90, 80, 85], "Riya": [70, 95, 88], "Kabir": [35, 30, 42]}
+for name, scores in marks.items():
+    average = sum(scores) / len(scores)
+    result = "Pass" if average >= 40 else "Fail"
+    print(f"{name}: {average:.1f} {result}")`,
           },
         ],
       },
       {
-        id: 's10-p1-topper',
-        title: 'Step 3: topper and ranking',
+        id: 's10-step5',
+        title: 'Step 5: the topper',
         blocks: [
           {
             type: 'p',
-            text: 'First make a dictionary of **averages**, then use `max()` and `sorted()` with `key=averages.get`.',
+            text: 'Remember the **best total seen so far** and replace it when a bigger one comes.',
           },
           {
             type: 'code',
             runnable: true,
-            code: raw`students = {
-    "Aman": [90, 80, 70],
-    "Ankit": [85, 95, 88],
-    "Kabir": [60, 55, 72],
-}
-
-averages = {name: sum(m) / len(m) for name, m in students.items()}
-
-topper = max(averages, key=averages.get)
-print("Topper:", topper, round(averages[topper], 1))
-
-class_avg = sum(averages.values()) / len(averages)
-print("Class average:", round(class_avg, 1))
-
-print("Ranking:")
-ranked = sorted(averages, key=averages.get, reverse=True)
-for rank, name in enumerate(ranked, start=1):
-    print(rank, name, round(averages[name], 1))`,
+            code: raw`marks = {"Aman": [90, 80, 85], "Riya": [70, 95, 88], "Kabir": [35, 30, 42]}
+best_name = ""
+best = -1
+for name, scores in marks.items():
+    if sum(scores) > best:
+        best = sum(scores)
+        best_name = name
+print("Topper:", best_name, best)`,
+          },
+          { type: 'h3', text: 'Who passed?' },
+          {
+            type: 'p',
+            text: 'We collect the passed names in a **set**.',
           },
           {
-            type: 'note',
-            tone: 'tip',
-            title: 'Ask',
-            text: 'What does `reverse=True` do? What would the ranking be without it?',
+            type: 'code',
+            runnable: true,
+            code: raw`marks = {"Aman": [90, 80, 85], "Riya": [70, 95, 88], "Kabir": [35, 30, 42]}
+passed = set()
+for name, scores in marks.items():
+    if sum(scores) / len(scores) >= 40:
+        passed.add(name)
+print(sorted(passed))`,
           },
         ],
       },
       {
-        id: 's10-p1-menu',
-        title: 'Step 4: commands in a loop',
+        id: 's10-step6',
+        title: 'Step 6: commands',
         blocks: [
           {
             type: 'p',
-            text: 'A real program keeps **asking** for commands inside a loop. Here the commands are in a **list** so you can run it in the browser. Next we replace the list with `input()`.',
+            text: 'The program should **obey commands**. First we test with a list of commands.',
           },
           {
             type: 'code',
-            label: 'marks_manager.py (simulated commands)',
             runnable: true,
-            code: raw`students = {}
-commands = [
-    "add Aman 90 80 70",
-    "add Ankit 85 95 88",
-    "add Aman 100",
-    "report",
-    "topper",
-    "remove Ankit",
-    "remove Zed",
-    "report",
-    "dance",
-    "quit",
-]
+            code: raw`marks = {}
+commands = ["add", "report", "hello", "quit"]
 
 for command in commands:
-    print(">", command)
-    parts = command.split()
-    action = parts[0]
-
-    if action == "add":
-        name = parts[1]
-        marks = [int(x) for x in parts[2:]]
-        students.setdefault(name, []).extend(marks)
-        print("Added marks for", name, marks)
-    elif action == "report":
-        for name, marks in students.items():
-            print(name, sum(marks), round(sum(marks) / len(marks), 1))
-    elif action == "topper":
-        best = max(students, key=lambda n: sum(students[n]) / len(students[n]))
-        print("Topper:", best)
-    elif action == "remove":
-        name = parts[1]
-        if name in students:
-            del students[name]
-            print("Removed", name)
-        else:
-            print("No such student")
-    elif action == "quit":
+    if command == "add":
+        marks["Aman"] = [90, 80, 85]
+        print("Added Aman")
+    elif command == "report":
+        print(marks)
+    elif command == "quit":
         print("Bye")
         break
     else:
-        print("Unknown command")`,
+        print("Unknown command:", command)`,
+          },
+          { type: 'h3', text: 'Ask the user' },
+          {
+            type: 'p',
+            text: '`input()` reads a command and `while True` repeats until the user types `quit`.',
           },
           {
-            type: 'ul',
-            items: [
-              '`split()` breaks a command into **words**; the first word is the **action**.',
-              '`int(x)` turns each mark from text into a number.',
-              '`break` ends the loop on `quit`; the last `else` catches **unknown** commands.',
-            ],
+            type: 'code',
+            label: 'Run this on your computer',
+            code: raw`while True:
+    command = input("add / report / quit: ").strip().lower()
+    if command == "quit":
+        print("Bye")
+        break
+    print("You typed", command)`,
           },
         ],
       },
       {
-        id: 's10-p1-full',
-        title: 'The full program with input()',
+        id: 's10-full',
+        title: 'The full program',
         blocks: [
           {
             type: 'p',
-            text: 'This is the **complete marks manager**. Save it as `marks_manager.py` and run it on your computer, because it waits for you to **type**.',
+            text: 'All the steps together. Save it as `marks_manager.py` and run it.',
           },
           {
             type: 'code',
             label: 'marks_manager.py (run on your computer)',
-            code: raw`students = {}
+            code: raw`marks = {}
 
 while True:
-    print()
-    print("1 Add student   2 Add marks   3 Report")
-    print("4 Topper        5 Remove      6 Quit")
-    choice = input("Choose: ")
+    command = input("add / report / topper / quit: ").strip().lower()
 
-    if choice == "1":
-        name = input("Name: ")
-        if name in students:
-            print("Already there")
-        else:
-            students[name] = []
-            print("Added", name)
-
-    elif choice == "2":
-        name = input("Name: ")
-        if name not in students:
-            print("No such student")
-        else:
-            mark = int(input("Mark: "))
-            students[name].append(mark)
-
-    elif choice == "3":
-        if not students:
-            print("No students yet")
-        for name, marks in students.items():
-            if marks:
-                avg = sum(marks) / len(marks)
-                print(f"{name:<8}{sum(marks):>6}{avg:>9.1f}")
-            else:
-                print(f"{name:<8}   no marks")
-
-    elif choice == "4":
-        with_marks = {n: sum(m) / len(m) for n, m in students.items() if m}
-        if with_marks:
-            best = max(with_marks, key=with_marks.get)
-            print("Topper:", best, round(with_marks[best], 1))
-        else:
-            print("No marks yet")
-
-    elif choice == "5":
-        name = input("Name: ")
-        if students.pop(name, None) is None:
-            print("No such student")
-        else:
-            print("Removed", name)
-
-    elif choice == "6":
-        print("Bye")
-        break
-
-    else:
-        print("Please type 1 to 6")`,
-          },
-          {
-            type: 'note',
-            tone: 'warn',
-            title: 'Careful',
-            text: '`int(input())` crashes if the user types a **word**. Next class we make the program safer with **functions**; for now, type numbers.',
-          },
-        ],
-      },
-      {
-        id: 's10-project2-intro',
-        title: 'Project 2: contact book',
-        blocks: [
-          {
-            type: 'p',
-            text: 'A contact book stores **people and their details**. It uses a **nested dictionary**: the key is the name and the value is another dictionary with the **phone** and the **email**.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`contacts = {
-    "Aman": {"phone": "9876543210", "email": "aman@mail.com"},
-    "Ankit": {"phone": "9123456780", "email": "riya@mail.com"},
-}
-print(contacts["Ankit"]["phone"])
-for name, info in contacts.items():
-    print(name, info["phone"], info["email"])`,
-          },
-          { type: 'h3', text: 'What it must do' },
-          {
-            type: 'ul',
-            items: [
-              '**Add** a contact and **update** a detail.',
-              '**Search** by name, even a part of the name.',
-              '**Delete** a contact.',
-              '**List** all contacts in alphabetical order.',
-            ],
-          },
-        ],
-      },
-      {
-        id: 's10-p2-steps',
-        title: 'Contact book: search, update and delete',
-        blocks: [
-          { type: 'h3', text: 'Searching part of a name' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`contacts = {
-    "Aman": {"phone": "9876543210", "email": "aman@mail.com"},
-    "Amit": {"phone": "9000000001", "email": "amit@mail.com"},
-    "Ankit": {"phone": "9123456780", "email": "riya@mail.com"},
-}
-text = "am"
-found = [n for n in contacts if text.lower() in n.lower()]
-print(found)`,
-          },
-          { type: 'h3', text: 'Updating and deleting' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`contacts = {"Aman": {"phone": "9876543210", "email": "aman@mail.com"}}
-contacts["Aman"]["phone"] = "9000000000"
-contacts["Ankit"] = {"phone": "9123456780", "email": "riya@mail.com"}
-del contacts["Ankit"]
-print(contacts)`,
-          },
-          { type: 'h3', text: 'Listing in order' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`contacts = {
-    "Ankit": {"phone": "9123456780"},
-    "Aman": {"phone": "9876543210"},
-    "Kabir": {"phone": "9000000002"},
-}
-for name in sorted(contacts):
-    print(name, contacts[name]["phone"])`,
-          },
-        ],
-      },
-      {
-        id: 's10-p2-menu',
-        title: 'Contact book: commands in a loop',
-        blocks: [
-          {
-            type: 'code',
-            label: 'contact_book.py (simulated commands)',
-            runnable: true,
-            code: raw`contacts = {}
-commands = [
-    "add Aman 9876543210 aman@mail.com",
-    "add Ankit 9123456780 riya@mail.com",
-    "add Amit 9000000001 amit@mail.com",
-    "search am",
-    "update Aman phone 9000000000",
-    "list",
-    "delete Ankit",
-    "delete Zed",
-    "list",
-    "quit",
-]
-
-for command in commands:
-    print(">", command)
-    parts = command.split()
-    action = parts[0]
-
-    if action == "add":
-        contacts[parts[1]] = {"phone": parts[2], "email": parts[3]}
-        print("Saved", parts[1])
-    elif action == "search":
-        found = [n for n in contacts if parts[1].lower() in n.lower()]
-        print(sorted(found) if found else "Nothing found")
-    elif action == "update":
-        name, field, value = parts[1], parts[2], parts[3]
-        if name in contacts and field in contacts[name]:
-            contacts[name][field] = value
-            print("Updated", name)
-        else:
-            print("Cannot update")
-    elif action == "delete":
-        if contacts.pop(parts[1], None) is None:
-            print("No such contact")
-        else:
-            print("Deleted", parts[1])
-    elif action == "list":
-        for name in sorted(contacts):
-            info = contacts[name]
-            print(f"{name:<8}{info['phone']:<12}{info['email']}")
-    elif action == "quit":
-        print("Bye")
-        break`,
-          },
-        ],
-      },
-      {
-        id: 's10-p2-full',
-        title: 'Contact book: the full program',
-        blocks: [
-          {
-            type: 'code',
-            label: 'contact_book.py (run on your computer)',
-            code: raw`contacts = {}
-
-while True:
-    print()
-    print("1 Add   2 Search   3 Update")
-    print("4 Delete   5 List   6 Quit")
-    choice = input("Choose: ")
-
-    if choice == "1":
-        name = input("Name: ")
-        phone = input("Phone: ")
-        email = input("Email: ")
-        contacts[name] = {"phone": phone, "email": email}
+    if command == "add":
+        name = input("Student name: ").strip().title()
+        scores = []
+        for subject in ("Maths", "Science", "English"):
+            score = int(input(subject + " marks: "))
+            scores.append(score)
+        marks[name] = scores
         print("Saved", name)
-
-    elif choice == "2":
-        text = input("Search for: ").lower()
-        found = [n for n in contacts if text in n.lower()]
-        if found:
-            for n in sorted(found):
-                print(n, contacts[n]["phone"], contacts[n]["email"])
+    elif command == "report":
+        for name, scores in marks.items():
+            average = sum(scores) / len(scores)
+            result = "Pass" if average >= 40 else "Fail"
+            print(f"{name}: {scores} average {average:.1f} {result}")
+    elif command == "topper":
+        best_name = ""
+        best = -1
+        for name, scores in marks.items():
+            if sum(scores) > best:
+                best = sum(scores)
+                best_name = name
+        if marks:
+            print("Topper:", best_name, best)
         else:
-            print("Nothing found")
-
-    elif choice == "3":
-        name = input("Name: ")
-        if name in contacts:
-            field = input("phone or email: ")
-            if field in contacts[name]:
-                contacts[name][field] = input("New value: ")
-                print("Updated")
-            else:
-                print("Type phone or email")
-        else:
-            print("No such contact")
-
-    elif choice == "4":
-        name = input("Name: ")
-        if contacts.pop(name, None) is None:
-            print("No such contact")
-        else:
-            print("Deleted", name)
-
-    elif choice == "5":
-        if not contacts:
-            print("No contacts yet")
-        for name in sorted(contacts):
-            info = contacts[name]
-            print(f"{name:<8}{info['phone']:<12}{info['email']}")
-
-    elif choice == "6":
+            print("No students yet")
+    elif command == "quit":
         print("Bye")
         break
-
     else:
-        print("Please type 1 to 6")`,
-          },
-        ],
-      },
-      {
-        id: 's10-ideas',
-        title: 'Make it better',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Real programs grow. Try these **extensions** on your own:',
-          },
-          {
-            type: 'ul',
-            items: [
-              '**Marks manager:** give each student **several subjects** with a nested dictionary, and show the **highest mark** in each subject.',
-              '**Marks manager:** list the students who **failed** (average below 50).',
-              '**Contact book:** stop two contacts from having the **same phone number**.',
-              '**Contact book:** search by **phone number** as well as by name.',
-              '**Both:** save the data to a **file** so it is still there next time (we will learn files later).',
-            ],
-          },
-          {
-            type: 'note',
-            tone: 'tip',
-            title: 'Next class',
-            text: 'Functions: the same code can be **packed into named blocks** so the menu stays short and tidy.',
-          },
-        ],
-      },
-      {
-        id: 's10-practice',
-        title: 'Practice',
-        blocks: [
-          { type: 'h3', text: 'Revision questions' },
-          {
-            type: 'ol',
-            items: [
-              'Take a number from the user and say whether it is **even or odd**.',
-              'Print the **multiplication table** of a number using a loop.',
-              'Find the **largest and smallest** number in a list without using `max()` and `min()`.',
-              'Remove the **duplicates** from a list and print it sorted.',
-              'Count the **vowels** in a sentence using a dictionary.',
-            ],
-          },
-          { type: 'h3', text: 'Project questions' },
-          {
-            type: 'ol',
-            start: 6,
-            items: [
-              'In the marks manager, print the **grade** of every student next to their name.',
-              'Add a **"best"** command that prints the highest single mark and who got it.',
-              'In the contact book, add a **"count"** command that prints how many contacts there are.',
-              'In the contact book, make **search** work on the email as well.',
-            ],
-          },
-          { type: 'h3', text: 'Find the output' },
-          {
-            type: 'code',
-            label: 'Work out the output first, then press Run to check',
-            runnable: true,
-            code: raw`students = {"Aman": [90, 80], "Ankit": [70]}
-students.setdefault("Kabir", []).append(60)
-students["Ankit"].extend([80, 90])
-print(len(students))
-print(sum(students["Ankit"]))
-print(sorted(students))
-print("Zed" in students)`,
-          },
-          { type: 'h3', text: 'Try the best-mark question' },
-          {
-            type: 'code',
-            label: 'Your turn: print the highest mark of each student, then press Run',
-            runnable: true,
-            code: raw`students = {"Aman": [90, 80], "Ankit": [70, 85, 95], "Kabir": [60]}
-# print each name with the highest mark
-`,
+        print("Unknown command")`,
           },
         ],
       },
@@ -5412,10 +4997,11 @@ print("Zed" in students)`,
           {
             type: 'ul',
             items: [
-              'Finish **one of the two projects** on your computer and run it with the `input()` menu.',
-              'Add **one extension** from the "Make it better" list.',
-              'Write a **small program of your own** that uses a dictionary, a list and a loop (for example a shopping list or a quiz score).',
-              'Revise sessions **1 to 9** using the revision table, and write down **three things** you still find hard.',
+              'Add a command **search** that shows one student',
+              'Add a command **delete** that removes a student',
+              'Refuse marks below 0 or above 100',
+              'Show the **lowest** scorer',
+              'Make your own **contact book** with a dictionary: add, search, delete, list',
             ],
           },
           {

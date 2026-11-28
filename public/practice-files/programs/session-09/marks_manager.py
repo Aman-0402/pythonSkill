@@ -1,41 +1,33 @@
-students = {}
-commands = [
-    "add Aman 90 80 70",
-    "add Ankit 85 95 88",
-    "add Aman 100",
-    "report",
-    "topper",
-    "remove Ankit",
-    "remove Zed",
-    "report",
-    "dance",
-    "quit",
-]
+marks = {}
 
-for command in commands:
-    print(">", command)
-    parts = command.split()
-    action = parts[0]
+while True:
+    command = input("add / report / topper / quit: ").strip().lower()
 
-    if action == "add":
-        name = parts[1]
-        marks = [int(x) for x in parts[2:]]
-        students.setdefault(name, []).extend(marks)
-        print("Added marks for", name, marks)
-    elif action == "report":
-        for name, marks in students.items():
-            print(name, sum(marks), round(sum(marks) / len(marks), 1))
-    elif action == "topper":
-        best = max(students, key=lambda n: sum(students[n]) / len(students[n]))
-        print("Topper:", best)
-    elif action == "remove":
-        name = parts[1]
-        if name in students:
-            del students[name]
-            print("Removed", name)
+    if command == "add":
+        name = input("Student name: ").strip().title()
+        scores = []
+        for subject in ("Maths", "Science", "English"):
+            score = int(input(subject + " marks: "))
+            scores.append(score)
+        marks[name] = scores
+        print("Saved", name)
+    elif command == "report":
+        for name, scores in marks.items():
+            average = sum(scores) / len(scores)
+            result = "Pass" if average >= 40 else "Fail"
+            print(f"{name}: {scores} average {average:.1f} {result}")
+    elif command == "topper":
+        best_name = ""
+        best = -1
+        for name, scores in marks.items():
+            if sum(scores) > best:
+                best = sum(scores)
+                best_name = name
+        if marks:
+            print("Topper:", best_name, best)
         else:
-            print("No such student")
-    elif action == "quit":
+            print("No students yet")
+    elif command == "quit":
         print("Bye")
         break
     else:

@@ -1,6 +1,6 @@
 {
  "zip": "python-practice-files.zip",
- "zipBytes": 28721,
+ "zipBytes": 28020,
  "files": [
   {
    "group": "Pandas",
@@ -259,14 +259,7 @@
    "path": "programs/session-09/marks_manager.py",
    "sessions": "9",
    "what": "the marks manager project",
-   "bytes": 1085
-  },
-  {
-   "group": "Programs",
-   "path": "programs/session-09/contact_book.py",
-   "sessions": "9",
-   "what": "the contact book project",
-   "bytes": 1330
+   "bytes": 1081
   },
   {
    "group": "Programs",

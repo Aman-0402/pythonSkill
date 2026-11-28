@@ -175,7 +175,6 @@ for path, session, label, nth, what in programs:
     add('Programs', f'programs/{path}', str(session), what)
 for path, session, label, what in [
     ('session-09/marks_manager.py', 9, 'marks_manager.py', 'the marks manager project'),
-    ('session-09/contact_book.py', 9, 'contact_book.py', 'the contact book project'),
     ('session-10/read_number.py', 10, 'read_number.py', 'a function that keeps asking until the input is valid'),
     ('session-12/shapes.py', 12, 'File 1: shapes.py', 'your own module'),
     ('session-12/main.py', 12, 'File 2: main.py', 'imports shapes.py from the same folder'),
