@@ -469,21 +469,6 @@ prnt("Hi")`,
     hero: { file: 'variables.py', lines: ['name = "Aman"', 'print(name)'], output: 'Aman' },
     sections: [
       {
-        id: 's2-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'What did we run last class?',
-              'What does `print()` do?',
-              'What is the difference between a comment and a statement?',
-            ],
-          },
-        ],
-      },
-      {
         id: 's2-what-is-a-variable',
         title: 'What is a variable?',
         blocks: [
@@ -850,21 +835,6 @@ print(a, b)`,
     summary: 'Work with text using indexing, slicing, string methods and f-strings, then compare values with operators.',
     hero: { file: 'strings.py', lines: ['text = "Python"', 'print(text[0:2])'], output: 'Py' },
     sections: [
-      {
-        id: 's3-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'What does `input()` always return?',
-              'What is the output of `int("5") + 5`?',
-              'What is the difference between `/` and `//`?',
-            ],
-          },
-        ],
-      },
       {
         id: 's3-what-is-a-string',
         title: 'What is a string?',
@@ -1500,21 +1470,6 @@ print(len(name))`,
     },
     sections: [
       {
-        id: 's4-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'What is the difference between `=` and `==`?',
-              'What is the output of `"Apple" == "apple"`?',
-              'What does `age > 18 and marks > 75` give when both parts are True?',
-            ],
-          },
-        ],
-      },
-      {
         id: 's4-why-conditions',
         title: 'Why do we need conditions?',
         blocks: [
@@ -2051,21 +2006,6 @@ else:
     },
     sections: [
       {
-        id: 's5-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'What is the difference between `if` and `elif`?',
-              'What is the output of `print(10 > 5 and 3 > 8)`?',
-              'Why does indentation matter in Python?',
-            ],
-          },
-        ],
-      },
-      {
         id: 's5-why-loops',
         title: 'Why do we need loops?',
         blocks: [
@@ -2584,24 +2524,6 @@ print(total)`,
       output: '[1, 2, 3]',
     },
     sections: [
-      {
-        id: 's7-recap',
-        title: 'Recap',
-        blocks: [
-          {
-            type: 'p',
-            text: '**Ask the class:**',
-          },
-          {
-            type: 'ul',
-            items: [
-              'What does `break` do inside a loop?',
-              'Which numbers does `range(2, 10, 3)` give?',
-              'How does a `for` loop take items from a string?',
-            ],
-          },
-        ],
-      },
       {
         id: 's7-what-is-a-list',
         title: 'What is a list?',
@@ -3421,21 +3343,6 @@ print(len(nums))`,
     },
     sections: [
       {
-        id: 's8-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'What does `nums[::-1]` do to a list?',
-              'What is the difference between `append()` and `extend()`?',
-              'Can we change an item of a list? How?',
-            ],
-          },
-        ],
-      },
-      {
         id: 's8-what-is-a-tuple',
         title: 'What is a tuple?',
         blocks: [
@@ -4033,21 +3940,6 @@ print(len(set(word)))`,
       output: '90',
     },
     sections: [
-      {
-        id: 's9-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'Why can a tuple not be changed, but a list can?',
-              'How do you make an **empty set**?',
-              'What does `{1, 2, 3} & {2, 3, 4}` give?',
-            ],
-          },
-        ],
-      },
       {
         id: 's9-what-is-a-dictionary',
         title: 'What is a dictionary?',
@@ -4776,21 +4668,6 @@ print(len(d))`,
       output: '85.0',
     },
     sections: [
-      {
-        id: 's10-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'How do you count how many times each word appears?',
-              'What is the difference between `d[key]` and `d.get(key)`?',
-              'Which collection would you use for a phone book?',
-            ],
-          },
-        ],
-      },
       {
         id: 's10-plan',
         title: 'Today\'s plan',
@@ -5562,21 +5439,6 @@ print("Zed" in students)`,
     },
     sections: [
       {
-        id: 's11-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'In the marks manager, which code did we **repeat** for every command?',
-              'What does `max(d, key=d.get)` give?',
-              'Why did `int(input())` crash when the user typed a word?',
-            ],
-          },
-        ],
-      },
-      {
         id: 's11-what-is-a-function',
         title: 'What is a function?',
         blocks: [
@@ -6268,21 +6130,6 @@ print(evens([1, 2, 3, 4, 5, 6]))`,
     },
     sections: [
       {
-        id: 's12-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'What is the difference between a **parameter** and an **argument**?',
-              'What does a function with **no `return`** give back?',
-              'Can a function read a **global** variable? Can it change one?',
-            ],
-          },
-        ],
-      },
-      {
         id: 's12-defaults',
         title: 'Default arguments',
         blocks: [
@@ -6937,21 +6784,6 @@ print(sorted(nums, key=lambda n: -n))`,
       output: '12.0',
     },
     sections: [
-      {
-        id: 's13-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'What does `*args` collect, and what type is it?',
-              'What does `lambda n: n * n` do?',
-              'What is the difference between `map` and `filter`?',
-            ],
-          },
-        ],
-      },
       {
         id: 's13-what',
         title: 'What is a module?',
@@ -7743,21 +7575,6 @@ names = ["Aman", "Ankit", "Neha", "Rohit", "Sara"]
       output: 'Hello file',
     },
     sections: [
-      {
-        id: 's14-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'What is the difference between `import math` and `from math import sqrt`?',
-              'What does `random.randint(1, 6)` give?',
-              'Where do you type `pip install`?',
-            ],
-          },
-        ],
-      },
       {
         id: 's14-why',
         title: 'Why files?',
@@ -8559,21 +8376,6 @@ print(open("report.txt").read())`,
     },
     sections: [
       {
-        id: 's15-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'What is the difference between mode `"w"` and mode `"a"`?',
-              'Why do we use `with open(...)`?',
-              'What error do you get when you open a file that is not there?',
-            ],
-          },
-        ],
-      },
-      {
         id: 's15-what',
         title: 'What is an exception?',
         blocks: [
@@ -9313,21 +9115,6 @@ except ValueError as e:
       output: '[2 4 6]',
     },
     sections: [
-      {
-        id: 's16-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'What is the difference between `try`, `except`, `else` and `finally`?',
-              'What error does `int("abc")` cause?',
-              'How do you read a traceback: which line first?',
-            ],
-          },
-        ],
-      },
       {
         id: 's16-what',
         title: 'What is NumPy?',
@@ -10200,25 +9987,6 @@ a = np.arange(1, 11)
       output: '[ 3  4  8  9 14]',
     },
     sections: [
-      {
-        id: 's17-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'What does `a.shape` tell you for a table with 3 rows and 4 columns?',
-              'Is a NumPy slice a **copy** or a **view**?',
-              'What does `a[:, 1]` give for a 2D array?',
-            ],
-          },
-          {
-            type: 'p',
-            text: 'Today: do **maths** on whole arrays, **summarise** them, **reshape** and join them, and make **random** numbers.',
-          },
-        ],
-      },
       {
         id: 's17-vector',
         title: 'Vectorised maths',
@@ -11162,21 +10930,6 @@ rng = np.random.default_rng()
     },
     sections: [
       {
-        id: 's18-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'What does `axis=0` mean in `a.sum(axis=0)`?',
-              'What does `np.where(marks >= 50, "Pass", "Fail")` do?',
-              'What is broadcasting?',
-            ],
-          },
-        ],
-      },
-      {
         id: 's18-what',
         title: 'What is pandas?',
         blocks: [
@@ -12061,21 +11814,6 @@ df = pd.DataFrame({
       output: '    name    city  age  maths  science\n0   Aman   Delhi   20   85.0     78.0\n1  Ankit  Mumbai   22   90.0     88.0',
     },
     sections: [
-      {
-        id: 's19-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'What is the difference between a **Series** and a **DataFrame**?',
-              'What does `df.shape` give?',
-              'What is the difference between `loc` and `iloc`?',
-            ],
-          },
-        ],
-      },
       {
         id: 's19-why',
         title: 'Real data lives in files',
@@ -12963,21 +12701,6 @@ Neha,78,
     },
     sections: [
       {
-        id: 's20-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'How do you load a CSV file into a DataFrame?',
-              'What do `df.info()` and `df.describe()` tell you?',
-              'What does `df.isna().sum()` give?',
-            ],
-          },
-        ],
-      },
-      {
         id: 's20-data',
         title: 'The table we will use',
         blocks: [
@@ -13810,21 +13533,6 @@ df = pd.DataFrame({
     },
     sections: [
       {
-        id: 's21-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'How do you keep only the rows where `maths` is above 80?',
-              'What is the difference between `loc` and `iloc`?',
-              'What does `df.isna().sum()` tell you?',
-            ],
-          },
-        ],
-      },
-      {
         id: 's21-why',
         title: 'Why clean data?',
         blocks: [
@@ -14511,21 +14219,6 @@ df = pd.DataFrame({"First Name": ["Aman"], " Total Marks ": [85], "CITY": ["Delh
     },
     sections: [
       {
-        id: 's22-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'How do you fill missing values with the average?',
-              'Why should you clean the text before dropping duplicates?',
-              'How do you make a new column from two others?',
-            ],
-          },
-        ],
-      },
-      {
         id: 's22-idea',
         title: 'The idea: split, apply, combine',
         blocks: [
@@ -15122,21 +14815,6 @@ df = pd.DataFrame({
       output: '   id   name    city  maths\n2   3   Neha   Delhi     78\n0   1   Aman   Delhi     85\n1   2  Ankit  Mumbai     90',
     },
     sections: [
-      {
-        id: 's23-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'What does `df.groupby("city")["maths"].mean()` give?',
-              'What is the difference between `agg` and `transform`?',
-              'What does a `pivot_table` do?',
-            ],
-          },
-        ],
-      },
       {
         id: 's23-sort',
         title: 'sort_values',
@@ -15746,21 +15424,6 @@ df = pd.DataFrame({"amount": [500, 300, 150, 900]})
       output: '(a bar chart appears)',
     },
     sections: [
-      {
-        id: 's24-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'What does `merge(a, b, on="id", how="left")` do?',
-              'Why use `ignore_index=True` with `concat`?',
-              'How do you sort a table by marks, highest first?',
-            ],
-          },
-        ],
-      },
       {
         id: 's24-what',
         title: 'What is Matplotlib?',
@@ -16442,21 +16105,6 @@ marks = [35, 48, 52, 55, 61, 63, 66, 70, 72, 75, 78, 81, 85, 90, 94]
       output: '(a box plot and a heatmap appear)',
     },
     sections: [
-      {
-        id: 's25-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'Which Matplotlib chart shows how values are spread?',
-              'What do `plt.xlabel` and `plt.title` do?',
-              'What does `plt.savefig` do, and where must you call it?',
-            ],
-          },
-        ],
-      },
       {
         id: 's25-what',
         title: 'What is Seaborn?',
@@ -17184,21 +16832,6 @@ df = pd.DataFrame({
     },
     sections: [
       {
-        id: 's26-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'Name three things you check when you first load a file.',
-              'What does `groupby` + `agg` give you?',
-              'Which chart compares groups, and which shows how values are spread?',
-            ],
-          },
-        ],
-      },
-      {
         id: 's26-what',
         title: 'What is EDA?',
         blocks: [
@@ -17715,21 +17348,6 @@ df["city"] = df["city"].str.strip().str.title()
     },
     sections: [
       {
-        id: 's27-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'What are the eight steps of EDA?',
-              'Why look at the median as well as the mean?',
-              'Which problems did we find in the orders data?',
-            ],
-          },
-        ],
-      },
-      {
         id: 's27-what',
         title: 'What is a capstone?',
         blocks: [
@@ -18240,21 +17858,6 @@ df = pd.DataFrame({"name": ["Aman", "Neha", "Rohit", "Priya"], "marks": [45, 70,
     },
     sections: [
       {
-        id: 's28-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'Why do we clean data inside one function?',
-              'What does `assert` do?',
-              'Which five questions did we write for the shop project?',
-            ],
-          },
-        ],
-      },
-      {
         id: 's28-plan',
         title: 'From question to answer',
         blocks: [
@@ -18717,21 +18320,6 @@ orders = clean_orders(make_orders())
       output: 'report.xlsx written: 2 sheets',
     },
     sections: [
-      {
-        id: 's29-recap',
-        title: 'Recap',
-        blocks: [
-          { type: 'p', text: '**Ask the class:**' },
-          {
-            type: 'ul',
-            items: [
-              'What are the three parts of a good insight?',
-              'Why print numbers with f-strings instead of typing them?',
-              'What should the "limits" paragraph of a report say?',
-            ],
-          },
-        ],
-      },
       {
         id: 's29-why',
         title: 'Analysis nobody can read is wasted',
