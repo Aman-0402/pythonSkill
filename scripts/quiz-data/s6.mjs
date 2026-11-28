@@ -135,27 +135,6 @@ b.append(4)
 print(a)`],
   [`Which line makes a real copy of the list a?`, `a.copy()`, [`b = a`, `a == a`, `len(a)`], `a[:] also makes a copy.`],
   [`Which loop goes through every item of a list called fruits?`, `for fruit in fruits:`, [`for fruit of fruits`, `for (fruit in fruits)`, `loop fruit in fruits:`], `The loop variable takes one item at a time.`],
-  [`What is printed?
-
-squares = []
-for n in range(1, 6):
-    squares.append(n * n)
-print(squares)`, `[1, 4, 9, 16, 25]`, [`[1, 2, 3, 4, 5]`, `[0, 1, 4, 9, 16]`, `[2, 4, 6, 8, 10]`], `Start with an empty list, then append inside the loop.`, `squares = []
-for n in range(1, 6):
-    squares.append(n * n)
-print(squares)`],
-  [`What is evens after this loop?
-
-nums = [4, 7, 10, 3, 8]
-evens = []
-for n in nums:
-    if n % 2 == 0:
-        evens.append(n)`, `[4, 10, 8]`, [`[7, 3]`, `[4, 7, 10, 3, 8]`, `[10, 8]`], `Only items with n % 2 == 0 are appended.`, `nums = [4, 7, 10, 3, 8]
-evens = []
-for n in nums:
-    if n % 2 == 0:
-        evens.append(n)
-print(evens)`],
   [`What does [n * n for n in range(1, 6)] give?`, `[1, 4, 9, 16, 25]`, [`[1, 2, 3, 4, 5]`, `[2, 4, 6, 8, 10]`, `An error`], `This is a list comprehension, a one-line way to build a list.`, `print([n * n for n in range(1, 6)])`],
   [`What does matrix[1][2] give?
 

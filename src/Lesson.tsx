@@ -130,7 +130,7 @@ const QUIZ_SIZE = 3 // questions on each quiz slide
 
 function withQuizzes(bands: Band[]): Band[] {
   const count = Math.min(4, Math.max(1, Math.round(bands.length / 8)))
-  const first = 2
+  const first = 4 // far enough in for three questions to have been taught
   const zone = Math.floor((bands.length - 1 - first) / count)
   if (zone < 1) return bands
   const out = [...bands]
@@ -291,7 +291,7 @@ function Slides({ lesson }: { lesson: LessonData }) {
               <Art name={b.art} id={b.id} />
             </div>
             <div className="notes">
-              {b.quiz !== undefined && <Quiz session={session} progress={b.quiz} count={QUIZ_SIZE} />}
+              {b.quiz !== undefined && <Quiz session={session} progress={b.quiz} before={bands.slice(0, i).filter((x) => x.quiz === undefined).map((x) => x.title).join('\n')} count={QUIZ_SIZE} />}
               {b.blocks.map((blk, k) => (
                 <BlockView key={k} block={blk} />
               ))}

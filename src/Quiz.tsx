@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Code } from './Highlight'
+import after from '../scripts/quiz-data/after.json'
 
 // A quiz question in scripts/quiz-data/sN.mjs: [question, right answer, [wrong answers], explanation, optional check code]
 type Question = [string, string, string[], string, string?]
@@ -19,9 +20,21 @@ const shuffle = <T,>(items: T[]) => {
 // Questions already shown on this visit, so the quiz slides of a lesson do not repeat one another.
 const asked = new Map<number, Set<string>>()
 
-function pickSet(session: number, all: Question[], progress: number, count: number): Question[] {
-  // the files follow the order of the lesson, so stay in the part already taught
-  const taught = all.slice(0, Math.max(count + 2, Math.ceil(all.length * progress)))
+// after.json: for each session checked by hand, the title of the slide that teaches each question.
+const anchors: Record<string, Record<string, string> | undefined> = after
+
+// The questions a quiz slide may ask, given the titles of the lesson slides before it.
+function taughtBy(session: number, all: Question[], progress: number, before: string[], count: number): Question[] {
+  const map = anchors[session]
+  // no map for this session: the files roughly follow the lesson, so use the same share of the questions
+  if (!map) return all.slice(0, Math.max(count + 2, Math.ceil(all.length * progress)))
+  const at = (q: Question) => before.indexOf(map[q[0]])
+  const ready = all.filter((q) => at(q) >= 0)
+  return ready.sort((a, b) => at(b) - at(a)) // the most recently taught first
+}
+
+function pickSet(session: number, all: Question[], progress: number, before: string[], count: number): Question[] {
+  const taught = taughtBy(session, all, progress, before, count)
   const seen = asked.get(session) ?? new Set<string>()
   asked.set(session, seen)
   let fresh = taught.filter((q) => !seen.has(q[0]))
@@ -29,7 +42,9 @@ function pickSet(session: number, all: Question[], progress: number, count: numb
     seen.clear()
     fresh = taught
   }
-  const set = shuffle(fresh).slice(0, count)
+  // with a map, choose among the latest few so the quiz revises what was just taught
+  const pool = anchors[session] ? fresh.slice(0, count * 3) : fresh
+  const set = shuffle(pool).slice(0, count)
   set.forEach((q) => seen.add(q[0]))
   return set
 }
@@ -40,7 +55,9 @@ const looksLikeCode = (o: string) => /^[[({'"]|[\w\])]\(|\w\.\w+\(|^\w+\s*=[^=]|
 type Shown = { question: string; right: string; why: string; options: string[] }
 const show = (q: Question): Shown => ({ question: q[0], right: q[1], why: q[3], options: shuffle([q[1], ...q[2]]) })
 
-export default function Quiz({ session, progress, count }: { session: number; progress: number; count: number }) {
+type Props = { session: number; progress: number; before: string; count: number } // before: slide titles so far, one per line
+
+export default function Quiz({ session, progress, before, count }: Props) {
   const [all, setAll] = useState<Question[] | null>(null)
   const [set, setSet] = useState<Shown[]>([])
   const [at, setAt] = useState(0) // which question of the set is on screen; set.length means the score screen
@@ -49,7 +66,7 @@ export default function Quiz({ session, progress, count }: { session: number; pr
   const box = useRef<HTMLDivElement>(null)
 
   const start = (bank: Question[]) => {
-    const qs = pickSet(session, bank, progress, count).map(show)
+    const qs = pickSet(session, bank, progress, before.split('\n'), count).map(show)
     setSet(qs)
     setAnswers(qs.map(() => null))
     setAt(0)
@@ -66,7 +83,7 @@ export default function Quiz({ session, progress, count }: { session: number; pr
       .then((m) => {
         if (!live) return
         setAll(m.default)
-        const qs = pickSet(session, m.default, progress, count).map(show)
+        const qs = pickSet(session, m.default, progress, before.split('\n'), count).map(show)
         setSet(qs)
         setAnswers(qs.map(() => null))
         setAt(0)
@@ -75,7 +92,7 @@ export default function Quiz({ session, progress, count }: { session: number; pr
     return () => {
       live = false
     }
-  }, [session, progress, count])
+  }, [session, progress, before, count])
 
   const current = set[at]
   const choice = answers[at] ?? null
