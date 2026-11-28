@@ -21,8 +21,9 @@ export default function Contents() {
   const started = Object.keys(progress).length > 0
 
   // the one next step: carry on with an unfinished session, otherwise the first one not read yet
-  const reading = lessons.find((l) => progress[l.slug] && !progress[l.slug].done)
-  const next = lessons.find((l) => !progress[l.slug])
+  const open = lessons.filter((_, i) => !isLocked(i))
+  const reading = open.find((l) => progress[l.slug] && !progress[l.slug].done)
+  const next = open.find((l) => !progress[l.slug])
   const target = reading ?? next
   const targetHref = reading ? `/contents/${reading.slug}#${progress[reading.slug].slide}` : `/contents/${(next ?? lessons[0]).slug}`
   const targetLabel = reading ? 'Continue' : started ? 'Next session' : 'Start session 1'
