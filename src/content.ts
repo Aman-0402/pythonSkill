@@ -4290,6 +4290,24 @@ print(len(d))`,
         ],
       },
       {
+        id: 's9-practice-questions',
+        title: 'Practice questions',
+        blocks: [
+          {
+            type: 'ol',
+            items: [
+              'Make a dictionary of **three fruits** and their prices. Print the price of one fruit.',
+              'Add a **fourth fruit**, then change the price of the first one.',
+              'Remove one fruit with `pop()` and print the dictionary.',
+              'Ask for a fruit name with `input()` and print its price, or **"Not found"**.',
+              'Print every fruit with its price using a `for` loop and `items()`.',
+              'Print the **total** and the **highest** price.',
+              'Count how many times each letter appears in the word `"mango"`.',
+            ],
+          },
+        ],
+      },
+      {
         id: 's9-homework',
         title: 'Homework and wrap-up',
         blocks: [
