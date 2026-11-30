@@ -5,10 +5,6 @@ export default [
   [`What is a dictionary in Python?`, `A collection of key-value pairs`, [`An ordered list of numbers only`, `A collection of unique items with no keys`, `A block of text inside quotes`], `A dictionary stores values that you find by their keys.`],
   [`What does type({}) show?`, `<class 'dict'>`, [`<class 'set'>`, `<class 'list'>`, `<class 'tuple'>`], `Empty curly brackets make a dictionary, not a set.`, `print(type({}))`],
   [`How do you find a value in a dictionary?`, `By its key`, [`By its position number`, `By its length`, `By its type`], `A dictionary looks values up by key, a list by position.`],
-  [`Which of these can NOT be a dictionary key?`, `A list`, [`A string`, `A number`, `A tuple`], `Keys must be immutable, and a list can change.`],
-  [`What error appears here?
-
-d = {[1, 2]: "x"}`, `TypeError`, [`KeyError`, `ValueError`, `NameError`], `A list is unhashable, so it cannot be a key.`],
   [`What is printed?
 
 d = {"a": 1, "b": 2, "a": 3}

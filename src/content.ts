@@ -3985,20 +3985,6 @@ print(a == b == c)`,
 print(d)
 print(len(d))`,
           },
-          { type: 'h3', text: 'What can be a key' },
-          {
-            type: 'code',
-            label: 'Try it: a list cannot be a key',
-            runnable: true,
-            code: raw`d = {[1, 2]: "list"}`,
-          },
-          {
-            type: 'code',
-            label: 'Try it: a tuple can',
-            runnable: true,
-            code: raw`d = {(1, 2): "point", 5: "number", "k": "text"}
-print(d[(1, 2)])`,
-          },
         ],
       },
       {
