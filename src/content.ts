@@ -4056,28 +4056,6 @@ student["city"] = "Delhi"
 student["age"] = 21
 print(student)`,
           },
-          { type: 'h3', text: 'update() adds many at once' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`student = {"name": "Aman"}
-student.update({"age": 20, "city": "Delhi"})
-student.update(age=21)
-print(student)`,
-          },
-          { type: 'h3', text: 'setdefault()' },
-          {
-            type: 'p',
-            text: '`setdefault(key, value)` adds the pair **only if the key is missing**, and returns the value that is stored.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`d = {"a": 1}
-print(d.setdefault("a", 99))
-print(d.setdefault("b", 2))
-print(d)`,
-          },
         ],
       },
       {
@@ -4200,59 +4178,6 @@ for value in marks.values():
 for subject, mark in marks.items():
     print(subject, "->", mark)`,
           },
-          { type: 'h3', text: 'Finding the best' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`marks = {"maths": 90, "science": 85, "english": 78}
-best = None
-for subject, mark in marks.items():
-    if best is None or mark > marks[best]:
-        best = subject
-print(best, marks[best])
-print(max(marks, key=marks.get))`,
-          },
-          {
-            type: 'note',
-            tone: 'warn',
-            title: 'Careful',
-            text: 'Do not **add or remove keys** while looping over a dictionary. Loop over a copy: `list(d)`.',
-          },
-        ],
-      },
-      {
-        id: 's9-copy',
-        title: 'Copying and joining',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Like lists, `b = a` does **not** copy a dictionary. Both names point to the **same** dictionary.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`a = {"x": 1}
-b = a
-b["x"] = 99
-print(a)
-
-c = a.copy()
-c["x"] = 5
-print(a, c)`,
-          },
-          { type: 'h3', text: 'Joining two dictionaries' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`a = {"x": 1, "y": 2}
-b = {"y": 20, "z": 30}
-print(a | b)
-print({**a, **b})`,
-          },
-          {
-            type: 'p',
-            text: 'When the same key is in both, the **second** dictionary wins.',
-          },
         ],
       },
       {
@@ -4272,72 +4197,6 @@ print({**a, **b})`,
 }
 print(students["Ankit"])
 print(students["Ankit"]["city"])`,
-          },
-          { type: 'h3', text: 'Changing a nested value' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`students = {
-    "Aman": {"age": 20, "city": "Delhi"},
-    "Ankit": {"age": 19, "city": "Mumbai"},
-}
-students["Aman"]["age"] = 21
-students["Kabir"] = {"age": 22, "city": "Pune"}
-print(students["Aman"])
-print(len(students))`,
-          },
-          { type: 'h3', text: 'Looping through nested data' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`students = {
-    "Aman": {"age": 20, "city": "Delhi"},
-    "Ankit": {"age": 19, "city": "Mumbai"},
-}
-for name, info in students.items():
-    print(name, "lives in", info["city"])`,
-          },
-          {
-            type: 'note',
-            tone: 'tip',
-            title: 'Ask',
-            text: 'How would you read Ankit\'s age from `students`?',
-          },
-        ],
-      },
-      {
-        id: 's9-list-of-dicts',
-        title: 'Lists and dictionaries together',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Real data is often a **list of dictionaries**: one dictionary for each row.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`people = [
-    {"name": "Aman", "marks": 90},
-    {"name": "Ankit", "marks": 85},
-    {"name": "Kabir", "marks": 70},
-]
-for p in people:
-    print(p["name"], p["marks"])
-
-total = 0
-for p in people:
-    total += p["marks"]
-print("Average:", total / len(people))`,
-          },
-          { type: 'h3', text: 'A dictionary with lists as values' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`scores = {"Aman": [90, 80], "Ankit": [85, 95]}
-scores["Aman"].append(70)
-print(scores["Aman"])
-for name, marks in scores.items():
-    print(name, sum(marks) / len(marks))`,
           },
         ],
       },
@@ -4361,139 +4220,6 @@ for ch in word:
     else:
         count[ch] = 1
 print(count)`,
-          },
-          { type: 'h3', text: 'The shorter way with get()' },
-          {
-            type: 'p',
-            text: '`count.get(ch, 0)` gives `0` for a new letter, so one line does the whole job.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`word = "banana"
-count = {}
-for ch in word:
-    count[ch] = count.get(ch, 0) + 1
-print(count)`,
-          },
-          {
-            type: 'note',
-            tone: 'tip',
-            title: 'Think',
-            text: 'Walk through the loop for `"banana"` on paper. What is `count` after each letter?',
-          },
-        ],
-      },
-      {
-        id: 's9-counting-words',
-        title: 'Counting words',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Use `split()` to get the words, then count them the same way.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`text = "the cat and the dog and the bird"
-words = text.split()
-count = {}
-for w in words:
-    count[w] = count.get(w, 0) + 1
-print(count)
-print(len(count))`,
-          },
-          { type: 'h3', text: 'The most common word' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`text = "the cat and the dog and the bird"
-count = {}
-for w in text.split():
-    count[w] = count.get(w, 0) + 1
-
-top = max(count, key=count.get)
-print(top, count[top])`,
-          },
-          { type: 'h3', text: 'Showing the result neatly' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`text = "the cat and the dog and the bird"
-count = {}
-for w in text.split():
-    count[w] = count.get(w, 0) + 1
-
-for w in sorted(count):
-    print(w, "-", count[w])`,
-          },
-        ],
-      },
-      {
-        id: 's9-grouping',
-        title: 'Grouping with a dictionary',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Instead of a number, the value can be a **list**, so the dictionary **groups** items together.',
-          },
-          {
-            type: 'code',
-            label: 'Group the words by their first letter',
-            runnable: true,
-            code: raw`words = ["apple", "avocado", "banana", "blueberry", "cherry"]
-groups = {}
-for w in words:
-    groups.setdefault(w[0], []).append(w)
-print(groups)`,
-          },
-          { type: 'h3', text: 'Even and odd' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`groups = {"even": [], "odd": []}
-for n in range(1, 8):
-    if n % 2 == 0:
-        groups["even"].append(n)
-    else:
-        groups["odd"].append(n)
-print(groups)`,
-          },
-        ],
-      },
-      {
-        id: 's9-comprehension',
-        title: 'A quick look at dictionary comprehensions',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Just like list comprehensions, you can build a dictionary in **one line**: `{key: value for ... in ...}`.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`squares = {n: n * n for n in range(1, 6)}
-print(squares)
-
-names = ["Aman", "Ankit"]
-lengths = {name: len(name) for name in names}
-print(lengths)`,
-          },
-          { type: 'h3', text: 'Swapping keys and values' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`d = {"a": 1, "b": 2}
-flipped = {v: k for k, v in d.items()}
-print(flipped)`,
-          },
-          { type: 'h3', text: 'Sorting a dictionary' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`marks = {"maths": 90, "science": 85, "english": 78}
-print(sorted(marks.items()))
-print(sorted(marks.items(), key=lambda pair: pair[1]))`,
           },
         ],
       },
@@ -4529,9 +4255,7 @@ print(sorted(marks.items(), key=lambda pair: pair[1]))`,
             items: [
               'Using `d[key]` for a key that may be missing: use **`d.get(key)`** instead.',
               'Thinking `in` checks the **values**: it checks the **keys**.',
-              'Using a **list as a key**: it is not allowed, use a tuple.',
               'Writing `{}` and expecting a **set**: it is an empty **dictionary**.',
-              'Thinking `b = a` makes a copy: use **`a.copy()`**.',
               'Changing the dictionary **while looping** over it.',
             ],
           },
@@ -4549,29 +4273,6 @@ print(prices["banana"])`,
         id: 's9-practice',
         title: 'Practice',
         blocks: [
-          { type: 'h3', text: 'Warm-up questions' },
-          {
-            type: 'ol',
-            items: [
-              'Make a dictionary of a book with `title`, `author` and `price`, then print the author.',
-              'Add a new key `year` to the dictionary, then change the `price`.',
-              'Print every key and value of a dictionary on its own line.',
-              'Print the sum of all the values of a dictionary of marks.',
-              'Check whether the key `"email"` is in a dictionary, without getting an error.',
-            ],
-          },
-          { type: 'h3', text: 'Harder questions' },
-          {
-            type: 'ol',
-            start: 6,
-            items: [
-              'Count how many times each **letter** appears in a word.',
-              'Count how many times each **word** appears in a sentence, and print the most common one.',
-              'Make a dictionary of the squares of the numbers 1 to 5.',
-              'Swap the keys and values of a dictionary.',
-              'Merge two dictionaries and add the values of keys that appear in both.',
-            ],
-          },
           { type: 'h3', text: 'Find the output' },
           {
             type: 'code',
@@ -4586,15 +4287,6 @@ print("b" in d, 2 in d)
 d.pop("b")
 print(len(d))`,
           },
-          { type: 'h3', text: 'Try the count question' },
-          {
-            type: 'code',
-            label: 'Your turn: count the vowels in the word, then press Run',
-            runnable: true,
-            code: raw`word = "education"
-# make a dictionary that counts each vowel
-`,
-          },
         ],
       },
       {
@@ -4604,11 +4296,12 @@ print(len(d))`,
           {
             type: 'ul',
             items: [
-              'Write a program that stores the **names and marks** of 5 students in a dictionary, and prints the **topper** and the **average**.',
-              'Write a program that takes a sentence from the user and prints the **count of each word**.',
-              'Write a program for a small **phone book**: add a contact, search for a contact, and print all contacts.',
-              'Write a program that finds the **first letter that appears only once** in a word, using a dictionary.',
-              'Revise the **list, tuple, set and dictionary** comparison table.',
+              'Make a dictionary of a book with `title`, `author` and `price`, then print the author.',
+              'Add a new key `year` to it, then change the `price`.',
+              'Print every key and value of a dictionary on its own line.',
+              'Print the sum of all the values of a dictionary of marks.',
+              'Check whether the key `"email"` is in a dictionary, without getting an error.',
+              'Count how many times each **letter** appears in your name.',
             ],
           },
           {
