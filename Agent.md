@@ -1,4 +1,4 @@
-# Agent.md — PyJourney (Python learning site)
+# Agent.md — PyJourney (Python learning site) 
 
 Guide for anyone (human or AI agent) working in this repo. It records what the project is, how it is built, the decisions made so far, and the traps already hit.
 
