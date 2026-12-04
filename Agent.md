@@ -444,6 +444,7 @@ The code font (JetBrains Mono) turns `>=`, `!=` and `==` into single symbols. Le
 100. Session 8 (Dictionaries) PDF and quiz CSV (33 questions) regenerated on 2026-11-30 at the owner's request, **for this session only**; they match the 19-slide lesson. The hold on other sessions stands.
 101. Session 7 (Tuples and Sets) and Session 8 (Dictionaries) PDF and quiz CSV regenerated on 2026-12-01 at the owner's request, **for these two sessions only**. Quiz CSVs: session 7 has 31 questions, session 8 has 33. The hold on other sessions stands.
 102. Session 9 teaching files: the owner will show the mini project in VS Code, so `code/session_9/` now holds 8 numbered Python files with beginner comments, one per lesson step (01 one student, 02 subject names, 03 many students, 04 the report, 05 the topper, 06 commands test, 07 ask the user, 08 full marks_manager). Code matches the lesson slides; all run in local Python.
+103. Unlocked sessions 10 to 12 (Functions, Advanced Functions, Modules and Packages) on 2026-12-04: `LOCK_FROM = 13`, so sessions 13 to 29 stay locked. Their PDFs, quiz CSVs and quiz order (`after.json`) are not reviewed yet.
 
 ## Gotchas and lessons learned
 
