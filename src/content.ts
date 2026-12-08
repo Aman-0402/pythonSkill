@@ -4882,21 +4882,6 @@ print(b)`,
 
 print(sign(5), sign(-2), sign(0))`,
           },
-          { type: 'h3', text: 'Returning many values' },
-          {
-            type: 'p',
-            text: 'Returning several values with commas gives **one tuple**. Unpack it, like in Session 7.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`def min_max(nums):
-    return min(nums), max(nums)
-
-print(min_max([4, 9, 2, 7]))
-low, high = min_max([4, 9, 2, 7])
-print(low, high)`,
-          },
           { type: 'h3', text: 'Functions that answer yes or no' },
           {
             type: 'code',

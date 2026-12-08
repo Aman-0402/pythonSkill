@@ -73,16 +73,6 @@ print(sign(0))`, `zero`, [`positive`, `negative`, `None`], `Neither condition is
         return "negative"
     return "zero"
 print(sign(0))`],
-  [`What type does return min(nums), max(nums) give back?`, `A tuple`, [`A list`, `Two separate values`, `A set`], `Several values separated by commas make one tuple.`],
-  [`What is low after this code?
-
-def min_max(nums):
-    return min(nums), max(nums)
-
-low, high = min_max([4, 9, 2, 7])`, `2`, [`9`, `4`, `(2, 9)`], `The returned tuple is unpacked into low and high.`, `def min_max(nums):
-    return min(nums), max(nums)
-low, high = min_max([4, 9, 2, 7])
-print(low)`],
   [`What is printed?
 
 def is_even(n):
