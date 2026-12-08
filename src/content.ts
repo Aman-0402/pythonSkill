@@ -4933,15 +4933,6 @@ print(power(exponent=3, base=2))`,
             title: 'Careful',
             text: 'Parameters **with** a default must come **after** those without one: `def f(a, b=1)` is fine, `def f(a=1, b)` is an error.',
           },
-          { type: 'h3', text: 'Built-in functions use this too' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`print("a", "b", "c", sep="-")
-print("no new line", end="!")
-print()
-print(round(3.14159, 2))`,
-          },
         ],
       },
       {
