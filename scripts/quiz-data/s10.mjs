@@ -170,6 +170,20 @@ add_ten(x)
 print(x)`],
   [`What is printed?
 
+def double(n):
+    return n * 2
+
+def add_one(n):
+    return n + 1
+
+print(add_one(double(5)))`, `11`, [`12`, `10`, `None`], `double(5) is 10, then add_one(10) is 11.`, `def double(n):
+    return n * 2
+def add_one(n):
+    return n + 1
+print(add_one(double(5)))`],
+  [`Why split a long program into small functions?`, `Each function does one job, so the code is easier to read and fix`, [`Small functions always run faster`, `Python only allows short functions`, `It removes the need for variables`], `Small named pieces are easier to understand, test and reuse.`],
+  [`What is printed?
+
 def factorial(n):
     return 1 if n <= 1 else n * factorial(n - 1)
 print(factorial(5))`, `120`, [`24`, `5`, `15`], `5 * 4 * 3 * 2 * 1 is 120.`, `def factorial(n):

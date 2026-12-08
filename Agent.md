@@ -450,6 +450,7 @@ The code font (JetBrains Mono) turns `>=`, `!=` and `==` into single symbols. Le
 106. Functions (session 10): removed the "Docstrings and good names" section at the owner's request, and its 1 quiz question.
 107. Functions (session 10): removed the "Passing a copy" slide (under "Lists and functions") at the owner's request, and its 1 quiz question. The "Lists and functions" intro slide stays. When the owner names two lines like "Section / Slide", the first is the eyebrow shown above the slide, so only the slide is removed.
 108. Functions (session 10): removed the "Back to the marks manager" section at the owner's request, and its 1 quiz question.
+109. Functions (session 10) tidy-up after the cuts (owner: "update all the mcq and practice questions and update the slides"): every quiz question checked against the kept slides; 2 new questions for "Functions calling functions" (44 total); session 10 is now mapped in `after.json`. Slides: the `*nums` note no longer points to Session 7 star unpacking; harder question `stats(nums)` (needed returning many values) became `largest(nums)`; homework note "Next class" now says Advanced functions (it said Files and error handling). PDF and CSV not regenerated.
 
 ## Gotchas and lessons learned
 
