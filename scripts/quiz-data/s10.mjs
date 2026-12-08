@@ -115,7 +115,6 @@ def total(*nums):
 print(total())`, `0`, [`None`, `An error`, `An empty tuple`], `With no arguments nums is empty, and sum of nothing is 0.`, `def total(*nums):
     return sum(nums)
 print(total())`],
-  [`What is a docstring?`, `A string on the first line of a function that describes it`, [`A string that is printed when the function runs`, `A comment that Python ignores completely`, `A kind of parameter`], `You can read it with function.__doc__.`],
   [`What is a local variable?`, `A variable made inside a function`, [`A variable made outside all functions`, `A variable with a short name`, `A variable that cannot change`], `It exists only while the function runs.`],
   [`What error appears when you print a local variable outside its function?`, `NameError`, [`TypeError`, `ValueError`, `KeyError`], `Outside the function that name does not exist.`],
   [`Can a function read a global variable without any special keyword?`, `Yes`, [`No, it needs the global keyword`, `Only if it is a number`, `Only if it is a parameter`], `Reading works. The global keyword is only needed to change it.`],

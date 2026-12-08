@@ -4963,34 +4963,6 @@ print(total())`,
         ],
       },
       {
-        id: 's11-docstring',
-        title: 'Docstrings and good names',
-        blocks: [
-          {
-            type: 'p',
-            text: 'A string on the **first line** of a function describes what it does. It is called a **docstring**.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`def average(marks):
-    """Return the average of a list of marks."""
-    return sum(marks) / len(marks)
-
-print(average([90, 80, 70]))
-print(average.__doc__)`,
-          },
-          {
-            type: 'ul',
-            items: [
-              'Name a function by what it **does**: `average`, `is_even`, `get_grade`.',
-              'Use **lowercase with underscores**, like variable names.',
-              'Keep each function to **one job**.',
-            ],
-          },
-        ],
-      },
-      {
         id: 's11-scope',
         title: 'Scope: local and global',
         blocks: [

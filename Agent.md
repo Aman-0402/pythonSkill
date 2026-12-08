@@ -447,6 +447,7 @@ The code font (JetBrains Mono) turns `>=`, `!=` and `==` into single symbols. Le
 103. Unlocked sessions 10 to 12 (Functions, Advanced Functions, Modules and Packages) on 2026-12-04: `LOCK_FROM = 13`, so sessions 13 to 29 stay locked. Their PDFs, quiz CSVs and quiz order (`after.json`) are not reviewed yet.
 104. Functions (session 10): removed the "Returning many values" slide (min_max returning a tuple) at the owner's request, and its 2 quiz questions in `s10.mjs`. PDF and CSV not regenerated.
 105. Functions (session 10): removed the "Built-in functions use this too" slide (print sep/end, round) at the owner's request. No quiz question used it.
+106. Functions (session 10): removed the "Docstrings and good names" section at the owner's request, and its 1 quiz question.
 
 ## Gotchas and lessons learned
 
