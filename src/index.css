@@ -149,6 +149,21 @@ body::after {
 .back { display: inline-block; color: #51657a; text-decoration: none; font-size: 1.15rem; margin-bottom: 48px; }
 .back:hover { color: #0f1b2d; }
 .back:focus-visible { outline: 2px solid #0f9d58; outline-offset: 4px; border-radius: 6px; }
+
+/* buttons under the last slide of a lesson */
+.lesson-end { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 40px; }
+.lesson-end-btn {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 12px 22px;
+  font-size: 1.05rem; font-weight: 600; text-decoration: none; color: #0f1b2d;
+  background: #fff; border: 1px solid #cfd8e3; border-radius: 999px;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.lesson-end-btn:hover { border-color: #0f9d58; transform: translateY(-1px); }
+.lesson-end-btn:focus-visible { outline: 2px solid #0f9d58; outline-offset: 3px; }
+.lesson-end-next { color: #fff; background: #0f9d58; border-color: #0f9d58; }
+.lesson-end-next:hover { background: #0b8a4c; }
+.lesson-end-locked { color: #51657a; font-size: 1rem; }
+@media (prefers-reduced-motion: reduce) { .lesson-end-btn { transition: none; } }
 .contents-head { margin-bottom: 40px; }
 .contents-head h1 { font-family: var(--display); font-weight: 800; font-size: clamp(3rem, 7vw, 5.5rem); letter-spacing: -0.03em; color: #0f1b2d; }
 .contents-head p { margin: 12px 0 0; color: #51657a; font-size: 1.5rem; }

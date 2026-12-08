@@ -180,7 +180,24 @@ export default function Lesson({ slug }: { slug: string }) {
     )
   }
 
-  return <Slides lesson={lesson} />
+  // keyed by slug, so opening the next session starts fresh (slide observers, current slide)
+  return <Slides key={lesson.slug} lesson={lesson} />
+}
+
+// shown under the last slide: back to the contents page, or straight on to the next session
+function LessonEnd({ index }: { index: number }) {
+  const next = lessons[index + 1]
+  return (
+    <nav className="lesson-end" aria-label="What next">
+      <Link href="/contents" className="lesson-end-btn">← Contents</Link>
+      {next && !isLocked(index + 1) && (
+        <Link href={`/contents/${next.slug}`} className="lesson-end-btn lesson-end-next">
+          Next: Session {index + 2}, {next.title} →
+        </Link>
+      )}
+      {next && isLocked(index + 1) && <span className="lesson-end-locked">🔒 Session {index + 2} opens soon</span>}
+    </nav>
+  )
 }
 
 function Slides({ lesson }: { lesson: LessonData }) {
@@ -295,6 +312,7 @@ function Slides({ lesson }: { lesson: LessonData }) {
               {b.blocks.map((blk, k) => (
                 <BlockView key={k} block={blk} />
               ))}
+              {i === bands.length - 1 && <LessonEnd index={session - 1} />}
             </div>
           </div>
         </section>
