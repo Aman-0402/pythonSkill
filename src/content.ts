@@ -5086,17 +5086,6 @@ x = 5
 add_ten(x)
 print(x)`,
           },
-          { type: 'h3', text: 'Passing a copy' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`def add_item(items):
-    items.append("new")
-
-stuff = ["a", "b"]
-add_item(stuff.copy())
-print(stuff)`,
-          },
         ],
       },
       {

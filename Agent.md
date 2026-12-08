@@ -448,6 +448,7 @@ The code font (JetBrains Mono) turns `>=`, `!=` and `==` into single symbols. Le
 104. Functions (session 10): removed the "Returning many values" slide (min_max returning a tuple) at the owner's request, and its 2 quiz questions in `s10.mjs`. PDF and CSV not regenerated.
 105. Functions (session 10): removed the "Built-in functions use this too" slide (print sep/end, round) at the owner's request. No quiz question used it.
 106. Functions (session 10): removed the "Docstrings and good names" section at the owner's request, and its 1 quiz question.
+107. Functions (session 10): removed the "Passing a copy" slide (under "Lists and functions") at the owner's request, and its 1 quiz question. The "Lists and functions" intro slide stays. When the owner names two lines like "Section / Slide", the first is the eyebrow shown above the slide, so only the slide is removed.
 
 ## Gotchas and lessons learned
 

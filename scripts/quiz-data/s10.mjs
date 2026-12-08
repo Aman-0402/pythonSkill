@@ -168,7 +168,6 @@ print(x)`, `5`, [`15`, `None`, `An error`], `Numbers cannot be changed in place,
 x = 5
 add_ten(x)
 print(x)`],
-  [`How do you stop a function changing your list?`, `Pass a copy, such as stuff.copy()`, [`Use return`, `Use a tuple name`, `You cannot stop it`], `The function then changes only the copy.`],
   [`What is printed?
 
 def factorial(n):
