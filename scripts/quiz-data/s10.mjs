@@ -178,7 +178,6 @@ print(factorial(5))`],
   [`What is recursion?`, `A function that calls itself`, [`A loop that never stops`, `A function with no parameters`, `A function inside a loop`], `It needs a stopping case, or it never ends.`],
   [`What does isdigit() check in "123".isdigit()?`, `That the text has only digits`, [`That the text is a float`, `That the text is a list`, `That the text is positive`], `It gives True for "123" and False for "12a".`],
   [`Why does read_number use a while True loop with return?`, `It keeps asking until the input is valid, then return ends the loop and the function`, [`It asks exactly three times`, `It stops at the first input`, `It converts text to float`], `return leaves both the loop and the function.`],
-  [`Why did the marks manager get easier to read with functions?`, `Each job has a name and the main code is short`, [`Functions make programs run faster`, `Functions remove the need for dictionaries`, `Functions make the file smaller by half`], `Functions give names to jobs.`],
   [`What is printed?
 
 def double(n):

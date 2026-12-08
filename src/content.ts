@@ -5136,47 +5136,6 @@ print(factorial(5))`,
         ],
       },
       {
-        id: 's11-marks-manager',
-        title: 'Back to the marks manager',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Last class the commands were one **long block**. With functions each job gets a **name**, and the main loop becomes **short and clear**.',
-          },
-          {
-            type: 'code',
-            label: 'marks_manager.py (with functions)',
-            runnable: true,
-            code: raw`students = {}
-
-def add_marks(name, marks):
-    students.setdefault(name, []).extend(marks)
-
-def average(marks):
-    return sum(marks) / len(marks)
-
-def topper():
-    return max(students, key=lambda n: average(students[n]))
-
-def show_report():
-    for name, marks in students.items():
-        print(f"{name:<8}{sum(marks):>6}{average(marks):>9.1f}")
-
-add_marks("Aman", [90, 80, 70])
-add_marks("Ankit", [85, 95, 88])
-add_marks("Aman", [100])
-show_report()
-print("Topper:", topper())`,
-          },
-          {
-            type: 'note',
-            tone: 'tip',
-            title: 'Ask',
-            text: 'Which version is easier to **read**, last class or this one? Which is easier to **fix**?',
-          },
-        ],
-      },
-      {
         id: 's11-safe-input',
         title: 'A safe number reader',
         blocks: [
