@@ -757,7 +757,7 @@ body { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; 
 .board-timer-menu button.on { color: #1b1300; background: #fbbf24; border-color: #fbbf24; }
 .board-timer-menu .board-timer-start { color: #fff; background: #16a34a; border-color: #16a34a; }
 .board-timer-menu button:focus-visible, .board-timer-btn:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
-.board-timer-show { position: fixed; right: 20px; bottom: 20px; z-index: 4; padding: 6px 26px; font: 700 clamp(2rem, 5vw, 3.6rem)/1.2 var(--mono); color: #fff; background: #10203a; border-radius: 18px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35); pointer-events: none; }
+.board-timer-show { position: fixed; right: 20px; top: 14px; z-index: 4; padding: 6px 26px; font: 700 clamp(2rem, 5vw, 3.6rem)/1.2 var(--mono); color: #fff; background: #10203a; border-radius: 18px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35); pointer-events: none; }
 .board-timer-show.low { background: #dc2626; }
 .board-timer-show.up { background: #dc2626; animation: timer-pulse 0.8s ease-in-out 3; }
 @keyframes timer-pulse { 50% { transform: scale(1.08); } }

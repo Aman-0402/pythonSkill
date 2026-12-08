@@ -4,26 +4,6 @@ import { useEffect, useState } from 'react'
 // and the students write the code before the time runs out (it trains them to type faster).
 const CHOICES = [30, 40, 50, 60, 70, 80, 90]
 
-// a short beep when the time is up; quietly does nothing if the browser has no sound
-function beep() {
-  try {
-    const ctx = new AudioContext()
-    for (const [at, f] of [[0, 880], [0.25, 880], [0.5, 1175]]) {
-      const osc = ctx.createOscillator()
-      const gain = ctx.createGain()
-      osc.frequency.value = f
-      gain.gain.setValueAtTime(0.2, ctx.currentTime + at)
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + at + 0.2)
-      osc.connect(gain).connect(ctx.destination)
-      osc.start(ctx.currentTime + at)
-      osc.stop(ctx.currentTime + at + 0.2)
-    }
-    setTimeout(() => ctx.close(), 1000)
-  } catch {
-    // no sound: the screen still shows "Time's up"
-  }
-}
-
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
 export default function BoardTimer() {
@@ -41,7 +21,6 @@ export default function BoardTimer() {
       if (s === 0) {
         setEnd(null)
         setDone(true)
-        beep()
       }
     }
     tick()
