@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { runPython, type PyResult } from './pyrun'
 import { Code } from './Highlight'
+import BoardTimer from './BoardTimer'
 
 // Pen overlay for explaining code in a dry run.
 //  - "Pen" draws straight on top of the page. Items are stored in page coordinates, so they scroll with the lesson.
@@ -47,6 +48,14 @@ const SHAPE_TOOLS = ['line', 'arrow', 'rect', 'ellipse']
 // onChange: called with the new code when the student edits it on the board, so the code box behind it stays in step.
 export type BoardOptions = { run?: boolean; full?: boolean; onChange?: (code: string) => void }
 type BoardCode = BoardOptions & { code: string; title?: string }
+// line numbers and the longest line decide the font size, so every line fits across the screen without being cut off
+function codeColumns(code: string) {
+  const lines = code.split('\n')
+  const longest = Math.max(...lines.map((l) => l.replace(/\t/g, '    ').length), 1)
+  const gutter = String(lines.length).length + 2
+  return { '--cols': longest + gutter } as CSSProperties
+}
+
 export function openBoard(code: string, title?: string, options: BoardOptions = {}) {
   window.dispatchEvent(new CustomEvent('open-board', { detail: { code, title, ...options } }))
 }
@@ -635,6 +644,8 @@ export default function Draw() {
           {boardCode && (
             <div ref={codeRef} className={'draw-board-code' + (codeSel ? ' sel' : '')} style={{ transform: `translate(${codeT.x}px, ${codeT.y}px) scale(${codeT.s})` }}>
               {boardCode.title && <p>{boardCode.title}</p>}
+              <div className="board-lines" style={codeColumns(boardCode.code)}>
+              <pre className="board-gutter" aria-hidden="true">{boardCode.code.split('\n').map((_, i) => i + 1).join('\n')}</pre>
               {editing && boardCode.run ? (
                 <div className="board-edit">
                   <pre aria-hidden="true"><Code code={boardCode.code + '\n'} /></pre>
@@ -662,6 +673,7 @@ export default function Draw() {
               ) : (
                 <pre><Code code={boardCode.code} label={boardCode.title} /></pre>
               )}
+              </div>
               {boardOut && (
                 <div className={'draw-board-out' + (boardOut.error ? ' err' : '')}>
                   <span>{boardOut.error ? 'Error' : 'Output'}</span>
@@ -687,6 +699,7 @@ export default function Draw() {
                 {editing ? '✓ Done editing' : '✎ Edit code'}
               </button>
             )}
+            <BoardTimer />
           </div>
         </div>
       )}

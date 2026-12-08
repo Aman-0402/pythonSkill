@@ -689,7 +689,7 @@ body { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; 
 .draw-layer.live { pointer-events: auto; cursor: crosshair; }
 .draw-board { position: fixed; inset: 0; z-index: 95; background: #fff; overflow: hidden; }
 .draw-layer.board { z-index: 2; background: transparent; }
-.draw-board-code { position: absolute; left: 4vw; top: 8vh; max-width: 70vw; color: #0f1b2d; transform-origin: top left; }
+.draw-board-code { position: absolute; left: 4vw; top: 8vh; max-width: 92vw; color: #0f1b2d; transform-origin: top left; }
 .draw-board-code.sel { outline: 2px dashed #2563eb; outline-offset: 10px; }
 .draw-handle { position: absolute; background: #2563eb; border: 2px solid #fff; border-radius: 3px; box-sizing: border-box; pointer-events: none; }
 .draw-zoom { display: grid; grid-template-columns: auto 1fr 1fr 1.5fr 1fr; gap: 5px; align-items: center; }
@@ -703,7 +703,6 @@ body { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; 
 .draw-board.full { background: #1e1e1e; }
 .draw-board.full .draw-board-code { color: #d4d4d4; }
 .draw-board.full .draw-board-code p { color: #8fa3bf; }
-.draw-board.full .draw-board-code pre { font-size: clamp(1.8rem, 3.2vw, 3rem); }
 .draw-board.full .draw-board-close { background: #1e3a5f; }
 .draw-board.full .draw-board-run { background: #16a34a; }
 .draw-board-out { margin-top: 22px; padding-top: 14px; border-top: 2px dashed rgba(107, 122, 144, 0.55); }
@@ -750,9 +749,27 @@ body { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; 
 .draw-board-btns .draw-board-close { position: static; }
 .draw-board .draw-board-btns .draw-board-edit { background: #7c3aed; }
 .draw-board .draw-board-btns .draw-board-edit.on { background: #f59e0b; color: #1b1300; }
+/* typing timer on the board */
+.draw-board .draw-board-btns .board-timer-btn { background: #db2777; }
+.draw-board .draw-board-btns .board-timer-btn.on { background: #9d174d; }
+.board-timer-menu { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 4px; background: rgba(16, 32, 58, 0.92); border-radius: 999px; }
+.board-timer-menu button { min-width: 48px; padding: 7px 12px; font: 700 0.9rem var(--body); color: #e2e8f0; background: transparent; border: 1px solid rgba(226, 232, 240, 0.3); border-radius: 999px; cursor: pointer; }
+.board-timer-menu button.on { color: #1b1300; background: #fbbf24; border-color: #fbbf24; }
+.board-timer-menu .board-timer-start { color: #fff; background: #16a34a; border-color: #16a34a; }
+.board-timer-menu button:focus-visible, .board-timer-btn:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+.board-timer-show { position: fixed; right: 20px; bottom: 20px; z-index: 4; padding: 6px 26px; font: 700 clamp(2rem, 5vw, 3.6rem)/1.2 var(--mono); color: #fff; background: #10203a; border-radius: 18px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35); pointer-events: none; }
+.board-timer-show.low { background: #dc2626; }
+.board-timer-show.up { background: #dc2626; animation: timer-pulse 0.8s ease-in-out 3; }
+@keyframes timer-pulse { 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .board-timer-show.up { animation: none; } }
 .draw-layer.no-ink { pointer-events: none; }
-.board-edit { display: grid; min-width: 14ch; font: clamp(1.4rem, 2.6vw, 2.4rem)/1.7 var(--mono); }
-.draw-board.full .board-edit { font-size: clamp(1.8rem, 3.2vw, 3rem); }
+.board-edit { display: grid; min-width: 14ch; font: inherit; }
+/* code on the board: line numbers like VS Code, and the font shrinks until the longest line fits (--cols is set from the code) */
+.board-lines { display: flex; gap: 0; font: clamp(1.4rem, 2.6vw, 2.4rem)/1.7 var(--mono); font-size: min(clamp(1.4rem, 2.6vw, 2.4rem), calc(90vw / (var(--cols, 40) * 0.62))); }
+.draw-board.full .board-lines { font-size: min(clamp(1.8rem, 3.2vw, 3rem), calc(90vw / (var(--cols, 40) * 0.62))); }
+.draw-board-code .board-lines pre { font: inherit; white-space: pre; }
+.draw-board-code .board-lines .board-gutter { flex: none; margin-right: 1.2ch; padding-right: 0.8ch; text-align: right; color: #8a94a6; border-right: 1px solid rgba(138, 148, 166, 0.35); user-select: none; }
+.draw-board.full .board-lines .board-gutter { color: #6e7681; }
 .board-edit > pre, .board-edit > textarea { grid-area: 1 / 1; margin: 0; padding: 0; font: inherit; line-height: inherit; tab-size: 4; white-space: pre; }
 .board-edit > pre { pointer-events: none; }
 .board-edit > textarea { position: relative; z-index: 1; width: 100%; height: 100%; resize: none; overflow: hidden; border: 0; outline: 2px dashed #f59e0b; outline-offset: 10px; background: transparent; color: transparent; caret-color: #fff; }
