@@ -5784,25 +5784,6 @@ print(math.factorial(5))
 print(math.gcd(12, 18))
 print(math.pow(2, 3))`,
           },
-          { type: 'h3', text: 'floor, ceil and round' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import math
-
-x = 2.5
-print(math.floor(x))
-print(math.ceil(x))
-print(round(x))
-print(round(3.5))
-print(round(3.14159, 2))`,
-          },
-          {
-            type: 'note',
-            tone: 'tip',
-            title: 'round() is a little surprising',
-            text: '`round(2.5)` gives `2` and `round(3.5)` gives `4`. Python rounds a half to the **nearest even** number. Use `floor` or `ceil` when you need a fixed direction.',
-          },
           { type: 'h3', text: 'Example: area of a circle' },
           {
             type: 'code',
@@ -5868,24 +5849,6 @@ print(random.sample(range(1, 50), 6))`,
               '`sample` never repeats an item, so it is good for lottery numbers or picking winners.',
             ],
           },
-          { type: 'h3', text: 'seed: the same "random" numbers again' },
-          {
-            type: 'p',
-            text: 'Computers do not make truly random numbers. They follow a recipe. `seed` picks the **starting point**, so the same seed gives the **same sequence**. This is useful for testing.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import random
-
-random.seed(10)
-first = [random.randint(1, 100) for _ in range(3)]
-
-random.seed(10)
-second = [random.randint(1, 100) for _ in range(3)]
-
-print(first == second)`,
-          },
         ],
       },
       {
@@ -5902,54 +5865,6 @@ d1 = random.randint(1, 6)
 d2 = random.randint(1, 6)
 print("You rolled", d1, "and", d2)
 print("Total:", d1 + d2)`,
-          },
-          { type: 'h3', text: 'A one-time password (OTP)' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import random
-
-otp = ""
-for _ in range(6):
-    otp += str(random.randint(0, 9))
-print("Your OTP is", otp)`,
-          },
-          { type: 'h3', text: 'A random password' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import random
-import string
-
-letters = string.ascii_letters + string.digits
-password = "".join(random.choice(letters) for _ in range(10))
-print(password)`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`string.ascii_letters` is all the letters, and `string.digits` is `"0123456789"`.',
-              '`"".join(...)` glues the 10 chosen characters into one string.',
-            ],
-          },
-          { type: 'h3', text: 'Heads or tails, 1000 times' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import random
-
-heads = 0
-for _ in range(1000):
-    if random.choice(["H", "T"]) == "H":
-        heads += 1
-print("Heads:", heads)
-print("Tails:", 1000 - heads)`,
-          },
-          {
-            type: 'note',
-            tone: 'warn',
-            title: 'Not for real security',
-            text: '`random` is fine for games and practice, but it is **not safe for real passwords or bank codes**. For those, Python has the `secrets` module.',
           },
         ],
       },
@@ -6018,29 +5933,15 @@ print(gap.days)
 print(start + timedelta(days=30))
 print(end - timedelta(weeks=1))`,
           },
-          { type: 'h3', text: 'Weekday name' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`from datetime import date
-
-d = date(2026, 8, 15)
-print(d.weekday())
-print(d.strftime("%A"))`,
-          },
-          {
-            type: 'p',
-            text: '`weekday()` gives a number: Monday is `0` and Sunday is `6`.',
-          },
         ],
       },
       {
         id: 's13-format',
-        title: 'Formatting and reading dates',
+        title: 'Formatting dates',
         blocks: [
           {
             type: 'p',
-            text: '`strftime` turns a date **into text** in the shape you want. `strptime` does the reverse: it reads text **into a date**.',
+            text: '`strftime` turns a date **into text** in the shape you want.',
           },
           {
             type: 'table',
@@ -6064,124 +5965,6 @@ dt = datetime(2026, 8, 5, 9, 30)
 print(dt.strftime("%d/%m/%Y"))
 print(dt.strftime("%d %B %Y"))
 print(dt.strftime("%A, %H:%M"))`,
-          },
-          { type: 'h3', text: 'Reading a date from text' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`from datetime import datetime
-
-text = "25/12/2026"
-d = datetime.strptime(text, "%d/%m/%Y")
-print(d)
-print(d.strftime("%A"))`,
-          },
-          {
-            type: 'code',
-            label: 'Work out the output first, then press Run to check',
-            runnable: true,
-            code: raw`from datetime import date
-
-born = date(2000, 6, 15)
-check = date(2026, 6, 14)
-age = check.year - born.year
-if (check.month, check.day) < (born.month, born.day):
-    age -= 1
-print("Age:", age)`,
-          },
-          {
-            type: 'p',
-            text: 'The `if` line lowers the age by one when the birthday has **not happened yet** this year. Tuples compare month first, then day.',
-          },
-        ],
-      },
-      {
-        id: 's13-others',
-        title: 'More useful modules',
-        blocks: [
-          {
-            type: 'table',
-            head: ['Module', 'Use it for'],
-            rows: [
-              ['`math`', 'maths functions'],
-              ['`random`', 'random numbers and choices'],
-              ['`datetime`', 'dates and times'],
-              ['`statistics`', 'mean, median, mode'],
-              ['`collections`', '`Counter` and other special containers'],
-              ['`time`', 'time in seconds, `sleep`'],
-              ['`os`', 'files, folders and the system'],
-              ['`sys`', 'Python itself (version, arguments)'],
-              ['`json`', 'reading and writing JSON'],
-            ],
-          },
-          { type: 'h3', text: 'statistics' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import statistics
-
-marks = [70, 85, 85, 90, 100]
-print(statistics.mean(marks))
-print(statistics.median(marks))
-print(statistics.mode(marks))`,
-          },
-          { type: 'h3', text: 'collections.Counter' },
-          {
-            type: 'p',
-            text: '`Counter` does the counting from the dictionary session in one line.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`from collections import Counter
-
-word = "banana"
-counts = Counter(word)
-print(counts)
-print(counts.most_common(1))`,
-          },
-          { type: 'h3', text: 'time' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import time
-
-start = time.time()
-total = sum(range(1_000_000))
-took = time.time() - start
-print(total)
-print(took < 5)`,
-          },
-          {
-            type: 'p',
-            text: '`time.time()` is the number of seconds since 1 January 1970. Subtract two readings to time a piece of code. `time.sleep(2)` makes the program wait 2 seconds.',
-          },
-        ],
-      },
-      {
-        id: 's13-find',
-        title: 'Finding what is inside a module',
-        blocks: [
-          {
-            type: 'p',
-            text: 'You do not need to remember everything. Python can tell you what a module has.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import math
-
-print(math.sqrt.__doc__)
-print("floor" in dir(math))
-print(len(dir(math)) > 40)`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`dir(module)` lists the names inside a module.',
-              '`help(module.name)` shows the full help text (best in a terminal or IDLE).',
-              'The Python documentation at docs.python.org has an example for every module.',
-            ],
           },
         ],
       },
@@ -6218,63 +6001,6 @@ print(shapes.square_area(5))`,
             tone: 'tip',
             title: 'This one needs two real files',
             text: 'The Try it boxes run one piece of code, so these two boxes are for reading. Try them on your own computer, or in your IDE, with both files in one folder.',
-          },
-          { type: 'h3', text: '__name__ == "__main__"' },
-          {
-            type: 'p',
-            text: 'Every file has a built-in name called `__name__`. When you **run** the file directly it is `"__main__"`. When another file **imports** it, `__name__` is the module name instead.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`print(__name__)
-
-def main():
-    print("Running as the main program")
-
-if __name__ == "__main__":
-    main()`,
-          },
-          {
-            type: 'p',
-            text: 'Code under `if __name__ == "__main__":` runs **only when the file is started directly**, not when it is imported. That is how a module can have test code that stays quiet when imported.',
-          },
-        ],
-      },
-      {
-        id: 's13-packages',
-        title: 'Packages',
-        blocks: [
-          {
-            type: 'p',
-            text: 'A **package** is a **folder** of modules. Python knows a folder is a package when it holds a file called `__init__.py` (it can be empty).',
-          },
-          {
-            type: 'code',
-            label: 'A small package',
-            code: raw`my_project/
-    main.py
-    tools/
-        __init__.py
-        maths.py
-        text.py`,
-          },
-          {
-            type: 'code',
-            label: 'main.py',
-            code: raw`from tools import maths
-from tools.text import shout
-
-print(maths.double(4))
-print(shout("hi"))`,
-            output: '8\nHI!',
-          },
-          {
-            type: 'ul',
-            items: [
-              '`tools.maths` means: the `maths` module inside the `tools` package.',
-              'Big libraries such as `numpy` and `pandas` are packages with many modules inside.',
-            ],
           },
         ],
       },
@@ -6338,41 +6064,6 @@ print(reply.status_code)`,
           {
             type: 'p',
             text: '`200` means "OK". That is the web server saying the page was found.',
-          },
-        ],
-      },
-      {
-        id: 's13-venv',
-        title: 'Virtual environments and requirements.txt',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Different projects may need different versions of the same package. A **virtual environment** gives each project its **own private set of packages**.',
-          },
-          {
-            type: 'code',
-            label: 'Terminal commands (Windows)',
-            code: raw`python -m venv venv
-venv\Scripts\activate
-pip install requests
-pip freeze > requirements.txt
-deactivate`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`python -m venv venv` makes a folder called `venv` for this project.',
-              '`activate` switches it on. The prompt starts with `(venv)`.',
-              '`pip freeze > requirements.txt` saves the list of packages and versions.',
-              'A friend can then run `pip install -r requirements.txt` to get the same packages.',
-              '`deactivate` switches it off.',
-            ],
-          },
-          {
-            type: 'note',
-            tone: 'tip',
-            title: 'On Mac or Linux',
-            text: 'Use `python3` instead of `python`, and activate with `source venv/bin/activate`.',
           },
         ],
       },
@@ -6447,11 +6138,11 @@ names = ["Aman", "Ankit", "Neha", "Rohit", "Sara"]
             type: 'ul',
             items: [
               'Write a program that rolls **two dice 100 times** and counts how many times the total is 7.',
-              'Write a function that makes a **random password** of any length.',
-              'Ask for a birth date as text (`dd/mm/yyyy`), read it with `strptime`, and print the **age** and the **weekday** of birth.',
+              'Write a **guessing game**: the computer picks a number from 1 to 10 with `randint`, and you guess until you are right.',
+              'Print today\'s date in the shape `05 August 2026`, and the number of **days left** until the end of the year.',
               'Make your own module `mytools.py` with two functions, then import it in another file.',
               'Install a package with `pip install` and print its version with `pip show`.',
-              'Revise: **import styles**, `math`, `random`, `datetime`, **modules vs packages**, `pip`.',
+              'Revise: **import styles**, `math`, `random`, `datetime`, **your own module**, `pip`.',
             ],
           },
           {
