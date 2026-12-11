@@ -7386,42 +7386,6 @@ print(np.array([1, 2, 3], dtype=np.float64).dtype)`,
             title: 'Whole numbers: int64 or int32?',
             text: 'On most computers `np.array([1, 2, 3]).dtype` is `int64`. In the browser version of Python used by these boxes it can show `int32`. Both are whole numbers. To be sure, ask for the type you want with `dtype=`.',
           },
-          { type: 'h3', text: 'Mixed types become one type' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-print(np.array([1, 2.5, 3]))
-print(np.array([1, 2.5, 3]).dtype)
-print(np.array([1, "a", 3]))
-print(np.array([True, 2, 3.5]))`,
-          },
-          {
-            type: 'ul',
-            items: [
-              'NumPy picks a type that fits **everything**: ints and floats become floats.',
-              'Text and numbers together become **text**.',
-              'A `True` becomes `1.0` when mixed with floats.',
-            ],
-          },
-          { type: 'h3', text: 'Changing the type: astype' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-a = np.array([1.9, 2.5, 3.1])
-print(a.astype(int))
-print(a.astype(str))
-
-b = np.array([0, 1, 2, 0])
-print(b.astype(bool))`,
-          },
-          {
-            type: 'p',
-            text: '`astype` makes a **new** array. Turning floats into ints **cuts off** the decimals (it does not round).',
-          },
         ],
       },
       {
@@ -7548,33 +7512,6 @@ print(a[-1, -1])`,
               '`a[1][2]` also works (index twice), but `a[1, 2]` is the NumPy way and is faster.',
             ],
           },
-          { type: 'h3', text: 'One whole row' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-a = np.array([[1, 2, 3],
-              [4, 5, 6],
-              [7, 8, 9]])
-
-print(a[0])
-print(a[2])
-print(a[1][1])`,
-          },
-          {
-            type: 'code',
-            label: 'Work out the output first, then press Run to check',
-            runnable: true,
-            code: raw`import numpy as np
-
-a = np.array([[10, 20, 30],
-              [40, 50, 60]])
-
-print(a[1, 0])
-print(a[0, -1])
-print(a[1])`,
-          },
         ],
       },
       {
@@ -7685,18 +7622,6 @@ print(a[2:, 2:])`,
             title: 'The colon means "all"',
             text: 'A lone `:` means **everything in that direction**. `a[:, 1]` reads as "all rows, column 1". Say it aloud as you write it.',
           },
-          { type: 'h3', text: 'Changing a block' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-a = np.zeros((3, 4), dtype=np.int8)
-a[1, :] = 5
-a[:, 3] = 9
-a[0:2, 0:2] = 1
-print(a)`,
-          },
         ],
       },
       {
@@ -7725,22 +7650,6 @@ print(marks[(marks > 40) & (marks < 80)])`,
             tone: 'warn',
             title: 'Use & and |, with brackets',
             text: 'Combine conditions with `&` (and) and `|` (or), and put **each condition in brackets**. The words `and` and `or` do not work on whole arrays.',
-          },
-          { type: 'h3', text: 'Change items that match' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-marks = np.array([45, 82, 67, 91, 38, 74])
-marks[marks < 50] = 50
-print(marks)
-
-print((marks > 70).sum())`,
-          },
-          {
-            type: 'p',
-            text: '`True` counts as `1`, so `(marks > 70).sum()` counts **how many** items match.',
           },
           { type: 'h3', text: 'Fancy indexing: a list of positions' },
           {
@@ -7814,75 +7723,6 @@ print(a.mean(axis=0))`,
               '`axis=0` collapses the **rows**, so you get one answer per **column**: `[5 7 9]`.',
               '`axis=1` collapses the **columns**, so you get one answer per **row**: `[ 6 15]`.',
             ],
-          },
-          { type: 'h3', text: 'Two arrays together' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-a = np.array([1, 2, 3])
-b = np.array([10, 20, 30])
-
-print(a + b)
-print(a * b)
-print(b / a)
-print(a ** 2)
-print(np.sqrt(np.array([4, 9, 16])))`,
-          },
-          {
-            type: 'p',
-            text: 'Arrays of the **same shape** are combined **item by item**. An array and a single number also work: the number is used for every item. This is called **broadcasting**.',
-          },
-        ],
-      },
-      {
-        id: 's16-example',
-        title: 'Example: a marks table',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Rows are students, columns are subjects (maths, science, english).',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-marks = np.array([
-    [85, 90, 78],
-    [70, 65, 80],
-    [92, 88, 95],
-    [55, 60, 48],
-])
-
-print("Shape:", marks.shape)
-print("Student totals:", marks.sum(axis=1))
-print("Subject averages:", marks.mean(axis=0))
-print("Best maths mark:", marks[:, 0].max())
-print("Top student (row):", marks.sum(axis=1).argmax())
-print("Marks below 50:", marks[marks < 50])`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`marks[:, 0]` is the **maths column**.',
-              '`sum(axis=1)` adds each **student**. `mean(axis=0)` averages each **subject**.',
-              '`argmax()` gives the **position** of the best total, which is the student number (starting at `0`).',
-            ],
-          },
-          {
-            type: 'code',
-            label: 'Your turn: add 5 bonus marks to every mark, then print the new student totals',
-            runnable: true,
-            code: raw`import numpy as np
-
-marks = np.array([
-    [85, 90, 78],
-    [70, 65, 80],
-])
-
-`,
           },
         ],
       },
@@ -7975,7 +7815,7 @@ a = np.arange(1, 11)
             type: 'note',
             tone: 'tip',
             title: 'Next class',
-            text: 'More NumPy, or Pandas basics: tables of data with Series and DataFrame.',
+            text: 'NumPy operations: more maths with arrays.',
           },
         ],
       },

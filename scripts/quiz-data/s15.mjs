@@ -35,11 +35,6 @@ print(np.array([[1], [2], [3]]).shape)`],
 print(np.array([1.5, 2.5, 3.5]).dtype)`],
   [`What is the dtype of np.array([True, False])?`, `bool`, [`int8`, `str`, `float64`], `True and False make a bool array.`, `import numpy as np
 print(np.array([True, False]).dtype)`],
-  [`What does np.array([1, 2.5, 3]) show?`, `[1.  2.5 3. ]`, [`[1 2.5 3]`, `[1, 2.5, 3]`, `['1' '2.5' '3']`], `Ints and floats become floats.`, `import numpy as np
-print(np.array([1, 2.5, 3]))`],
-  [`What do you get when you mix numbers and text in one array?`, `All items become text`, [`All items become 0`, `An error`, `Numbers stay numbers`], `NumPy picks one type that fits everything.`],
-  [`What does np.array([1.9, 2.5, 3.1]).astype(int) give?`, `[1 2 3]`, [`[2 2 3]`, `[2 3 3]`, `[1.9 2.5 3.1]`], `astype to int cuts off the decimals and does not round.`, `import numpy as np
-print(np.array([1.9, 2.5, 3.1]).astype(int))`],
   [`What does np.arange(1, 13).reshape(3, 4) make?`, `A table with 3 rows and 4 columns`, [`A table with 4 rows and 3 columns`, `An error`, `A list of 12 lists`], `reshape keeps the same numbers.`],
   [`Which reshape fails for an array with 12 items?`, `reshape(5, 3)`, [`reshape(3, 4)`, `reshape(2, 6)`, `reshape(12, 1)`], `5 times 3 is 15, not 12.`],
   [`What does -1 mean in a.reshape(3, -1)?`, `Work this size out for me`, [`Make the array negative`, `Reverse the array`, `Remove the last item`], `NumPy works out the missing size.`],
@@ -90,7 +85,6 @@ print(a)`],
   [`What does a[0:2, 1:3] give for np.arange(1, 17).reshape(4, 4)?`, `[[2 3] [6 7]]`, [`[[1 2] [5 6]]`, `[[2 3 4] [6 7 8]]`, `[[2 3]]`], `Rows 0 and 1, columns 1 and 2.`],
   [`What does marks[marks > 80] do for a NumPy array?`, `Keeps only the items bigger than 80`, [`Sets every item to 80`, `Sorts the array`, `Counts the items`], `The True and False mask works as a filter.`],
   [`Which operators join array conditions?`, `& for and, | for or, with each condition in brackets`, [`and, or, without brackets`, `&& and ||`, `+ and -`], `The words and and or do not work on whole arrays.`],
-  [`What does (marks > 70).sum() count?`, `How many items are bigger than 70`, [`The total of all marks`, `The biggest mark`, `The number of rows`], `True counts as 1.`],
   [`What does a[[0, 2, 4]] do?`, `Picks the items at positions 0, 2 and 4`, [`Picks items 0 to 4`, `Makes three copies of a`, `Gives an error`], `A list of positions is called fancy indexing.`],
   [`What does a.sum(axis=0) do for a 2D array?`, `Adds down each column`, [`Adds across each row`, `Adds everything into one number`, `Gives an error`], `axis=0 works down the columns, one answer per column.`],
   [`What does a.sum(axis=1) give for [[1, 2, 3], [4, 5, 6]]?`, `[ 6 15]`, [`[5 7 9]`, `21`, `[ 3 15]`], `axis=1 adds across each row.`, `import numpy as np
