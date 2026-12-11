@@ -6253,22 +6253,6 @@ f.close()
 
 print(open("names.txt").read())`,
           },
-          { type: 'h3', text: 'writelines' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`lines = ["one\n", "two\n", "three\n"]
-
-f = open("numbers.txt", "w")
-f.writelines(lines)
-f.close()
-
-print(open("numbers.txt").read())`,
-          },
-          {
-            type: 'p',
-            text: '`writelines` writes a list of strings, but it does **not** add the `\\n` for you. Put it in each string.',
-          },
         ],
       },
       {
@@ -6394,37 +6378,6 @@ print("Total:", total)`,
         ],
       },
       {
-        id: 's14-pointer',
-        title: 'The file position',
-        blocks: [
-          {
-            type: 'p',
-            text: 'A file remembers **where you are** in it. After `read()` you are at the **end**, so a second `read()` gives an **empty string**.',
-          },
-          {
-            type: 'code',
-            label: 'Work out the output first, then press Run to check',
-            runnable: true,
-            code: raw`with open("p.txt", "w") as f:
-    f.write("abc")
-
-with open("p.txt") as f:
-    print(repr(f.read()))
-    print(repr(f.read()))
-    f.seek(0)
-    print(repr(f.read()))`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`f.seek(0)` jumps back to the start.',
-              '`f.tell()` tells you the current position.',
-              'To read the file again, just open it again in a new `with`.',
-            ],
-          },
-        ],
-      },
-      {
         id: 's14-append',
         title: 'Appending',
         blocks: [
@@ -6463,59 +6416,6 @@ with open("w.txt") as f:
             tone: 'warn',
             title: '"w" erases the file',
             text: 'Opening an existing file with `"w"` throws away what was in it, **even if you never write anything**. Use `"a"` when you want to keep the old content.',
-          },
-        ],
-      },
-      {
-        id: 's14-examples',
-        title: 'Examples with text files',
-        blocks: [
-          { type: 'h3', text: 'Count lines and words' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`with open("poem.txt", "w") as f:
-    f.write("Roses are red\nViolets are blue\nPython is fun\n")
-
-lines = 0
-words = 0
-with open("poem.txt") as f:
-    for line in f:
-        lines += 1
-        words += len(line.split())
-
-print("Lines:", lines)
-print("Words:", words)`,
-          },
-          { type: 'h3', text: 'Search for a word' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`with open("poem.txt", "w") as f:
-    f.write("Roses are red\nViolets are blue\nPython is fun\n")
-
-with open("poem.txt") as f:
-    for number, line in enumerate(f, start=1):
-        if "are" in line:
-            print(number, line.strip())`,
-          },
-          { type: 'h3', text: 'Copy a file with changes' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`with open("small.txt", "w") as f:
-    f.write("hello\nworld\n")
-
-with open("small.txt") as src, open("big.txt", "w") as dst:
-    for line in src:
-        dst.write(line.upper())
-
-with open("big.txt") as f:
-    print(f.read())`,
-          },
-          {
-            type: 'p',
-            text: 'One `with` can open **two files** at once, separated by a comma.',
           },
         ],
       },
@@ -6570,126 +6470,6 @@ print(os.path.exists("here.txt"))`,
             tone: 'tip',
             title: 'Next class',
             text: 'There is a better way to handle a missing file than checking first: `try` and `except`. We learn it in the next session.',
-          },
-        ],
-      },
-      {
-        id: 's14-paths',
-        title: 'Paths and encoding',
-        blocks: [
-          {
-            type: 'p',
-            text: 'A **path** says where a file is. A name like `"data.txt"` means "in the **current folder**" (the folder the program runs from).',
-          },
-          {
-            type: 'ul',
-            items: [
-              '**Relative path:** `"data/marks.txt"` starts from the current folder.',
-              '**Absolute path:** `"C:/Users/Aman/marks.txt"` starts from the drive.',
-            ],
-          },
-          {
-            type: 'note',
-            tone: 'warn',
-            title: 'Backslashes on Windows',
-            text: 'Write `"C:/Users/Aman/marks.txt"` with **forward slashes**, or a raw string `r"C:\\Users\\Aman\\marks.txt"`. A plain `"C:\\new\\table.txt"` breaks, because `\\n` and `\\t` are special characters.',
-          },
-          { type: 'h3', text: 'pathlib' },
-          {
-            type: 'p',
-            text: 'The `pathlib` module treats a path as an object. `write_text` and `read_text` do a whole file in one line.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`from pathlib import Path
-
-p = Path("quick.txt")
-p.write_text("Short and sweet")
-print(p.read_text())
-print(p.exists())
-print(p.suffix)`,
-          },
-          { type: 'h3', text: 'Encoding' },
-          {
-            type: 'p',
-            text: 'A text file stores letters as numbers using an **encoding**. Use **`encoding="utf-8"`** so names like `Zoë` or Hindi text are safe on every computer.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`with open("name.txt", "w", encoding="utf-8") as f:
-    f.write("Zoë")
-
-with open("name.txt", encoding="utf-8") as f:
-    print(f.read())`,
-          },
-        ],
-      },
-      {
-        id: 's14-todo',
-        title: 'Example: a to-do list',
-        blocks: [
-          {
-            type: 'p',
-            text: 'A to-do list that **keeps its tasks** between runs. It uses `input()`, so run it on your own computer.',
-          },
-          {
-            type: 'code',
-            label: 'todo.py (run it on your computer)',
-            code: raw`FILE = "todo.txt"
-
-def load():
-    tasks = []
-    try:
-        with open(FILE) as f:
-            for line in f:
-                tasks.append(line.strip())
-    except FileNotFoundError:
-        pass
-    return tasks
-
-def save(tasks):
-    with open(FILE, "w") as f:
-        for task in tasks:
-            f.write(task + "\n")
-
-tasks = load()
-print("You have", len(tasks), "tasks")
-
-new = input("New task (or press Enter to skip): ")
-if new:
-    tasks.append(new)
-    save(tasks)
-
-for i, task in enumerate(tasks, start=1):
-    print(i, task)`,
-            output: 'You have 0 tasks\nNew task (or press Enter to skip): Buy milk\n1 Buy milk',
-          },
-          {
-            type: 'p',
-            text: 'Run it twice. The second run starts with `You have 1 tasks`, because the list was **saved in a file**. (The `try` and `except` part is next class.)',
-          },
-          { type: 'h3', text: 'The same idea, without input()' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`def save(tasks):
-    with open("todo.txt", "w") as f:
-        for task in tasks:
-            f.write(task + "\n")
-
-def load():
-    with open("todo.txt") as f:
-        return [line.strip() for line in f]
-
-save(["Buy milk", "Call Neha", "Study Python"])
-tasks = load()
-tasks.append("Do homework")
-save(tasks)
-
-for i, task in enumerate(load(), start=1):
-    print(i, task)`,
           },
         ],
       },
@@ -6756,120 +6536,6 @@ with open("marks.csv", newline="") as f:
             type: 'p',
             text: 'Each row is a **list of strings**. The numbers come back as text, such as `"85"`. Convert them with `int()`.',
           },
-          { type: 'h3', text: 'Skipping the header' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import csv
-
-with open("marks.csv", "w", newline="") as f:
-    csv.writer(f).writerows([["name", "maths"], ["Aman", 85], ["Ankit", 70]])
-
-with open("marks.csv", newline="") as f:
-    reader = csv.reader(f)
-    header = next(reader)
-    print("Columns:", header)
-    for name, maths in reader:
-        print(name, int(maths) + 5)`,
-          },
-          {
-            type: 'p',
-            text: '`next(reader)` takes the first row (the header) off, so the loop starts at the data.',
-          },
-        ],
-      },
-      {
-        id: 's14-dictcsv',
-        title: 'DictReader and DictWriter',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Instead of numbering the columns, use **names**. `DictReader` gives each row as a **dictionary**, using the header as the keys.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import csv
-
-with open("marks.csv", "w", newline="") as f:
-    csv.writer(f).writerows([
-        ["name", "maths", "science"],
-        ["Aman", 85, 90],
-        ["Ankit", 70, 65],
-        ["Neha", 92, 88],
-    ])
-
-with open("marks.csv", newline="") as f:
-    for row in csv.DictReader(f):
-        print(row["name"], row["maths"])`,
-          },
-          { type: 'h3', text: 'DictWriter' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import csv
-
-students = [
-    {"name": "Aman", "city": "Delhi"},
-    {"name": "Neha", "city": "Pune"},
-]
-
-with open("people.csv", "w", newline="") as f:
-    writer = csv.DictWriter(f, fieldnames=["name", "city"])
-    writer.writeheader()
-    writer.writerows(students)
-
-print(open("people.csv").read())`,
-          },
-          {
-            type: 'p',
-            text: '`fieldnames` sets the column order. `writeheader()` writes the first line.',
-          },
-        ],
-      },
-      {
-        id: 's14-marks',
-        title: 'Example: marks report',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Read a CSV of marks, work out each student\'s total and average, find the topper, and write a **report file**.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import csv
-
-with open("marks.csv", "w", newline="") as f:
-    csv.writer(f).writerows([
-        ["name", "maths", "science", "english"],
-        ["Aman", 85, 90, 78],
-        ["Ankit", 70, 65, 80],
-        ["Neha", 92, 88, 95],
-    ])
-
-results = []
-with open("marks.csv", newline="") as f:
-    for row in csv.DictReader(f):
-        marks = [int(row["maths"]), int(row["science"]), int(row["english"])]
-        results.append((row["name"], sum(marks), sum(marks) / 3))
-
-topper = max(results, key=lambda r: r[1])
-
-with open("report.txt", "w") as out:
-    for name, total, avg in results:
-        out.write(f"{name}: total {total}, average {avg:.1f}\n")
-    out.write(f"Topper: {topper[0]}\n")
-
-print(open("report.txt").read())`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`max(..., key=lambda ...)` from the advanced functions class finds the top total.',
-              'We read one file and wrote another in the same program.',
-            ],
-          },
         ],
       },
       {
@@ -6882,7 +6548,7 @@ print(open("report.txt").read())`,
               '**Opening with `"w"` when you meant `"a"`.** The old content is gone.',
               '**Forgetting `\\n`.** All the text ends up on **one line**.',
               '**Forgetting `close()`.** Use `with` and you never forget.',
-              '**Reading twice.** The second `read()` is empty. Open the file again, or use `seek(0)`.',
+              '**Reading twice.** The second `read()` is empty. Open the file again.',
               '**Using numbers from a file as numbers.** They are strings. Use `int()` first.',
               '**Writing a number.** `f.write(5)` is a `TypeError`. Write `str(5)`.',
               '**Missing `newline=""` with csv** (blank lines on Windows).',
@@ -6940,9 +6606,9 @@ print(open("report.txt").read())`,
               'Write a program that saves **5 names** typed by the user into `names.txt`, one per line.',
               'Read a text file and print the **longest line** and the **number of words**.',
               'Make a **contact book** that saves `name,phone` rows in a CSV and can search by name.',
-              'Read `marks.csv` and write a second CSV with the **total and average** added as new columns.',
+              'Save **names and marks** in a CSV, read it back, and print each student with **Pass** or **Fail**.',
               'Make a **diary** program: each run **appends** today\'s entry with the date from `datetime`.',
-              'Revise: **modes** `r`, `w`, `a`, `with`, `read`, `readline`, `readlines`, `csv.reader`, `DictReader`.',
+              'Revise: **modes** `r`, `w`, `a`, `with`, `read`, `readline`, `readlines`, `csv.writer`, `csv.reader`.',
             ],
           },
           {
