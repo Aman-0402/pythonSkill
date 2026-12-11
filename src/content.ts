@@ -7033,38 +7033,6 @@ report([])`,
         ],
       },
       {
-        id: 's15-assert',
-        title: 'assert',
-        blocks: [
-          {
-            type: 'p',
-            text: '`assert` checks that something is **true**. If it is false, Python raises an **`AssertionError`**. It is a quick way to test your own code.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`def square(n):
-    return n * n
-
-assert square(4) == 16
-assert square(-3) == 9
-print("All tests passed")
-
-try:
-    assert square(5) == 20, "square(5) should be 25"
-except AssertionError as e:
-    print("Test failed:", e)`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`assert condition, "message"` shows the message if the condition is false.',
-              'Use `assert` to check your **own** code. Use `try` and `except` for problems that can happen in real use, like bad input or a missing file.',
-            ],
-          },
-        ],
-      },
-      {
         id: 's15-mistakes',
         title: 'Common mistakes',
         blocks: [

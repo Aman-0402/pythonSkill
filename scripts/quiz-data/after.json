@@ -505,9 +505,6 @@
   "How big should a try block be?": "Common mistakes",
   "Which line of a traceback should you read first?": "Reading a traceback",
   "What do the File ... line N lines of a traceback show?": "Reading a traceback",
-  "What does assert square(5) == 25 do when it is true?": "assert",
-  "What error does a failing assert raise?": "assert",
-  "When should you use try and except instead of assert?": "assert",
   "What does the loop with try, continue and break do for safe number input?": "Example: safe number input",
   "Why use try for a missing file instead of checking first?": "Exceptions and files"
  }
