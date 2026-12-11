@@ -6976,24 +6976,6 @@ with open("hello.txt", "w") as f:
 print(read_file("hello.txt"))
 print(read_file("missing.txt"))`,
           },
-          { type: 'h3', text: 'finally with a file opened by hand' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`f = open("temp.txt", "w")
-try:
-    f.write("saving...")
-    print(10 / 0)
-except ZeroDivisionError:
-    print("something went wrong")
-finally:
-    f.close()
-    print("file closed:", f.closed)`,
-          },
-          {
-            type: 'p',
-            text: '`with` does this job for you, but `finally` is the idea behind it: **clean up no matter what**.',
-          },
         ],
       },
       {

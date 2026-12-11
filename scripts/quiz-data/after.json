@@ -494,7 +494,7 @@
   "What is printed?\n\ntry:\n    print(10 / 2)\nexcept ZeroDivisionError:\n    print(\"error\")\nelse:\n    print(\"ok\")\nfinally:\n    print(\"done\")": "else and finally",
   "What is printed?\n\ntry:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"error\")\nelse:\n    print(\"ok\")\nfinally:\n    print(\"done\")": "else and finally",
   "What does a function print when try returns a value and finally has a print?": "finally runs even with return",
-  "What is the main job of finally?": "finally with a file opened by hand",
+  "What is the main job of finally?": "else and finally",
   "What does the raise keyword do?": "Raising your own errors",
   "Which error fits raise when a function gets age -3?": "Raising your own errors",
   "Which part catches the error: the function that raises it or the code that calls it?": "Raising your own errors",
