@@ -32,8 +32,6 @@ print(np.array([0, 25, 37, 100]) * 9 / 5 + 32)`],
   [`Do shapes (2, 3) and (2, 1) broadcast together?`, `Yes, the 1 is stretched to 3`, [`No, the shapes differ`, `Only for text`, `Only if the array is square`], `A size of 1 can always be stretched.`],
   [`What error appears for np.ones((2, 3)) + np.array([1, 2])?`, `ValueError`, [`NameError`, `SyntaxError`, `KeyError`], `The shapes cannot be broadcast together.`],
   [`What does np.where(marks >= 50, "Pass", "Fail") do?`, `Picks Pass where the test is true and Fail where it is false`, [`Finds the position of 50`, `Sorts the marks`, `Prints Pass once`], `It is a vectorised if and else.`],
-  [`What does np.clip(np.array([-5, 3, 12, 7, 20]), 0, 10) give?`, `[ 0  3 10  7 10]`, [`[-5  3 12  7 20]`, `[0 3 0 7 0]`, `[ 0  3 10  7 20]`], `Below 0 becomes 0 and above 10 becomes 10.`, `import numpy as np
-print(np.clip(np.array([-5, 3, 12, 7, 20]), 0, 10))`],
   [`What does (marks > 90).any() mean?`, `True if at least one mark is above 90`, [`True if every mark is above 90`, `The number of marks above 90`, `The biggest mark`], `any needs just one match.`],
   [`What does (marks > 30).all() mean?`, `True only if every mark is above 30`, [`True if one mark is above 30`, `The number of marks`, `The smallest mark`], `all needs every item to match.`],
   [`What is printed?
@@ -56,10 +54,6 @@ print(np.array([1, 2, 3, 4, 1000]).mean())`],
   [`What does marks.sum(axis=0) give for a table with rows as students?`, `The total of each column (subject)`, [`The total of each row (student)`, `One total for everything`, `An error`], `axis=0 goes down the columns.`],
   [`What does marks.sum(axis=1) give for a table with rows as students?`, `The total of each row (student)`, [`The total of each column`, `One total for everything`, `An error`], `axis=1 goes across the rows.`],
   [`What does keepdims=True do in a.sum(axis=1, keepdims=True)?`, `Keeps the result as a table, shape (2, 1) for 2 rows`, [`Keeps the original array unchanged`, `Keeps only the first row`, `Raises an error`], `That lets you divide each row by its own total.`],
-  [`What does np.cumsum(np.array([5, 3, 8, 2, 7])) give?`, `[ 5  8 16 18 25]`, [`[5 3 8 2 7]`, `[25 20 17  9  7]`, `25`], `A running total.`, `import numpy as np
-print(np.cumsum(np.array([5, 3, 8, 2, 7])))`],
-  [`What does np.diff(np.array([5, 3, 8, 2, 7])) give?`, `[-2  5 -6  5]`, [`[ 2 -5  6 -5]`, `[5 3 8 2 7]`, `[-2  5 -6  5  0]`], `The change from each item to the next, one item shorter.`, `import numpy as np
-print(np.diff(np.array([5, 3, 8, 2, 7])))`],
   [`What does np.argsort(np.array([45, 82, 67, 91, 38])) give?`, `[4 0 2 1 3]`, [`[38 45 67 82 91]`, `[3 1 2 0 4]`, `[0 1 2 3 4]`], `argsort gives positions, and 38 is at position 4.`, `import numpy as np
 print(np.argsort(np.array([45, 82, 67, 91, 38])))`],
   [`What does np.unique(colours, return_counts=True) give back?`, `The different values and how many times each appears`, [`Only the first value`, `The sorted array only`, `An error`], `It returns two arrays: names and counts.`],
@@ -68,15 +62,10 @@ print(np.argsort(np.array([45, 82, 67, 91, 38])))`],
   [`What does np.concatenate([t1, t2], axis=1) do for two tables?`, `Puts the second table beside the first`, [`Puts the second table below the first`, `Adds the tables`, `Multiplies the tables`], `axis=1 adds more columns.`],
   [`Why does np.concatenate(a, b) fail?`, `The arrays must be given in a list, np.concatenate([a, b])`, [`concatenate does not exist`, `The arrays are too small`, `a and b must be strings`], `The second argument is the axis, not another array.`],
   [`What does a[:, np.newaxis] do to an array of shape (3,)?`, `Makes it a column of shape (3, 1)`, [`Makes it a row of shape (1, 3)`, `Removes it`, `Sorts it`], `newaxis adds a dimension of size 1.`],
-  [`Which gives a copy: ravel() or flatten()?`, `flatten() always gives a copy`, [`ravel() always gives a copy`, `Both always give views`, `Neither gives a copy`], `ravel returns a view when it can.`],
   [`What does rng.integers(1, 7, size=5) give?`, `Five whole numbers from 1 to 6`, [`Five whole numbers from 1 to 7`, `Five floats between 1 and 7`, `Seven numbers`], `The high value 7 is not included.`],
   [`What does rng.random(3) give?`, `Three floats from 0.0 up to but not including 1.0`, [`Three whole numbers`, `Three numbers between 1 and 3`, `The number 3`], `random gives floats between 0 and 1.`],
   [`What does a seed do for random numbers?`, `Makes the same numbers come out again`, [`Makes the numbers truly random`, `Makes the numbers bigger`, `Stops the generator`], `The same seed gives the same numbers.`],
   [`What is printed for comparing default_rng(42).random(4) with another default_rng(42).random(4) using np.array_equal?`, `True`, [`False`, `None`, `An error`], `Same seed, same numbers.`, `import numpy as np
 print(np.array_equal(np.random.default_rng(42).random(4), np.random.default_rng(42).random(4)))`],
-  [`What does rng.choice(names, size=3, replace=False) do?`, `Picks 3 different names`, [`Picks the same name 3 times`, `Picks 3 names and may repeat`, `Sorts the names`], `replace=False stops repeats.`],
-  [`What does rng.normal(170, 10, size=1000) make?`, `Bell-curve numbers around 170 with a spread of about 10`, [`Numbers from 170 to 1000`, `Numbers all equal to 170`, `Whole numbers from 10 to 170`], `The first number is the mean and the second is the standard deviation.`],
-  [`What does np.bincount(rolls) show?`, `How many times each whole number appears`, [`The sum of the rolls`, `The sorted rolls`, `The biggest roll`], `It counts the occurrences of 0, 1, 2 and so on.`],
   [`What does rng.shuffle(a) return?`, `None, it changes a in place`, [`A shuffled copy`, `The first item`, `The shuffled shape`], `Use rng.permutation(a) for a shuffled copy.`],
-  [`What does (a - a.min()) / (a.max() - a.min()) do?`, `Scales the numbers to run from 0 to 1`, [`Sorts the numbers`, `Finds the average`, `Rounds the numbers`], `The smallest becomes 0 and the biggest becomes 1.`],
 ]

@@ -7925,59 +7925,6 @@ celsius = np.array([0, 25, 37, 100])
 fahrenheit = celsius * 9 / 5 + 32
 print(fahrenheit)`,
           },
-          { type: 'h3', text: 'Add GST to every price' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-prices = np.array([100, 250, 80, 400])
-with_gst = np.round(prices * 1.18, 2)
-print(with_gst)
-print("Bill total:", with_gst.sum())`,
-          },
-          { type: 'h3', text: 'Distance between points' },
-          {
-            type: 'p',
-            text: 'The distance from the origin to the points `(3, 4)`, `(6, 8)` and `(5, 12)`:',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-x = np.array([3, 6, 5])
-y = np.array([4, 8, 12])
-
-distance = np.sqrt(x ** 2 + y ** 2)
-print(distance)`,
-          },
-          { type: 'h3', text: 'Is it really faster?' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-import time
-
-n = 300000
-data = list(range(n))
-arr = np.arange(n)
-
-t0 = time.time()
-slow = [x * 2 for x in data]
-t_list = time.time() - t0
-
-t0 = time.time()
-fast = arr * 2
-t_numpy = time.time() - t0
-
-print("Same answer:", slow[-1] == fast[-1])
-print("NumPy was faster:", t_numpy < t_list)`,
-          },
-          {
-            type: 'p',
-            text: 'The exact times change from computer to computer, but NumPy is usually **many times faster** on big data.',
-          },
         ],
       },
       {
@@ -8056,7 +8003,7 @@ print(marks - avg)`,
       },
       {
         id: 's17-cond',
-        title: 'Conditions: where, clip, any, all',
+        title: 'Conditions: where, any, all',
         blocks: [
           {
             type: 'p',
@@ -8087,19 +8034,6 @@ grade = np.where(marks >= 80, "A",
          np.where(marks >= 60, "B",
           np.where(marks >= 40, "C", "D")))
 print(grade)`,
-          },
-          { type: 'h3', text: 'clip: keep numbers in a range' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-a = np.array([-5, 3, 12, 7, 20])
-print(np.clip(a, 0, 10))`,
-          },
-          {
-            type: 'p',
-            text: 'Anything below `0` becomes `0`, and anything above `10` becomes `10`.',
           },
           { type: 'h3', text: 'any, all and counting' },
           {
@@ -8236,28 +8170,8 @@ print(a / totals)`,
       },
       {
         id: 's17-cum',
-        title: 'Cumulative maths and unique values',
+        title: 'Sorting and unique values',
         blocks: [
-          { type: 'h3', text: 'cumsum, cumprod and diff' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-daily = np.array([5, 3, 8, 2, 7])
-
-print(np.cumsum(daily))
-print(np.cumprod(np.array([1, 2, 3, 4])))
-print(np.diff(daily))`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`cumsum` is a **running total**: `5, 5+3, 5+3+8 ...`',
-              '`cumprod` is a running product.',
-              '`diff` is the **change** from one item to the next. It is one item shorter.',
-            ],
-          },
           { type: 'h3', text: 'sort and argsort' },
           {
             type: 'code',
@@ -8292,32 +8206,6 @@ print(counts)`,
         id: 's17-reshape',
         title: 'Reshaping',
         blocks: [
-          {
-            type: 'p',
-            text: 'Last class: `reshape`, `T` and `flatten`. A quick recap, then new tools.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-a = np.arange(1, 13)
-print(a.reshape(3, 4))
-print(a.reshape(2, -1).shape)
-print(a.reshape(3, 4).T.shape)
-print(a.reshape(3, 4).ravel())`,
-          },
-          {
-            type: 'table',
-            head: ['Name', 'What it does'],
-            rows: [
-              ['`ravel()`', 'flatten to 1D (a view when it can, so it is quick)'],
-              ['`flatten()`', 'flatten to 1D, always a **copy**'],
-              ['`np.expand_dims(a, axis)`', 'add a new dimension of size 1'],
-              ['`a[:, np.newaxis]`', 'also adds a dimension: row to column'],
-              ['`np.squeeze(a)`', 'remove dimensions of size 1'],
-            ],
-          },
           { type: 'h3', text: 'Rows into columns' },
           {
             type: 'code',
@@ -8358,7 +8246,7 @@ print(a + col)`,
       },
       {
         id: 's17-join',
-        title: 'Joining and splitting arrays',
+        title: 'Joining arrays',
         blocks: [
           {
             type: 'table',
@@ -8367,7 +8255,6 @@ print(a + col)`,
               ['`np.concatenate([a, b])`', 'join end to end (choose the `axis`)'],
               ['`np.vstack([a, b])`', 'stack **vertically**: add more rows'],
               ['`np.hstack([a, b])`', 'stack **horizontally**: add more columns'],
-              ['`np.split(a, 3)`', 'cut into 3 equal parts'],
             ],
           },
           {
@@ -8402,32 +8289,6 @@ print(np.concatenate([t1, t2], axis=1))`,
               '`axis=1` adds it **beside** the first (more columns).',
               'The sizes of the **other** direction must match.',
             ],
-          },
-          { type: 'h3', text: 'Adding a total column' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-marks = np.array([[85, 90, 78],
-                  [70, 65, 80]])
-
-totals = marks.sum(axis=1, keepdims=True)
-print(np.hstack([marks, totals]))`,
-          },
-          { type: 'h3', text: 'split' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-a = np.arange(1, 10)
-parts = np.split(a, 3)
-print(parts)
-print(len(parts))
-
-for p in parts:
-    print(p.sum())`,
           },
         ],
       },
@@ -8499,22 +8360,6 @@ print(np.array_equal(a, c))`,
         id: 's17-random-ex',
         title: 'Examples with random numbers',
         blocks: [
-          { type: 'h3', text: 'Roll a die 6000 times' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-rng = np.random.default_rng()
-rolls = rng.integers(1, 7, size=6000, dtype=np.int32)
-
-print(rolls.min(), rolls.max())
-print(np.bincount(rolls)[1:])`,
-          },
-          {
-            type: 'p',
-            text: '`bincount` counts how many times each number appears. Each face should come up about **1000** times. (`dtype=np.int32` is there because the browser Python here is 32-bit, and `bincount` refuses a bigger type on it.)',
-          },
           { type: 'h3', text: 'Random marks table' },
           {
             type: 'code',
@@ -8528,98 +8373,12 @@ print(marks.shape)
 print(marks.min() >= 35, marks.max() <= 100)
 print(marks.mean(axis=0).shape)`,
           },
-          { type: 'h3', text: 'Pick winners without repeats' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-names = np.array(["Aman", "Ankit", "Neha", "Rohit", "Sara", "Tara"])
-rng = np.random.default_rng()
-
-winners = rng.choice(names, size=3, replace=False)
-print(winners)
-print(len(set(winners)))`,
-          },
-          {
-            type: 'p',
-            text: '`replace=False` means the same name **cannot** be picked twice.',
-          },
-          { type: 'h3', text: 'Bell-curve numbers' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-rng = np.random.default_rng()
-heights = rng.normal(170, 10, size=10000)
-
-print(round(heights.mean()))
-print(round(heights.std()))`,
-          },
-          {
-            type: 'p',
-            text: 'The mean is close to `170` and the standard deviation close to `10`, as we asked.',
-          },
-          { type: 'h3', text: 'The older way' },
-          {
-            type: 'p',
-            text: 'You will see old code that uses `np.random.seed(5)`, `np.random.rand(3)` and `np.random.randint(1, 7, 5)`. They still work, but a **generator** (`default_rng`) is the recommended way today.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-np.random.seed(5)
-x = np.random.rand(3)
-
-np.random.seed(5)
-y = np.random.rand(3)
-
-print(np.array_equal(x, y))
-print(np.random.randint(1, 7, 5).shape)`,
-          },
         ],
       },
       {
         id: 's17-example',
         title: 'Example: marks analysis',
         blocks: [
-          {
-            type: 'p',
-            text: 'Put it all together. Rows are students, columns are maths, science and english.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-names = np.array(["Aman", "Ankit", "Neha", "Rohit"])
-marks = np.array([[85, 90, 78],
-                  [70, 65, 80],
-                  [92, 88, 95],
-                  [55, 60, 48]])
-
-total = marks.sum(axis=1)
-average = marks.mean(axis=1)
-grade = np.where(average >= 80, "A", np.where(average >= 60, "B", "C"))
-rank = np.argsort(-total)
-
-print("Totals :", total)
-print("Average:", np.round(average, 1))
-print("Grades :", grade)
-print("Best to worst:", names[rank])
-print("Hardest subject (lowest mean):", ["maths", "science", "english"][marks.mean(axis=0).argmin()])`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`np.where` makes the grades for everyone at once.',
-              '`argsort(-total)` sorts **biggest first** (the minus flips the order).',
-              '`names[rank]` uses the positions to **reorder the names**: fancy indexing.',
-            ],
-          },
           { type: 'h3', text: 'Standardising marks' },
           {
             type: 'p',
@@ -8719,7 +8478,7 @@ nums = np.arange(1, 9)
           },
           {
             type: 'code',
-            label: 'Your turn: print the running total of the daily sales',
+            label: 'Your turn: print only the sales that are above the average',
             runnable: true,
             code: raw`import numpy as np
 
@@ -8748,9 +8507,9 @@ rng = np.random.default_rng()
               'Roll **two dice 10 000 times** with NumPy and count how many times the total is **7**.',
               'Create a `5 x 4` marks table with random whole numbers from 35 to 100. Print each student\'s **average**, each subject\'s **highest** mark, and the student with the **best total**.',
               'Normalise an array so its smallest value becomes `0` and its biggest becomes `1`: `(a - a.min()) / (a.max() - a.min())`.',
-              'Use `np.where` and `np.clip` to cap all values above 100 at 100 and replace negative values with 0.',
+              'Use `np.where` twice: replace negative values with `0`, and values above `100` with `100`.',
               'Join two tables with `vstack` and `hstack`, and print the shape of each result.',
-              'Revise: broadcasting, `where`, aggregation with `axis`, `cumsum`, `concatenate`, `default_rng`.',
+              'Revise: broadcasting, `where`, aggregation with `axis`, `sort`, `concatenate`, `default_rng`.',
             ],
           },
           {
