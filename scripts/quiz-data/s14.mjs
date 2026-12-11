@@ -37,7 +37,6 @@ except ValueError as e:
   [`What error does open("nope.txt") cause when the file is missing?`, `FileNotFoundError`, [`NameError`, `ValueError`, `ModuleNotFoundError`], `Reading a missing file fails.`],
   [`What error does import mathh cause?`, `ModuleNotFoundError`, [`NameError`, `ImportantError`, `FileNotFoundError`], `No module has that name.`],
   [`Which error means the spaces at the start of a line are wrong?`, `IndentationError`, [`SpaceError`, `TabError only`, `NameError`], `Python uses indentation to know the blocks.`],
-  [`In except (ValueError, TypeError):, what do the brackets do?`, `Handle both errors with one plan`, [`Handle only the first error`, `Make an error`, `Skip the try block`], `A tuple of error names matches any of them.`],
   [`How does Python pick among several except blocks?`, `It runs the first one that matches, checking in order`, [`It runs all of them`, `It runs the last one`, `It picks at random`], `Put the specific error before the general one.`],
   [`What is printed?
 
@@ -86,40 +85,9 @@ finally:
   [`How big should a try block be?`, `Small, only the line that can fail`, [`As big as the whole program`, `Always 10 lines`, `It does not matter`], `A small block shows exactly what failed.`],
   [`Which line of a traceback should you read first?`, `The last line`, [`The first line`, `The middle line`, `Any line`], `It names the error and gives the reason.`],
   [`What do the File ... line N lines of a traceback show?`, `The chain of calls that led to the error`, [`The list of imported modules`, `The variables`, `The output so far`], `The last step is where it crashed.`],
-  [`What does print(type(x)) help you find?`, `Which type a value really has, which solves many TypeError problems`, [`The size of x`, `The name of the file`, `The line number`], `Text and numbers are easy to mix up.`],
-  [`What is print debugging?`, `Printing values to see what the program is doing`, [`Deleting all print lines`, `Using only the debugger`, `Printing the whole file`], `Remove the debug prints when you are done.`],
-  [`What is an off by one error?`, `Counting one step too many or too few, such as forgetting that range(5) stops at 4`, [`Using one line too many`, `Writing one extra space`, `Missing one import`], `Check your start and end values.`],
   [`What does assert square(5) == 25 do when it is true?`, `Nothing, the program carries on`, [`Prints True`, `Stops the program`, `Raises an error`], `assert only complains when the condition is false.`],
   [`What error does a failing assert raise?`, `AssertionError`, [`ValueError`, `TypeError`, `TestError`], `You can add a message after a comma.`],
   [`When should you use try and except instead of assert?`, `For problems that can happen in real use, like bad input or a missing file`, [`To test your own code`, `Never`, `Only inside loops`], `assert is for checking your own code.`],
-  [`What is printed?
-
-def to_number(text):
-    try:
-        return float(text)
-    except ValueError:
-        return None
-print(to_number("hello"))`, `None`, [`0`, `An error`, `hello`], `The except block returns None instead of crashing.`, `def to_number(text):
-    try:
-        return float(text)
-    except ValueError:
-        return None
-print(to_number("hello"))`],
-  [`What is printed?
-
-total = 0
-for line in ["80", "abc", "95"]:
-    try:
-        total += int(line)
-    except ValueError:
-        pass
-print(total)`, `175`, [`0`, `An error`, `80`], `The abc line is skipped and the loop carries on.`, `total = 0
-for line in ["80", "abc", "95"]:
-    try:
-        total += int(line)
-    except ValueError:
-        pass
-print(total)`],
   [`What does the loop with try, continue and break do for safe number input?`, `Keeps asking until the input is valid`, [`Asks exactly once`, `Asks three times`, `Never asks`], `break leaves the loop only when the input is good.`],
   [`Why use try for a missing file instead of checking first?`, `It handles the missing file and other problems too`, [`It is shorter in every case`, `Checking never works`, `try makes the file`], `try covers errors you did not think of.`],
 ]
