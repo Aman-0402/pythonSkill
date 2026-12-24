@@ -7985,20 +7985,6 @@ a = np.ones((2, 3))
 b = np.array([1, 2])
 print(a + b)`,
           },
-          { type: 'h3', text: 'Use it: subtract each subject\'s average' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-marks = np.array([[80, 70, 90],
-                  [60, 90, 75],
-                  [70, 80, 60]])
-
-avg = marks.mean(axis=0)
-print(avg)
-print(marks - avg)`,
-          },
         ],
       },
       {
@@ -8021,19 +8007,6 @@ print(result)
 
 bonus = np.where(marks < 50, marks + 5, marks)
 print(bonus)`,
-          },
-          { type: 'h3', text: 'Grades with more than two choices' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-marks = np.array([45, 82, 67, 91, 38, 74])
-
-grade = np.where(marks >= 80, "A",
-         np.where(marks >= 60, "B",
-          np.where(marks >= 40, "C", "D")))
-print(grade)`,
           },
           { type: 'h3', text: 'any, all and counting' },
           {
@@ -8145,27 +8118,6 @@ print(marks.argmax(axis=0))`,
               '`argmax(axis=0)`: which **student** (row number) has the top mark in each subject.',
             ],
           },
-          { type: 'h3', text: 'keepdims' },
-          {
-            type: 'p',
-            text: '`keepdims=True` keeps the result as a table, so it can be used in more maths.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-a = np.array([[1, 2, 3],
-              [4, 5, 6]])
-
-totals = a.sum(axis=1, keepdims=True)
-print(totals.shape)
-print(a / totals)`,
-          },
-          {
-            type: 'p',
-            text: 'Each item is divided by its **row total**, so every row now adds up to `1`.',
-          },
         ],
       },
       {
@@ -8199,48 +8151,6 @@ colours = np.array(["red", "blue", "red", "green", "blue", "red"])
 names, counts = np.unique(colours, return_counts=True)
 print(names)
 print(counts)`,
-          },
-        ],
-      },
-      {
-        id: 's17-reshape',
-        title: 'Reshaping',
-        blocks: [
-          { type: 'h3', text: 'Rows into columns' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-a = np.array([1, 2, 3])
-print(a.shape)
-
-col = a[:, np.newaxis]
-print(col)
-print(col.shape)
-
-row = col.reshape(1, 3)
-print(row.shape)
-
-print(np.squeeze(row).shape)`,
-          },
-          {
-            type: 'p',
-            text: 'A **1D** array `(3,)` is neither a row nor a column. `newaxis` turns it into a **column** `(3, 1)`, which broadcasting can then use.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-a = np.array([1, 2, 3])
-col = np.array([10, 20, 30])[:, np.newaxis]
-
-print(a + col)`,
-          },
-          {
-            type: 'p',
-            text: 'Every item of `a` is added to every item of `col`. This makes a **table of all the sums**, like a times table.',
           },
         ],
       },
@@ -8372,46 +8282,6 @@ marks = rng.integers(35, 101, size=(4, 3))
 print(marks.shape)
 print(marks.min() >= 35, marks.max() <= 100)
 print(marks.mean(axis=0).shape)`,
-          },
-        ],
-      },
-      {
-        id: 's17-example',
-        title: 'Example: marks analysis',
-        blocks: [
-          { type: 'h3', text: 'Standardising marks' },
-          {
-            type: 'p',
-            text: 'A **z-score** says how many standard deviations a mark is from the average. It lets you compare marks from different subjects.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-
-marks = np.array([[85, 90, 78],
-                  [70, 65, 80],
-                  [92, 88, 95],
-                  [55, 60, 48]])
-
-z = (marks - marks.mean(axis=0)) / marks.std(axis=0)
-print(np.round(z, 2))
-print(np.allclose(z.mean(axis=0), 0))`,
-          },
-          {
-            type: 'p',
-            text: 'Broadcasting does the work: the column averages are subtracted from **every row**. After standardising, each column has a mean of `0`, and `allclose` confirms it (`True`).',
-          },
-          {
-            type: 'code',
-            label: 'Your turn: print each student\'s percentage (out of 300), rounded to 1 decimal place',
-            runnable: true,
-            code: raw`import numpy as np
-
-marks = np.array([[85, 90, 78],
-                  [70, 65, 80]])
-
-`,
           },
         ],
       },
@@ -8641,15 +8511,6 @@ print(marks.name)`,
 stock = pd.Series({"apples": 30, "bananas": 12, "cherries": 45})
 print(stock)`,
           },
-          { type: 'h3', text: 'A single value for all' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-print(pd.Series(0, index=["a", "b", "c"]))
-print(pd.Series(range(1, 6)))`,
-          },
         ],
       },
       {
@@ -8712,21 +8573,6 @@ print(marks.idxmax())`,
               '`marks[marks > 85]` keeps only the matching rows.',
               '`idxmax()` gives the **label** of the biggest value (the topper\'s name).',
             ],
-          },
-          { type: 'h3', text: 'Series with Series' },
-          {
-            type: 'p',
-            text: 'When you add two Series, pandas lines the values up by **label**, not by position.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-a = pd.Series([1, 2, 3], index=["x", "y", "z"])
-b = pd.Series([10, 20, 30], index=["z", "y", "x"])
-
-print(a + b)`,
           },
         ],
       },
@@ -8832,104 +8678,12 @@ print(df)`,
             type: 'p',
             text: 'Rohit has no `age`, so pandas fills the gap with **`NaN`** (not a number): the sign of a **missing value**.',
           },
-          { type: 'h3', text: 'A list of lists, with column names' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-rows = [
-    ["Aman", 85, 90],
-    ["Ankit", 70, 65],
-    ["Neha", 92, 88],
-]
-
-df = pd.DataFrame(rows, columns=["name", "maths", "science"])
-print(df)`,
-          },
-          { type: 'h3', text: 'A NumPy array' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-import pandas as pd
-
-arr = np.array([[1, 2, 3],
-                [4, 5, 6]])
-
-df = pd.DataFrame(arr, columns=["a", "b", "c"], index=["row1", "row2"])
-print(df)`,
-          },
-          { type: 'h3', text: 'Your own row labels' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame(
-    {"maths": [85, 70, 92], "science": [90, 65, 88]},
-    index=["Aman", "Ankit", "Neha"],
-)
-print(df)
-print(df.loc["Neha"])`,
-          },
-          { type: 'h3', text: 'Series together make a DataFrame' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-maths = pd.Series([85, 70, 92], index=["Aman", "Ankit", "Neha"])
-science = pd.Series([90, 65, 88], index=["Aman", "Ankit", "Neha"])
-
-df = pd.DataFrame({"maths": maths, "science": science})
-print(df)`,
-          },
         ],
       },
       {
         id: 's18-generate',
         title: 'Creating data with code',
         blocks: [
-          {
-            type: 'p',
-            text: 'You do not have to type every value. Python and NumPy can **generate** the data.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "n": range(1, 6),
-    "square": [n ** 2 for n in range(1, 6)],
-    "double": [n * 2 for n in range(1, 6)],
-})
-print(df)`,
-          },
-          { type: 'h3', text: 'Random data' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-import pandas as pd
-
-rng = np.random.default_rng()
-df = pd.DataFrame(rng.integers(35, 101, size=(4, 3)),
-                  columns=["maths", "science", "english"])
-print(df.shape)
-print((df >= 35).all().all())`,
-          },
-          { type: 'h3', text: 'A range of dates' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-days = pd.date_range("2026-01-01", periods=4)
-sales = pd.Series([120, 80, 150, 95], index=days)
-print(sales)`,
-          },
           { type: 'h3', text: 'From CSV text' },
           {
             type: 'p',
@@ -9160,39 +8914,6 @@ print(df.sort_values("maths", ascending=False).head(2))`,
         ],
       },
       {
-        id: 's18-index',
-        title: 'Working with the index',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Any column can become the **index**, and the index can go back to being a column.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "name":  ["Aman", "Ankit", "Neha"],
-    "maths": [85, 70, 92],
-})
-
-by_name = df.set_index("name")
-print(by_name)
-print(by_name.loc["Neha", "maths"])
-
-print(by_name.reset_index())`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`set_index("name")` makes `name` the row labels.',
-              '`reset_index()` puts them back as a normal column and numbers the rows `0, 1, 2 ...`.',
-            ],
-          },
-        ],
-      },
-      {
         id: 's18-missing',
         title: 'Missing values (NaN)',
         blocks: [
@@ -9248,65 +8969,6 @@ print(df.dropna())`,
               ['`dropna()`', 'remove every row that has a gap'],
               ['`isna()`', 'find the gaps'],
             ],
-          },
-        ],
-      },
-      {
-        id: 's18-example',
-        title: 'Example: a class report',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Put it together: build a table, add columns, rank, and find the topper.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-import pandas as pd
-
-df = pd.DataFrame({
-    "name":    ["Aman", "Ankit", "Neha", "Rohit", "Sara"],
-    "maths":   [85, 70, 92, 55, 78],
-    "science": [90, 65, 88, 60, 82],
-    "english": [78, 80, 95, 48, 74],
-})
-
-df["total"] = df["maths"] + df["science"] + df["english"]
-df["average"] = (df["total"] / 3).round(1)
-df["grade"] = np.where(df["average"] >= 80, "A",
-              np.where(df["average"] >= 60, "B", "C"))
-
-ranked = df.sort_values("total", ascending=False)
-print(ranked[["name", "total", "average", "grade"]])
-
-print("Topper:", ranked.iloc[0]["name"])
-print("Class average:", round(df["average"].mean(), 1))
-print("Students with grade A:", (df["grade"] == "A").sum())`,
-          },
-          {
-            type: 'ul',
-            items: [
-              'Columns are added with simple maths on other columns.',
-              '`np.where` fills the grade column, as in the NumPy class.',
-              '`sort_values` ranks the table, and `iloc[0]` takes the top row.',
-            ],
-          },
-          {
-            type: 'code',
-            label: 'Your turn: add a column "percent" (total out of 300, rounded to 1 decimal) and print the table',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "name":    ["Aman", "Neha"],
-    "maths":   [85, 92],
-    "science": [90, 88],
-    "english": [78, 95],
-})
-df["total"] = df["maths"] + df["science"] + df["english"]
-
-`,
           },
         ],
       },
