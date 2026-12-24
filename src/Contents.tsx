@@ -13,6 +13,7 @@ const stages = [
   { name: 'Pandas', from: 17, to: 22 },
   { name: 'Charts', from: 23, to: 24 },
   { name: 'Projects', from: 25, to: 29 },
+  { name: 'Bonus', from: 30, to: 30 },
 ]
 
 export default function Contents() {

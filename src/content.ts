@@ -6,6 +6,18 @@ export type Block =
   | { type: 'code'; code: string; output?: string; label?: string; runnable?: boolean }
   | { type: 'note'; tone: 'tip' | 'warn'; title: string; text: string }
   | { type: 'table'; head: string[]; rows: string[][] }
+  | { type: 'window'; title: string; caption?: string; items: WindowItem[] }
+
+// A drawn picture of a Tkinter window (Tkinter cannot run in the browser). Items sit in a grid, like the grid() layout.
+export type WindowItem = {
+  kind: 'label' | 'button' | 'entry' | 'check' | 'radio' | 'list' | 'text' | 'scale'
+  text?: string
+  row?: number
+  col?: number
+  span?: number
+  on?: boolean
+  rows?: string[]
+}
 
 export type Section = { id: string; title: string; art?: string; blocks: Block[] }
 
@@ -14689,6 +14701,559 @@ print(model.predict(new).round(0))`,
             tone: 'tip',
             title: 'Well done',
             text: 'You came here to learn Python, and you leave able to turn data into decisions. Keep practising, keep building, and keep asking good questions.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'extra-tkinter-basics',
+    title: 'Extra: Tkinter Basics',
+    summary: 'Bonus session: build your first desktop windows with buttons, text boxes and labels.',
+    tag: 'Bonus',
+    hero: {
+      file: 'window.py',
+      lines: ['import tkinter as tk', 'root = tk.Tk()', 'tk.Label(root, text="Hello").pack()', 'root.mainloop()'],
+      output: 'A window opens with the word Hello',
+    },
+    sections: [
+      {
+        id: 's31-what',
+        title: 'What is Tkinter?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'So far our programs print text in a black console. **Tkinter** lets Python build a real **desktop window**: with buttons you click, boxes you type in, and labels that change. It is **built into Python**, so there is nothing to install.',
+          },
+          {
+            type: 'window',
+            title: 'Marks Calculator',
+            caption: 'A window like the ones we will build in this session',
+            items: [
+              { kind: 'label', text: 'Enter your marks:', row: 0, col: 0 },
+              { kind: 'entry', text: '85', row: 0, col: 1 },
+              { kind: 'button', text: 'Check grade', row: 1, col: 0, span: 2 },
+              { kind: 'label', text: 'Grade: A', row: 2, col: 0, span: 2 },
+            ],
+          },
+          {
+            type: 'note',
+            tone: 'tip',
+            title: 'Where it is used',
+            text: 'Small tools that people click instead of typing commands: a billing helper for a shop, a file renamer, a quiz app, a form to enter data. Data analysts use it to give teammates a simple tool.',
+          },
+          {
+            type: 'note',
+            tone: 'warn',
+            title: 'Run it on your own computer',
+            text: 'A window cannot open inside this web page, so the code boxes here only **show** the code and a picture of the window. Save each example as a `.py` file in VS Code and run it. Tkinter comes with Python on Windows and Mac.',
+          },
+        ],
+      },
+      {
+        id: 's31-window',
+        title: 'Getting started',
+        blocks: [
+          {
+            type: 'h3',
+            text: 'Your first window',
+          },
+          {
+            type: 'p',
+            text: 'Three steps: **import** tkinter, **create** the main window, and call **`mainloop()`** so the window stays open and waits for clicks.',
+          },
+          {
+            type: 'code',
+            label: 'first_window.py',
+            code: `import tkinter as tk      # tk is a short name for the library
+
+root = tk.Tk()            # 1. make the main window
+root.title("My first window")
+root.geometry("300x150")  # width x height in pixels
+
+root.mainloop()           # 2. keep it open until the user closes it`,
+          },
+          {
+            type: 'window',
+            title: 'My first window',
+            caption: 'An empty window: this is all the code above makes',
+            items: [{ kind: 'label', text: '', row: 0 }],
+          },
+          {
+            type: 'note',
+            tone: 'tip',
+            title: 'How it is used',
+            text: 'Every Tkinter program starts with these same lines. `root` is the window, and everything else you add (labels, buttons) goes **inside** `root`. Put `mainloop()` last.',
+          },
+        ],
+      },
+      {
+        id: 's31-label',
+        title: 'Showing text',
+        blocks: [
+          {
+            type: 'h3',
+            text: 'Label: show text',
+          },
+          {
+            type: 'p',
+            text: 'A **Label** shows text the user can read but not edit. Make it with `tk.Label(root, text="...")`, then place it with `.pack()`.',
+          },
+          {
+            type: 'code',
+            label: 'label.py',
+            code: `import tkinter as tk
+
+root = tk.Tk()
+root.title("Welcome")
+
+hello = tk.Label(root, text="Hello, Python learner!", font=("Arial", 16), fg="blue")
+hello.pack(padx=30, pady=20)   # pack puts it in the window
+
+root.mainloop()`,
+          },
+          {
+            type: 'window',
+            title: 'Welcome',
+            items: [{ kind: 'label', text: 'Hello, Python learner!' }],
+          },
+          {
+            type: 'note',
+            tone: 'tip',
+            title: 'Where it is used',
+            text: 'Titles, instructions and results: "Total: 450", "File saved", "Wrong password". `font` changes the size and style, `fg` the text colour, `padx` and `pady` add space around it.',
+          },
+        ],
+      },
+      {
+        id: 's31-button',
+        title: 'Buttons',
+        blocks: [
+          {
+            type: 'h3',
+            text: 'Button: do something on a click',
+          },
+          {
+            type: 'p',
+            text: 'A **Button** runs a function when it is clicked. Write the function first, then hand it over with `command=`. Notice there are **no brackets** after the function name.',
+          },
+          {
+            type: 'code',
+            label: 'button.py',
+            code: `import tkinter as tk
+
+def say_hello():
+    message.config(text="Hello! You clicked the button.")   # change the label
+
+root = tk.Tk()
+root.title("Click me")
+
+message = tk.Label(root, text="Nothing clicked yet")
+message.pack(padx=30, pady=10)
+
+tk.Button(root, text="Click me", command=say_hello).pack(pady=10)
+
+root.mainloop()`,
+          },
+          {
+            type: 'window',
+            title: 'Click me',
+            caption: 'After one click the label changes',
+            items: [
+              { kind: 'label', text: 'Hello! You clicked the button.', row: 0 },
+              { kind: 'button', text: 'Click me', row: 1 },
+            ],
+          },
+          {
+            type: 'note',
+            tone: 'tip',
+            title: 'How it is used',
+            text: 'Every action in an app is a button plus a function: Save, Calculate, Search, Clear. `label.config(text=...)` is how a function changes what the user sees.',
+          },
+        ],
+      },
+      {
+        id: 's31-entry',
+        title: 'Typing boxes',
+        blocks: [
+          {
+            type: 'h3',
+            text: 'Entry: let the user type',
+          },
+          {
+            type: 'p',
+            text: 'An **Entry** is a one-line text box. Read what was typed with `.get()`. It always gives **text**, so use `int()` or `float()` for numbers.',
+          },
+          {
+            type: 'code',
+            label: 'greeting.py',
+            code: `import tkinter as tk
+
+def greet():
+    name = name_box.get()                      # read the typed text
+    result.config(text="Hello, " + name + "!")
+
+root = tk.Tk()
+root.title("Greeting")
+
+tk.Label(root, text="Your name:").pack(pady=(15, 0))
+name_box = tk.Entry(root)
+name_box.pack(padx=30, pady=5)
+
+tk.Button(root, text="Greet me", command=greet).pack(pady=5)
+result = tk.Label(root, text="")
+result.pack(pady=(5, 15))
+
+root.mainloop()`,
+          },
+          {
+            type: 'window',
+            title: 'Greeting',
+            caption: 'The user typed Aman and clicked the button',
+            items: [
+              { kind: 'label', text: 'Your name:', row: 0 },
+              { kind: 'entry', text: 'Aman', row: 1 },
+              { kind: 'button', text: 'Greet me', row: 2 },
+              { kind: 'label', text: 'Hello, Aman!', row: 3 },
+            ],
+          },
+          {
+            type: 'note',
+            tone: 'tip',
+            title: 'Where it is used',
+            text: 'Any form: name, age, amount, search word, password. This is the tkinter version of `input()`, with the answer read by `.get()` when the user clicks.',
+          },
+        ],
+      },
+      {
+        id: 's31-layout',
+        title: 'Placing things',
+        blocks: [
+          {
+            type: 'h3',
+            text: 'Layout with pack',
+          },
+          {
+            type: 'p',
+            text: '**`pack()`** stacks widgets one under another, top to bottom. It is the quickest way to lay out a simple window. `side="left"` puts them side by side instead.',
+          },
+          {
+            type: 'code',
+            label: 'pack.py',
+            code: `import tkinter as tk
+
+root = tk.Tk()
+root.title("Pack")
+
+tk.Label(root, text="First").pack()
+tk.Label(root, text="Second").pack()
+tk.Button(root, text="Left").pack(side="left", padx=10, pady=10)
+tk.Button(root, text="Right").pack(side="left", padx=10, pady=10)
+
+root.mainloop()`,
+          },
+          {
+            type: 'window',
+            title: 'Pack',
+            caption: 'Labels stack down, the two buttons sit side by side',
+            items: [
+              { kind: 'label', text: 'First', row: 0, col: 0, span: 2 },
+              { kind: 'label', text: 'Second', row: 1, col: 0, span: 2 },
+              { kind: 'button', text: 'Left', row: 2, col: 0 },
+              { kind: 'button', text: 'Right', row: 2, col: 1 },
+            ],
+          },
+          {
+            type: 'h3',
+            text: 'Layout with grid',
+          },
+          {
+            type: 'p',
+            text: '**`grid(row=, column=)`** places widgets in a table of rows and columns. It is the best choice for forms: labels in column 0, boxes in column 1. Do not mix `pack` and `grid` in the same window.',
+          },
+          {
+            type: 'code',
+            label: 'grid.py',
+            code: `import tkinter as tk
+
+root = tk.Tk()
+root.title("Login")
+
+tk.Label(root, text="User").grid(row=0, column=0, padx=10, pady=5)
+tk.Entry(root).grid(row=0, column=1, padx=10)
+tk.Label(root, text="Password").grid(row=1, column=0, padx=10, pady=5)
+tk.Entry(root, show="*").grid(row=1, column=1, padx=10)   # show="*" hides typing
+tk.Button(root, text="Login").grid(row=2, column=0, columnspan=2, pady=10)
+
+root.mainloop()`,
+          },
+          {
+            type: 'window',
+            title: 'Login',
+            caption: 'A grid of 3 rows and 2 columns',
+            items: [
+              { kind: 'label', text: 'User', row: 0, col: 0 },
+              { kind: 'entry', text: 'aman', row: 0, col: 1 },
+              { kind: 'label', text: 'Password', row: 1, col: 0 },
+              { kind: 'entry', text: '*****', row: 1, col: 1 },
+              { kind: 'button', text: 'Login', row: 2, col: 0, span: 2 },
+            ],
+          },
+        ],
+      },
+      {
+        id: 's31-choices',
+        title: 'Choices',
+        blocks: [
+          {
+            type: 'h3',
+            text: 'Checkbutton and Radiobutton',
+          },
+          {
+            type: 'p',
+            text: 'A **Checkbutton** is a tick box (yes or no). **Radiobuttons** are a group where only **one** can be chosen. Both store their answer in a special variable: `tk.IntVar()` for a tick, `tk.StringVar()` for a choice. Read it with `.get()`.',
+          },
+          {
+            type: 'code',
+            label: 'choices.py',
+            code: `import tkinter as tk
+
+root = tk.Tk()
+root.title("Order")
+
+newsletter = tk.IntVar()      # 1 if ticked, 0 if not
+size = tk.StringVar(value="Medium")
+
+tk.Checkbutton(root, text="Send me the newsletter", variable=newsletter).pack(anchor="w", padx=20, pady=(15, 5))
+
+for choice in ["Small", "Medium", "Large"]:
+    tk.Radiobutton(root, text=choice, value=choice, variable=size).pack(anchor="w", padx=20)
+
+def show():
+    print(newsletter.get(), size.get())     # for example: 1 Medium
+
+tk.Button(root, text="Order", command=show).pack(pady=15)
+
+root.mainloop()`,
+          },
+          {
+            type: 'window',
+            title: 'Order',
+            caption: 'Newsletter ticked, Medium chosen',
+            items: [
+              { kind: 'check', text: 'Send me the newsletter', on: true, row: 0 },
+              { kind: 'radio', text: 'Small', row: 1 },
+              { kind: 'radio', text: 'Medium', on: true, row: 2 },
+              { kind: 'radio', text: 'Large', row: 3 },
+              { kind: 'button', text: 'Order', row: 4 },
+            ],
+          },
+          {
+            type: 'note',
+            tone: 'tip',
+            title: 'Where it is used',
+            text: 'Settings and order forms: "remember me", gender, size, payment type. The tick box is yes/no; the radio group is pick one from a few.',
+          },
+        ],
+      },
+      {
+        id: 's31-list',
+        title: 'Lists and messages',
+        blocks: [
+          {
+            type: 'h3',
+            text: 'Listbox: pick from a list',
+          },
+          {
+            type: 'p',
+            text: 'A **Listbox** shows many items. Fill it with `.insert("end", item)` in a loop. `curselection()` tells you which row the user clicked.',
+          },
+          {
+            type: 'code',
+            label: 'listbox.py',
+            code: `import tkinter as tk
+
+root = tk.Tk()
+root.title("Pick a city")
+
+cities = tk.Listbox(root, height=4)
+for city in ["Delhi", "Mumbai", "Pune", "Chennai"]:
+    cities.insert("end", city)
+cities.pack(padx=30, pady=10)
+
+def show():
+    picked = cities.get(cities.curselection())
+    label.config(text="You picked " + picked)
+
+tk.Button(root, text="OK", command=show).pack()
+label = tk.Label(root, text="")
+label.pack(pady=10)
+
+root.mainloop()`,
+          },
+          {
+            type: 'window',
+            title: 'Pick a city',
+            caption: 'Pune is selected and OK was clicked',
+            items: [
+              { kind: 'list', rows: ['Delhi', 'Mumbai', 'Pune', 'Chennai'], row: 0 },
+              { kind: 'button', text: 'OK', row: 1 },
+              { kind: 'label', text: 'You picked Pune', row: 2 },
+            ],
+          },
+          {
+            type: 'h3',
+            text: 'Message boxes',
+          },
+          {
+            type: 'p',
+            text: 'A small pop-up that tells the user something. Import `messagebox` from tkinter, then call `showinfo`, `showwarning` or `showerror`.',
+          },
+          {
+            type: 'code',
+            label: 'messagebox.py',
+            code: `import tkinter as tk
+from tkinter import messagebox
+
+def save():
+    messagebox.showinfo("Saved", "Your marks were saved.")
+
+root = tk.Tk()
+tk.Button(root, text="Save", command=save).pack(padx=40, pady=30)
+root.mainloop()`,
+          },
+          {
+            type: 'note',
+            tone: 'tip',
+            title: 'Where it is used',
+            text: 'Confirmations ("Saved"), warnings ("Fill every box") and errors ("File not found"). It is much friendlier than printing in a console the user never sees.',
+          },
+        ],
+      },
+      {
+        id: 's31-example',
+        title: 'Putting it together',
+        blocks: [
+          {
+            type: 'h3',
+            text: 'Example: grade checker',
+          },
+          {
+            type: 'p',
+            text: 'We use everything: a label, an entry, a button, a function and a result label. The user types marks, clicks, and sees the grade. It reuses the `if / elif / else` from session 4.',
+          },
+          {
+            type: 'code',
+            label: 'grade_checker.py',
+            code: `import tkinter as tk
+
+def check():
+    try:
+        marks = int(marks_box.get())          # text -> number
+    except ValueError:
+        result.config(text="Please type a number")
+        return
+    if marks >= 90:
+        grade = "A"
+    elif marks >= 75:
+        grade = "B"
+    elif marks >= 50:
+        grade = "C"
+    else:
+        grade = "Fail"
+    result.config(text="Grade: " + grade)
+
+root = tk.Tk()
+root.title("Marks Calculator")
+
+tk.Label(root, text="Enter your marks:").grid(row=0, column=0, padx=10, pady=10)
+marks_box = tk.Entry(root)
+marks_box.grid(row=0, column=1, padx=10)
+tk.Button(root, text="Check grade", command=check).grid(row=1, column=0, columnspan=2, pady=5)
+result = tk.Label(root, text="", font=("Arial", 14))
+result.grid(row=2, column=0, columnspan=2, pady=10)
+
+root.mainloop()`,
+          },
+          {
+            type: 'window',
+            title: 'Marks Calculator',
+            caption: 'The user typed 85 and clicked Check grade',
+            items: [
+              { kind: 'label', text: 'Enter your marks:', row: 0, col: 0 },
+              { kind: 'entry', text: '85', row: 0, col: 1 },
+              { kind: 'button', text: 'Check grade', row: 1, col: 0, span: 2 },
+              { kind: 'label', text: 'Grade: B', row: 2, col: 0, span: 2 },
+            ],
+          },
+          {
+            type: 'note',
+            tone: 'tip',
+            title: 'Where it is used',
+            text: 'This is the shape of almost every small tool: **read** from boxes, **work out** the answer in a function, **show** it in a label. Swap the grade rules for tax, a discount or a unit converter and the window stays the same.',
+          },
+        ],
+      },
+      {
+        id: 's31-mistakes',
+        title: 'Common mistakes',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '**Forgetting `root.mainloop()`.** The window flashes and closes at once.',
+              '**Writing `command=check()`** with brackets. That runs the function straight away. Write `command=check`.',
+              '**Forgetting `.pack()` or `.grid()`.** The widget exists but never appears.',
+              '**Mixing `pack` and `grid`** in one window. Tkinter freezes or shows an error. Pick one.',
+              '**Using the text from `.get()` as a number.** It is always text: use `int()` or `float()`.',
+              '**Naming your file `tkinter.py`.** Python imports your own file instead of the library.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 's31-practice',
+        title: 'Practice',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Write each on your own computer and run it. Think first about what the window looks like.',
+          },
+          {
+            type: 'ol',
+            items: [
+              'Make a window titled "Hello" with a label and an **Exit** button. The button closes the window (`command=root.destroy`).',
+              'Make a **counter**: a label showing 0 and a "+1" button that adds one each click.',
+              'Make a **tax calculator**: type an amount, click, and show the amount plus 18 percent tax.',
+              'Make a **login form** with a grid. If the user is `admin` and the password is `1234`, show "Welcome", otherwise "Wrong password".',
+            ],
+          },
+          {
+            type: 'note',
+            tone: 'tip',
+            title: 'Hint for the counter',
+            text: 'Keep the count in a variable at the top of the file, and inside the function write `global count` before changing it. Then `label.config(text=count)`.',
+          },
+        ],
+      },
+      {
+        id: 's31-homework',
+        title: 'Homework and wrap-up',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Build a **unit converter** (kilometres to miles) with an entry, a button and a result label.',
+              'Build a **to-do list**: an entry, an "Add" button and a Listbox that shows every task added.',
+              'Take one of your earlier console programs (for example the Marks Manager) and give it a window.',
+              'Revise: `Tk`, `mainloop`, `Label`, `Button`, `command=`, `Entry`, `.get()`, `pack`, `grid`, `Checkbutton`, `Radiobutton`, `Listbox`, `messagebox`.',
+            ],
+          },
+          {
+            type: 'note',
+            tone: 'tip',
+            title: 'Well done',
+            text: 'You can now build a real desktop tool. When you want more, look at `ttk` (nicer-looking widgets) and `customtkinter` (a modern look) after you are comfortable with these basics.',
           },
         ],
       },

@@ -23,6 +23,31 @@ function Inline({ text }: { text: string }) {
   )
 }
 
+function MockWindow({ block }: { block: Extract<Block, { type: 'window' }> }) {
+  return (
+    <figure className="mockwin">
+      <div className="mockwin-frame" role="img" aria-label={`A Tkinter window titled ${block.title}`}>
+        <div className="mockwin-bar">
+          <span className="mockwin-title">🐍 {block.title}</span>
+          <span className="mockwin-ctl" aria-hidden="true"><i>–</i><i>▢</i><i>✕</i></span>
+        </div>
+        <div className="mockwin-body">
+          {block.items.map((it, i) => (
+            <div
+              key={i}
+              className={`mw mw-${it.kind}${it.on ? ' on' : ''}`}
+              style={{ gridRow: (it.row ?? i) + 1, gridColumn: `${(it.col ?? 0) + 1} / span ${it.span ?? 1}` }}
+            >
+              {it.kind === 'check' || it.kind === 'radio' ? <><b aria-hidden="true" />{it.text}</> : it.kind === 'list' ? it.rows?.map((r) => <span key={r}>{r}</span>) : it.text}
+            </div>
+          ))}
+        </div>
+      </div>
+      <figcaption>{block.caption ?? 'What the window looks like'}</figcaption>
+    </figure>
+  )
+}
+
 function BlockView({ block }: { block: Block }): ReactNode {
   switch (block.type) {
     case 'p':
@@ -76,6 +101,8 @@ function BlockView({ block }: { block: Block }): ReactNode {
           <p><Inline text={block.text} /></p>
         </aside>
       )
+    case 'window':
+      return <MockWindow block={block} />
     case 'table':
       return (
         <div className="table-wrap">
@@ -145,7 +172,7 @@ function withQuizzes(bands: Band[]): Band[] {
 function sizeOf(blocks: Block[]): 'xl' | 'l' | 'm' {
   let chars = 0
   for (const b of blocks) {
-    if (b.type === 'code' || b.type === 'table') return 'm'
+    if (b.type === 'code' || b.type === 'table' || b.type === 'window') return 'm'
     if (b.type === 'p') chars += b.text.length
     else if (b.type === 'ul' || b.type === 'ol') chars += b.items.join('').length + b.items.length * 20
     else if (b.type === 'note') chars += b.text.length + b.title.length
