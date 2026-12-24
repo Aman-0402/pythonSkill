@@ -12942,72 +12942,6 @@ check(orders)`,
               'Checks are cheap and catch mistakes that charts hide.',
             ],
           },
-          { type: 'h3', text: 'A check that catches a problem' },
-          {
-            type: 'code',
-            label: 'Try it: the check fails on purpose when we skip the cleaning',
-            runnable: true,
-            code: raw`${SHOP}
-orders = make_orders()
-
-assert orders["qty"].between(1, 20).all(), "qty out of range"
-print("passed")`,
-          },
-        ],
-      },
-      {
-        id: 's27-prepare',
-        title: 'Prepare: new columns for the analysis',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Cleaning fixes mistakes. **Preparing** adds the columns the questions need. Think about each question: what column would make it easy?',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`${SHOP}
-import numpy as np
-
-def clean_orders(raw):
-    df = raw.copy()
-    df = df.drop_duplicates()
-    df["city"] = df["city"].str.strip().str.title()
-    df["payment"] = df["payment"].fillna("Unknown")
-    df = df[df["qty"] <= 20]
-    df["amount"] = df["qty"] * df["price"] * (1 - df["discount"] / 100)
-    df["month"] = df["date"].dt.strftime("%Y-%m")
-    df["weekday"] = df["date"].dt.day_name()
-    return df.reset_index(drop=True)
-
-orders = clean_orders(make_orders())
-
-orders["discounted"] = np.where(orders["discount"] > 0, "Discounted", "Full price")
-orders["size"] = pd.cut(orders["amount"], bins=[0, 500, 2000, 10000, 1e9],
-                        labels=["Small", "Medium", "Large", "Huge"])
-orders["rated"] = orders["rating"].notna()
-
-print(orders[["amount", "size", "discounted", "rated"]].head())
-print()
-print(orders["size"].value_counts())
-print()
-print(orders["discounted"].value_counts())`,
-          },
-          {
-            type: 'table',
-            head: ['New column', 'Made with', 'Helps with'],
-            rows: [
-              ['`amount`', 'qty x price x (1 - discount/100)', 'revenue questions'],
-              ['`month`, `weekday`', '`dt.strftime`, `dt.day_name`', 'trends over time'],
-              ['`discounted`', '`np.where`', 'discount versus full price'],
-              ['`size`', '`pd.cut` with bins and labels', 'small, medium, large orders'],
-              ['`rated`', '`notna()`', 'who leaves a rating'],
-            ],
-          },
-          {
-            type: 'p',
-            text: '`pd.cut(values, bins=[...], labels=[...])` sorts numbers into **ranges** and gives each range a name.',
-          },
         ],
       },
       {
@@ -13122,7 +13056,7 @@ df = pd.DataFrame({"name": ["Aman", "Neha", "Rohit"], "marks": [80, 70, 95]})
           },
           {
             type: 'code',
-            label: 'Your turn: add a column "band" with pd.cut: marks 0-49 "Low", 50-79 "Mid", 80-100 "High"',
+            label: 'Your turn: add a column "passed" that is True when the marks are 50 or more, then print the table',
             runnable: true,
             code: raw`import pandas as pd
 

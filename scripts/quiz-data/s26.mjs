@@ -10,8 +10,6 @@ export default [
   [`Why put the cleaning in one function?`, `It can be repeated, tested and reused`, [`Functions run faster than all code`, `pandas requires it`, `To hide the code`], `Run it again on next month's data.`],
   [`What does assert do when its condition is False?`, `Stops with an AssertionError`, [`Prints a smile`, `Fixes the data`, `Does nothing`], `When True it does nothing.`],
   [`Which check confirms that order ids do not repeat?`, `df["order_id"].is_unique`, [`df["order_id"].unique_check()`, `df.order_id.sum()`, `df.is_sorted()`], `It gives True or False.`],
-  [`What does pd.cut do?`, `Sorts numbers into named ranges`, [`Deletes rows`, `Splits text`, `Cuts a file in two`], `Give bins= and labels=.`],
-  [`Which format makes a month label that sorts correctly?`, `dt.strftime("%Y-%m")`, [`dt.month_name()`, `dt.day_name()`, `str(date)[0]`], `For example 2024-03.`],
   [`What is a data dictionary?`, `A description of every column`, [`A Python dict of the rows`, `A list of spellings`, `A saved chart`], `It saves hours later.`],
   [`What must you remove from a dataset before sharing it?`, `Personal details such as names and phone numbers`, [`All numbers`, `The dates`, `The column names`], `Never publish private data.`],
 ]
