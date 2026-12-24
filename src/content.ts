@@ -11675,7 +11675,6 @@ marks = [35, 48, 52, 55, 61, 63, 66, 70, 72, 75, 78, 81, 85, 90, 94]
               ['Histogram', '`sns.histplot`', 'how one number is spread'],
               ['Count plot', '`sns.countplot`', 'how many rows of each category'],
               ['Bar plot', '`sns.barplot`', 'the average of a number per category'],
-              ['Pair plot', '`sns.pairplot`', 'every number against every other, at once'],
             ],
           },
           {
@@ -11745,22 +11744,6 @@ plt.show()`,
               '`sns.set_theme()` gives every chart a cleaner look (light grid, nicer colours). Call it once at the top.',
               'The pattern is always the same: `data=df` (the table) and the **column names** as text: `x="marks"`.',
               'Seaborn draws on Matplotlib, so `plt.title`, `plt.xlabel` and `plt.savefig` all still work.',
-            ],
-          },
-          { type: 'h3', text: 'The same chart in Matplotlib needs more work' },
-          {
-            type: 'p',
-            text: 'With Matplotlib you would pick the column, pass the values and write the labels yourself. Seaborn reads the names from the DataFrame and labels the axes for you.',
-          },
-          {
-            type: 'table',
-            head: ['', 'Matplotlib', 'Seaborn'],
-            rows: [
-              ['Data input', 'lists or arrays', 'a DataFrame plus column names'],
-              ['Axis labels', 'you write them', 'taken from the column names'],
-              ['Looks', 'plain by default', 'styled by default'],
-              ['Groups by colour', 'loop and draw each', '`hue="city"` in one go'],
-              ['Best for', 'full control', 'quick statistical charts'],
             ],
           },
         ],
@@ -11910,30 +11893,6 @@ plt.show()`,
               '`alpha=0.8` makes the dots slightly see-through where they overlap.',
             ],
           },
-          { type: 'h3', text: 'A line through the dots: regplot' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-import pandas as pd
-import seaborn as sns
-import matplotlib.pyplot as plt
-
-rng = np.random.default_rng(7)
-n = 60
-hours = rng.uniform(1, 8, n).round(1)
-df = pd.DataFrame({"hours": hours})
-df["marks"] = (35 + hours * 6 + rng.normal(0, 6, n)).clip(0, 100).round(0)
-
-sns.set_theme()
-sns.regplot(data=df, x="hours", y="marks")
-plt.title("A trend line through the dots")
-plt.show()`,
-          },
-          {
-            type: 'p',
-            text: '`regplot` adds a **best-fit line** (and a faint band showing how sure it is). It makes the trend easy to see.',
-          },
         ],
       },
       {
@@ -12040,35 +11999,6 @@ plt.show()`,
             type: 'p',
             text: 'Read it: the deep red cell where `hours` meets `marks` is a strong positive link; the blue cell for `absent` and `marks` is a negative one; the diagonal is always 1.',
           },
-          { type: 'h3', text: 'Any table works: pivot_table + heatmap' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-import pandas as pd
-import seaborn as sns
-import matplotlib.pyplot as plt
-
-rng = np.random.default_rng(3)
-n = 120
-df = pd.DataFrame({
-    "city": rng.choice(["Delhi", "Mumbai", "Pune"], n),
-    "day":  rng.choice(["Mon", "Tue", "Wed", "Thu", "Fri"], n),
-})
-df["sales"] = rng.integers(50, 200, n)
-
-table = df.pivot_table(index="city", columns="day", values="sales", aggfunc="mean")
-table = table[["Mon", "Tue", "Wed", "Thu", "Fri"]]
-
-sns.set_theme()
-sns.heatmap(table, annot=True, fmt=".0f", cmap="YlGnBu")
-plt.title("Average sales: city by day")
-plt.show()`,
-          },
-          {
-            type: 'p',
-            text: 'Heatmaps show a whole table at a glance: darker cells are bigger numbers. We built the table with `pivot_table` (from the grouping lesson) and drew it.',
-          },
         ],
       },
       {
@@ -12121,33 +12051,6 @@ plt.show()`,
             type: 'p',
             text: '`barplot` averages the numbers in each group by default and adds a thin **error bar** showing how uncertain that average is. A tall error bar means the data is spread out or there are few rows.',
           },
-          { type: 'h3', text: 'pairplot: everything against everything' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-import pandas as pd
-import seaborn as sns
-import matplotlib.pyplot as plt
-
-rng = np.random.default_rng(7)
-n = 60
-hours = rng.uniform(1, 8, n).round(1)
-df = pd.DataFrame({
-    "city":   rng.choice(["Delhi", "Mumbai", "Pune"], n),
-    "hours":  hours,
-    "absent": rng.integers(0, 10, n),
-})
-df["marks"] = (35 + hours * 6 - df["absent"] * 1.5 + rng.normal(0, 6, n)).clip(0, 100).round(0)
-
-sns.set_theme()
-sns.pairplot(df, hue="city", height=2)
-plt.show()`,
-          },
-          {
-            type: 'p',
-            text: '`pairplot` draws a scatter plot for **every pair** of number columns, with a histogram of each on the diagonal. It is a great first look at an unknown table, but slow for tables with many columns.',
-          },
         ],
       },
       {
@@ -12193,58 +12096,6 @@ plt.show()`,
             tone: 'tip',
             title: 'Colour choices',
             text: 'Use a colour for a reason: one colour for one thing. `palette="Set2"`, `"deep"` and `"colorblind"` are safe starting points; keep red and green apart, because many people cannot tell them apart.',
-          },
-        ],
-      },
-      {
-        id: 's25-example',
-        title: 'Example: what drives marks?',
-        blocks: [
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-import pandas as pd
-import seaborn as sns
-import matplotlib.pyplot as plt
-
-rng = np.random.default_rng(7)
-n = 80
-hours = rng.uniform(1, 8, n).round(1)
-df = pd.DataFrame({
-    "city":   rng.choice(["Delhi", "Mumbai", "Pune"], n),
-    "hours":  hours,
-    "absent": rng.integers(0, 10, n),
-})
-df["marks"] = (35 + hours * 6 - df["absent"] * 1.5 + rng.normal(0, 6, n)).clip(0, 100).round(0)
-
-print(df.corr(numeric_only=True)["marks"].drop("marks").round(2))
-print()
-print(df.groupby("city")["marks"].mean().round(1))
-
-sns.set_theme(style="whitegrid")
-fig, axes = plt.subplots(1, 3, figsize=(14, 4))
-
-sns.heatmap(df.corr(numeric_only=True), annot=True, cmap="coolwarm", vmin=-1, vmax=1, ax=axes[0])
-axes[0].set_title("Correlation")
-
-sns.scatterplot(data=df, x="hours", y="marks", hue="absent", palette="viridis", ax=axes[1])
-axes[1].set_title("Hours and marks")
-
-sns.boxplot(data=df, x="city", y="marks", ax=axes[2])
-axes[2].set_title("Marks by city")
-
-plt.tight_layout()
-plt.show()`,
-          },
-          {
-            type: 'ul',
-            items: [
-              'The printed correlations answer the question in numbers: hours is a **strong positive**, absences a **negative**.',
-              'The heatmap, the scatter plot and the box plot show the same story three ways.',
-              'The cities look similar: the data does not show city as a reason. A chart helps you also say what is **not** a driver.',
-              'Charts show **patterns**. They do not prove why.',
-            ],
           },
         ],
       },
@@ -12349,9 +12200,9 @@ df = pd.DataFrame({
               'Draw a box plot of marks by city, and a scatter plot of hours against marks with `hue`.',
               'Print `df.corr(numeric_only=True)` and draw it as a heatmap. Write two sentences about what it shows.',
               'Draw a `countplot` of students per city and a `barplot` of the average marks.',
-              'Put two charts side by side with `ax=` and save the figure.',
+              'Add a title to each chart and save one of them as a picture.',
               'Open a CSV from the internet or your own data, load it with `read_csv`, clean it and draw three charts.',
-              'Revise: `sns.set_theme`, `boxplot`, `scatterplot`, `regplot`, `heatmap`, `corr`, `hue`, `countplot`, `barplot`, `pairplot`, `ax=`.',
+              'Revise: `sns.set_theme`, `boxplot`, `scatterplot`, `heatmap`, `corr`, `hue`, `countplot`, `barplot`, `savefig`.',
             ],
           },
           {

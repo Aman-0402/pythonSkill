@@ -10,7 +10,6 @@ export default [
   [`What does the box itself show?`, `The middle half of the values`, [`All the values`, `Only the outliers`, `The average`], `From the 25% mark to the 75% mark.`],
   [`What are the dots beyond the whiskers?`, `Outliers`, [`The median`, `Missing values`, `Errors in the chart`], `Unusually high or low values.`],
   [`What does hue="city" do?`, `Colours the marks by city`, [`Sorts by city`, `Filters to one city`, `Removes the city`], `A legend is added as well.`],
-  [`What does sns.regplot add to a scatter plot?`, `A best-fit line`, [`A title`, `A grid`, `A second chart`], `It makes the trend easy to see.`],
   [`What range can a correlation take?`, `-1 to +1`, [`0 to 100`, `0 to 1`, `Any number`], `0 means no straight-line link.`],
   [`Days absent and marks show -0.7. What does that mean?`, `More absences go with lower marks`, [`More absences cause higher marks`, `There is no link`, `The data is wrong`], `A negative correlation means one rises as the other falls.`],
   [`What is always on the diagonal of a correlation table?`, `1`, [`0`, `-1`, `The mean`], `A column compared with itself.`],
