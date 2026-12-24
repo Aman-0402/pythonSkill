@@ -1088,3 +1088,9 @@ body { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; 
 
 /* links inside notes, such as the dataset downloads */
 .callout a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+
+/* "Check my answer" on the Your turn boxes */
+.try-check { background: #16a34a; }
+.try-verdict { margin: 10px 0 0; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+.try-verdict.ok { background: #dcfce7; color: #14532d; }
+.try-verdict.no { background: #fef3c7; color: #78350f; }

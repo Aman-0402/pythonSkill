@@ -5,15 +5,15 @@ import { Code } from './Highlight'
 
 type Result = PyResult
 
-export default function TryIt({ code, label }: { code: string; label?: string }) {
+export default function TryIt({ code, label, check }: { code: string; label?: string; check?: string }) {
   const [source, setSource] = useState(code)
   const [result, setResult] = useState<Result | null>(null)
   const [status, setStatus] = useState<'idle' | 'loading' | 'running'>('idle')
   const colours = useRef<HTMLPreElement>(null)
 
-  const run = async () => {
+  const run = async (withCheck = false) => {
     setStatus('loading')
-    setResult(await runPython(source, setStatus))
+    setResult(await runPython(source, setStatus, withCheck ? check : undefined))
     setStatus('idle')
   }
 
@@ -33,9 +33,14 @@ export default function TryIt({ code, label }: { code: string; label?: string })
           <button type="button" className="try-reset icon-btn" aria-label="Reset" title="Go back to the original code" onClick={() => { setSource(code); setResult(null) }} disabled={busy}>
             <i className="phone-only">↺</i><span>Reset</span>
           </button>
-          <button type="button" className="try-run" onClick={run} disabled={busy}>
+          <button type="button" className="try-run" onClick={() => run()} disabled={busy}>
             {status === 'loading' ? 'Loading Python…' : status === 'running' ? 'Running…' : '▶ Run'}
           </button>
+          {check && (
+            <button type="button" className="try-run try-check" onClick={() => run(true)} disabled={busy} title="Run your code and check it against the task">
+              ✔ Check my answer
+            </button>
+          )}
         </span>
       </figcaption>
       <div className="try-code">
@@ -62,12 +67,17 @@ export default function TryIt({ code, label }: { code: string; label?: string })
             requestAnimationFrame(() => el.setSelectionRange(a + 4, a + 4))
           } else if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
             e.preventDefault()
-            run()
+            run(!!check)
           }
         }}
       />
       </div>
       {status === 'loading' && <p className="try-hint">First run downloads Python (a few MB). It is quick after that.</p>}
+      {result?.verdict && (
+        <p className={`try-verdict ${result.verdict.ok ? 'ok' : 'no'}`} role="status">
+          {result.verdict.ok ? '✓ Correct. Well done!' : `✗ Not yet: ${result.verdict.message}`}
+        </p>
+      )}
       {result && (
         <div className="codeblock-out">
           <span>{result.error ? 'Error' : 'Output'}</span>

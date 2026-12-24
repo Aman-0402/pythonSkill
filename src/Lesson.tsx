@@ -77,7 +77,7 @@ function BlockView({ block }: { block: Block }): ReactNode {
         </ol>
       )
     case 'code':
-      if (block.runnable) return <TryIt code={block.code} label={block.label} />
+      if (block.runnable) return <TryIt code={block.code} label={block.label} check={block.check} />
       return (
         <figure className="codeblock">
           <figcaption>

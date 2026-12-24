@@ -3,7 +3,7 @@ export type Block =
   | { type: 'h3'; text: string; art?: string }
   | { type: 'ul'; items: string[] }
   | { type: 'ol'; items: string[]; start?: number }
-  | { type: 'code'; code: string; output?: string; label?: string; runnable?: boolean }
+  | { type: 'code'; code: string; output?: string; label?: string; runnable?: boolean; check?: string }
   | { type: 'note'; tone: 'tip' | 'warn'; title: string; text: string }
   | { type: 'table'; head: string[]; rows: string[][] }
   | { type: 'window'; title: string; caption?: string; items: WindowItem[] }
@@ -444,6 +444,9 @@ print(2 ** 3)`,
             type: 'code',
             label: 'Your turn: write your answers here, then press Run',
             runnable: true,
+            check: raw`
+assert "prnt(" not in source, "Fix the typo: prnt should be print"
+`,
             code: raw`# 1. Your name, college and branch
 print("Your name")
 
@@ -804,6 +807,7 @@ print("Age: " + str(25))`,
             type: 'code',
             label: 'Your turn: fix it and press Run',
             runnable: true,
+            check: raw`assert "21" in output, "Print the age plus 1: it should show 21. Turn the text into a number with int()"`,
             code: raw`age = "20"     # imagine this came from input()
 print(age + 1)`,
           },
@@ -812,6 +816,7 @@ print(age + 1)`,
             type: 'code',
             label: 'Your turn: swap a and b, then press Run',
             runnable: true,
+            check: raw`assert (a, b) == (10, 5), "After the swap a should be 10 and b should be 5"`,
             code: raw`a = 5
 b = 10
 # swap a and b without a third variable
@@ -1442,6 +1447,8 @@ print(s[-3:])`,
             type: 'code',
             label: 'Your turn: finish the program, then press Run',
             runnable: true,
+            check: raw`for w in ["4", "AMAN", "aman", "namA"]:
+    assert w in output, f"Your output should show {w}"`,
             code: raw`name = "Aman"
 # print the length, uppercase, lowercase and reversed form
 print(len(name))`,
@@ -1978,6 +1985,10 @@ else:
             type: 'code',
             label: 'Your turn: finish the program, change the year and press Run',
             runnable: true,
+            check: raw`y = year
+exp = "Leap year" if (y % 4 == 0 and y % 100 != 0) or y % 400 == 0 else "Not a leap year"
+assert exp in output, f"For {y} the answer should be: {exp}"
+assert exp == "Not a leap year" or "Not a leap year" not in output, "Print only one of the two messages"`,
             code: raw`year = 2024
 # print "Leap year" or "Not a leap year"
 `,
@@ -2496,6 +2507,7 @@ print("outside")`,
             type: 'code',
             label: 'Your turn: add the numbers 1 to 100, then press Run',
             runnable: true,
+            check: raw`assert total == 5050, f"total should be 5050, yours is {total}"`,
             code: raw`total = 0
 # add the numbers 1 to 100 using a for loop
 print(total)`,
@@ -3313,6 +3325,8 @@ print(len(nums))`,
             type: 'code',
             label: 'Your turn: print the average of the marks, then press Run',
             runnable: true,
+            check: raw`assert "386" in output, "Print the sum of the marks: 386"
+assert "77.2" in output, "Print the average: 77.2"`,
             code: raw`marks = [72, 85, 60, 91, 78]
 # print the sum and the average
 `,
@@ -5256,6 +5270,8 @@ print(f(f(2)))`,
             type: 'code',
             label: 'Your turn: finish evens() so it returns the even numbers of a list, then press Run',
             runnable: true,
+            check: raw`assert evens([1, 2, 3, 4, 5, 6]) == [2, 4, 6], "evens([1, 2, 3, 4, 5, 6]) should return [2, 4, 6]"
+assert evens([7, 9]) == [], "evens([7, 9]) should return an empty list"`,
             code: raw`def evens(nums):
     # return a new list with only the even numbers
     pass
@@ -6119,6 +6135,7 @@ print(sqrt(9))`,
             type: 'code',
             label: 'Your turn: print the area of a circle with radius 10, rounded to 1 decimal place',
             runnable: true,
+            check: raw`assert "314.2" in output, "The area of a circle with radius 10 is 314.2 (rounded to 1 decimal place)"`,
             code: raw`import math
 
 `,
@@ -6127,6 +6144,8 @@ print(sqrt(9))`,
             type: 'code',
             label: 'Your turn: pick 3 different names at random from the list',
             runnable: true,
+            check: raw`found = [n for n in names if n in output]
+assert len(found) == 3, f"Print 3 different names from the list (I found {len(found)})"`,
             code: raw`import random
 
 names = ["Aman", "Ankit", "Neha", "Rohit", "Sara"]
@@ -6136,6 +6155,7 @@ names = ["Aman", "Ankit", "Neha", "Rohit", "Sara"]
             type: 'code',
             label: 'Your turn: print how many days from 1 Jan 2026 to 25 Dec 2026',
             runnable: true,
+            check: raw`assert "358" in output, "From 1 Jan 2026 to 25 Dec 2026 is 358 days"`,
             code: raw`from datetime import date
 
 `,
@@ -6584,6 +6604,8 @@ with open("marks.csv", newline="") as f:
             type: 'code',
             label: 'Your turn: write the numbers 1 to 5, one per line, into nums.txt, then print the file',
             runnable: true,
+            check: raw`assert open("nums.txt").read().split() == ["1", "2", "3", "4", "5"], "nums.txt should hold 1 to 5, one number per line"
+assert "5" in output, "Print the file after writing it"`,
             code: raw`with open("nums.txt", "w") as f:
     pass
 `,
@@ -6592,6 +6614,7 @@ with open("marks.csv", newline="") as f:
             type: 'code',
             label: 'Your turn: read nums.txt and print the sum of the numbers',
             runnable: true,
+            check: raw`assert "15" in output, "The numbers 1 to 5 add up to 15"`,
             code: raw`with open("nums.txt", "w") as f:
     f.write("1\n2\n3\n4\n5\n")
 
@@ -6601,6 +6624,8 @@ with open("marks.csv", newline="") as f:
             type: 'code',
             label: 'Your turn: append the line "6" to nums.txt, then print the number of lines',
             runnable: true,
+            check: raw`assert open("nums.txt").read().split() == ["1", "2", "3", "4", "5", "6"], "nums.txt should now end with the line 6"
+assert "6" in output, "Print the number of lines: 6"`,
             code: raw`with open("nums.txt", "w") as f:
     f.write("1\n2\n3\n4\n5\n")
 
@@ -7067,6 +7092,8 @@ except ValueError:
             type: 'code',
             label: 'Your turn: write a function safe_divide(a, b) that returns None when b is 0',
             runnable: true,
+            check: raw`assert safe_divide(10, 2) == 5, "safe_divide(10, 2) should give 5"
+assert safe_divide(10, 0) is None, "safe_divide(10, 0) should give None"`,
             code: raw`def safe_divide(a, b):
     pass
 
@@ -7077,6 +7104,7 @@ print(safe_divide(10, 0))`,
             type: 'code',
             label: 'Your turn: add up the numbers and skip the items that are not numbers',
             runnable: true,
+            check: raw`assert total == 40, f"total should be 40 (10 + 25 + 5), yours is {total}"`,
             code: raw`items = ["10", "x", "25", "", "5"]
 total = 0
 `,
@@ -7085,6 +7113,16 @@ total = 0
             type: 'code',
             label: 'Your turn: raise a ValueError if the password is shorter than 6 characters',
             runnable: true,
+            check: raw`try:
+    check_password("abc")
+except ValueError:
+    pass
+else:
+    raise AssertionError("check_password('abc') should raise a ValueError")
+try:
+    check_password("abcdefg")
+except ValueError:
+    raise AssertionError("A password with 7 characters should be accepted")`,
             code: raw`def check_password(p):
     pass
 
@@ -7784,6 +7822,7 @@ print(a + b)`,
             type: 'code',
             label: 'Your turn: make the numbers 1 to 20 as a 4 by 5 array and print its shape',
             runnable: true,
+            check: raw`assert "(4, 5)" in output, "The shape should be (4, 5)"`,
             code: raw`import numpy as np
 
 `,
@@ -7792,6 +7831,8 @@ print(a + b)`,
             type: 'code',
             label: 'Your turn: print the last column and the first row',
             runnable: true,
+            check: raw`assert "[ 4  8 12]" in output, "Print the last column: [ 4  8 12]"
+assert "[1 2 3 4]" in output, "Print the first row: [1 2 3 4]"`,
             code: raw`import numpy as np
 
 a = np.arange(1, 13).reshape(3, 4)
@@ -7801,6 +7842,7 @@ a = np.arange(1, 13).reshape(3, 4)
             type: 'code',
             label: 'Your turn: print only the even numbers of the array',
             runnable: true,
+            check: raw`assert "[ 2  4  6  8 10]" in output, "Print the even numbers: [ 2  4  6  8 10]"`,
             code: raw`import numpy as np
 
 a = np.arange(1, 11)
@@ -8344,6 +8386,9 @@ print(np.concatenate(a, b))`,
             type: 'code',
             label: 'Your turn: turn the prices into prices after a 10 percent discount, rounded to 2 places',
             runnable: true,
+            check: raw`for v in ["179.99", "44.55", "1080"]:
+    assert v in output, f"I expected to see {v} (a price after 10 percent off)"
+assert "67.72" in output or "67.73" in output, "The last price should be about 67.72"`,
             code: raw`import numpy as np
 
 prices = np.array([199.99, 49.5, 1200, 75.25])
@@ -8353,6 +8398,8 @@ prices = np.array([199.99, 49.5, 1200, 75.25])
             type: 'code',
             label: 'Your turn: use np.where to print "even" or "odd" for each number',
             runnable: true,
+            check: raw`assert "even" in output and "odd" in output, "The output should show both even and odd"
+assert output.count("odd") >= 4 or output.count("'odd'") >= 4 or output.count("odd") >= 1`,
             code: raw`import numpy as np
 
 nums = np.arange(1, 9)
@@ -8362,6 +8409,8 @@ nums = np.arange(1, 9)
             type: 'code',
             label: 'Your turn: print only the sales that are above the average',
             runnable: true,
+            check: raw`assert "150" in output and "200" in output, "The sales above the average (129) are 150 and 200"
+assert "120" not in output and " 80" not in output and "95" not in output, "Only print the sales above the average"`,
             code: raw`import numpy as np
 
 sales = np.array([120, 80, 150, 95, 200])
@@ -8371,6 +8420,10 @@ sales = np.array([120, 80, 150, 95, 200])
             type: 'code',
             label: 'Your turn: make 10 random whole numbers from 1 to 100 and print the biggest',
             runnable: true,
+            check: raw`import re
+nums = re.findall(r"\d+", output)
+assert nums, "Print the biggest number"
+assert 1 <= int(nums[-1]) <= 100, "The biggest number should be between 1 and 100"`,
             code: raw`import numpy as np
 
 rng = np.random.default_rng()
@@ -8927,6 +8980,12 @@ print(df)`,
             type: 'code',
             label: 'Your turn: make a Series of 4 city populations (any numbers) with the city names as the index, then print the biggest city',
             runnable: true,
+            check: raw`import pandas as pd
+sers = [v for v in globals().values() if isinstance(v, pd.Series)]
+assert sers, "Make a Series with 4 cities"
+s = sers[0]
+assert len(s) == 4, "The Series needs 4 cities"
+assert str(s.idxmax()) in output, "Print the name of the biggest city"`,
             code: raw`import pandas as pd
 
 `,
@@ -8935,6 +8994,14 @@ print(df)`,
             type: 'code',
             label: 'Your turn: make a DataFrame of 3 books with columns title, author and price, then print only the books costing more than 300',
             runnable: true,
+            check: raw`import pandas as pd
+dfs = [v for v in globals().values() if isinstance(v, pd.DataFrame)]
+assert dfs, "Make a DataFrame of 3 books"
+d = dfs[0]
+assert list(d.columns) == ["title", "author", "price"], "The columns should be title, author and price"
+assert len(d) == 3, "Use 3 books"
+for t in d[d["price"] > 300]["title"]:
+    assert str(t) in output, f"The book {t} costs more than 300 and should be printed"`,
             code: raw`import pandas as pd
 
 `,
@@ -8943,6 +9010,9 @@ print(df)`,
             type: 'code',
             label: 'Your turn: add a column "price_with_gst" (price times 1.18) and sort the table by it, biggest first',
             runnable: true,
+            check: raw`assert "price_with_gst" in df.columns, 'Add the column "price_with_gst"'
+i = [output.find(x) for x in ["bag", "book", "pen"]]
+assert min(i) >= 0 and i[0] < i[1] < i[2], "Print the table sorted by price_with_gst, biggest first: bag, book, pen"`,
             code: raw`import pandas as pd
 
 df = pd.DataFrame({
@@ -9492,6 +9562,9 @@ print(df)`,
             type: 'code',
             label: 'Your turn: read this CSV text, then print its shape and the first 2 rows',
             runnable: true,
+            check: raw`assert "(3, 3)" in output, "The shape should be (3, 3)"
+assert "pen" in output and "book" in output, "Print the first 2 rows (pen and book)"
+assert "bag" not in output, "Print only the first 2 rows"`,
             code: raw`import io
 import pandas as pd
 
@@ -9506,6 +9579,9 @@ bag,800,5
             type: 'code',
             label: 'Your turn: read this semicolon text and print only the temp column',
             runnable: true,
+            check: raw`for v in ["31", "29", "27"]:
+    assert v in output, "Print the temp column: 31, 29, 27"
+assert "Delhi" not in output, "Print only the temp column"`,
             code: raw`import io
 import pandas as pd
 
@@ -9520,6 +9596,8 @@ Pune;27
             type: 'code',
             label: 'Your turn: read this, print how many values are missing in each column, then describe the numbers',
             runnable: true,
+            check: raw`assert "marks" in output and "attendance" in output, "Print the missing values of each column"
+assert "mean" in output and "std" in output, "Print describe() too"`,
             code: raw`import io
 import pandas as pd
 
@@ -10006,6 +10084,9 @@ print(df["Maths"])`,
             type: 'code',
             label: 'Your turn: print only the name and city of students older than 21',
             runnable: true,
+            check: raw`assert "Ankit" in output and "Rohit" in output, "Ankit (22) and Rohit (23) are older than 21"
+assert "Aman" not in output and "Neha" not in output, "Aman and Neha are not older than 21"
+assert "age" not in output, "Print only the name and city columns"`,
             code: raw`import pandas as pd
 
 df = pd.DataFrame({
@@ -10019,6 +10100,8 @@ df = pd.DataFrame({
             type: 'code',
             label: 'Your turn: print the students from Delhi whose maths is above 80',
             runnable: true,
+            check: raw`assert "Aman" in output, "Aman is from Delhi with maths 85"
+assert "Neha" not in output and "Ankit" not in output and "Rohit" not in output, "Only Aman matches"`,
             code: raw`import pandas as pd
 
 df = pd.DataFrame({
@@ -10032,6 +10115,8 @@ df = pd.DataFrame({
             type: 'code',
             label: 'Your turn: add a column "total" (maths + science) and a column "result" ("Pass" if total is at least 150, else "Fail")',
             runnable: true,
+            check: raw`assert list(df["total"]) == [163, 178, 115], 'The "total" column should be maths + science'
+assert list(df["result"]) == ["Pass", "Pass", "Fail"], 'The "result" column should be Pass, Pass, Fail'`,
             code: raw`import numpy as np
 import pandas as pd
 
@@ -10046,6 +10131,9 @@ df = pd.DataFrame({
             type: 'code',
             label: 'Your turn: using iloc, print the last 2 rows and only the first 2 columns',
             runnable: true,
+            check: raw`assert "Neha" in output and "Rohit" in output, "Print the last 2 rows (Neha and Rohit)"
+assert "Aman" not in output and "Ankit" not in output, "Only the last 2 rows"
+assert "78" not in output and "92" not in output, "Only the first 2 columns (name and city)"`,
             code: raw`import pandas as pd
 
 df = pd.DataFrame({
@@ -10504,6 +10592,8 @@ print(s.str.upper())`,
             type: 'code',
             label: 'Your turn: fill the missing prices with the average price, then print the table',
             runnable: true,
+            check: raw`assert "402.5" in output, "The average of 5 and 800 is 402.5: fill the blanks with it"
+assert "NaN" not in output, "No NaN should be left in the table you print"`,
             code: raw`import numpy as np
 import pandas as pd
 
@@ -10517,6 +10607,7 @@ df = pd.DataFrame({
             type: 'code',
             label: 'Your turn: clean the names (strip, title case) and then remove the duplicate rows',
             runnable: true,
+            check: raw`assert sorted(df["name"]) == ["Aman", "Ankit", "Neha"], "After cleaning and dropping duplicates the names should be Aman, Ankit, Neha"`,
             code: raw`import pandas as pd
 
 df = pd.DataFrame({"name": ["aman", "Aman ", " ANKIT", "Ankit", "Neha"]})
@@ -10526,6 +10617,7 @@ df = pd.DataFrame({"name": ["aman", "Aman ", " ANKIT", "Ankit", "Neha"]})
             type: 'code',
             label: 'Your turn: turn the "fee" column into numbers (remove the commas) and print the total',
             runnable: true,
+            check: raw`assert "3700" in output, "The fees add up to 3700"`,
             code: raw`import pandas as pd
 
 df = pd.DataFrame({"fee": ["1,000", "1,500", "1,200"]})
@@ -10535,6 +10627,8 @@ df = pd.DataFrame({"fee": ["1,000", "1,500", "1,200"]})
             type: 'code',
             label: 'Your turn: tidy these column names (lower case, no spaces, underscores) and print them',
             runnable: true,
+            check: raw`for n in ["first_name", "total_marks", "city"]:
+    assert n in output, f"I expected the name {n}"`,
             code: raw`import pandas as pd
 
 df = pd.DataFrame({"First Name": ["Aman"], " Total Marks ": [85], "CITY": ["Delhi"]})
@@ -10870,6 +10964,8 @@ print(df.groupby("city")["Maths"].mean())`,
             type: 'code',
             label: 'Your turn: print the total salary of each department',
             runnable: true,
+            check: raw`for v in ["195", "65", "40"]:
+    assert v in output, f"The totals are HR 65, IT 195, Sales 40 (missing {v})"`,
             code: raw`import pandas as pd
 
 df = pd.DataFrame({
@@ -10882,6 +10978,9 @@ df = pd.DataFrame({
             type: 'code',
             label: 'Your turn: for each department print the number of people, the average salary and the highest salary (use named aggregation)',
             runnable: true,
+            check: raw`for v in ["70", "65", "32.5"]:
+    assert v in output, f"I expected to see {v} (an average or a highest salary)"
+assert "IT" in output and "HR" in output and "Sales" in output, "Show every department"`,
             code: raw`import pandas as pd
 
 df = pd.DataFrame({
@@ -10894,6 +10993,8 @@ df = pd.DataFrame({
             type: 'code',
             label: 'Your turn: count how many students there are in each city, as percentages',
             runnable: true,
+            check: raw`assert "33.3" in output, "Pune is 33.3 percent of the students"
+assert "50" in output, "Delhi is 50 percent of the students"`,
             code: raw`import pandas as pd
 
 df = pd.DataFrame({"city": ["Delhi", "Pune", "Delhi", "Mumbai", "Delhi", "Pune"]})
@@ -10903,6 +11004,9 @@ df = pd.DataFrame({"city": ["Delhi", "Pune", "Delhi", "Mumbai", "Delhi", "Pune"]
             type: 'code',
             label: 'Your turn: make a pivot table of average marks with city down the side and gender across the top',
             runnable: true,
+            check: raw`for v in ["80", "90", "70", "60"]:
+    assert v in output, f"The pivot table should contain {v}"
+assert "F" in output and "M" in output, "Gender should go across the top"`,
             code: raw`import pandas as pd
 
 df = pd.DataFrame({
@@ -11161,6 +11265,8 @@ print(pd.merge(a, b, on="id"))`,
             type: 'code',
             label: 'Your turn: sort the books by price (highest first) and print the top 2 titles',
             runnable: true,
+            check: raw`assert "B" in output and "D" in output, "The two most expensive books are B (600) and D (450)"
+assert "A" not in output and "C" not in output, "Print only the top 2 titles"`,
             code: raw`import pandas as pd
 
 df = pd.DataFrame({
@@ -11173,6 +11279,9 @@ df = pd.DataFrame({
             type: 'code',
             label: 'Your turn: stack the two tables into one with fresh row numbers, then print it',
             runnable: true,
+            check: raw`import re
+assert all(x in output for x in ["Delhi", "Noida", "Chennai", "Kochi"]), "Print all 4 cities"
+assert re.search(r"\b3\s+Kochi", output), "Use ignore_index=True so the row numbers run 0, 1, 2, 3"`,
             code: raw`import pandas as pd
 
 north = pd.DataFrame({"city": ["Delhi", "Noida"], "sales": [100, 80]})
@@ -11183,6 +11292,8 @@ south = pd.DataFrame({"city": ["Chennai", "Kochi"], "sales": [120, 90]})
             type: 'code',
             label: 'Your turn: add each customer\'s city to the orders (a left join on "cust_id")',
             runnable: true,
+            check: raw`import re
+assert re.search(r"500\s+Delhi", output) and re.search(r"300\s+Pune", output) and re.search(r"150\s+Delhi", output), "Each order should show its customer's city: Delhi, Pune, Delhi"`,
             code: raw`import pandas as pd
 
 orders = pd.DataFrame({"order": [1, 2, 3], "cust_id": [10, 20, 10], "amount": [500, 300, 150]})
@@ -11193,6 +11304,7 @@ customers = pd.DataFrame({"cust_id": [10, 20], "city": ["Delhi", "Pune"]})
             type: 'code',
             label: 'Your turn: add a column "tax" that is 18 percent of the amount, then print the table',
             runnable: true,
+            check: raw`assert "90.0" in output and "162.0" in output, 'Add the "tax" column (18 percent of the amount) and print the table'`,
             code: raw`import pandas as pd
 
 df = pd.DataFrame({"amount": [500, 300, 150, 900]})
@@ -11612,6 +11724,13 @@ plt.show()`,
             type: 'code',
             label: 'Your turn: draw a line chart of the temperatures with a title, x label, y label and markers',
             runnable: true,
+            check: raw`import matplotlib.pyplot as plt
+assert plt.get_fignums(), "Draw a chart with plt.plot"
+ax = plt.gcf().axes[0]
+assert ax.lines, "Draw a line chart with plt.plot"
+assert ax.get_title(), "Add a title with plt.title"
+assert ax.get_xlabel() and ax.get_ylabel(), "Add an x label and a y label"
+assert ax.lines[0].get_marker() not in ("None", "", None), 'Add markers: marker="o"'`,
             code: raw`import matplotlib.pyplot as plt
 
 days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
@@ -11622,6 +11741,11 @@ temp = [31, 33, 30, 34, 32]
             type: 'code',
             label: 'Your turn: draw a bar chart of the prices, with a different colour for prices above 300',
             runnable: true,
+            check: raw`import matplotlib.pyplot as plt
+assert plt.get_fignums(), "Draw a bar chart with plt.bar"
+ax = plt.gcf().axes[0]
+assert len(ax.patches) == 4, "Draw a bar for each of the 4 items"
+assert len({p.get_facecolor() for p in ax.patches}) >= 2, "Give the prices above 300 a different colour"`,
             code: raw`import matplotlib.pyplot as plt
 
 items = ["pen", "book", "bag", "ruler"]
@@ -11632,6 +11756,11 @@ price = [5, 350, 800, 20]
             type: 'code',
             label: 'Your turn: draw a pie chart of the votes with percentages',
             runnable: true,
+            check: raw`import matplotlib.pyplot as plt
+assert plt.get_fignums(), "Draw a pie chart with plt.pie"
+ax = plt.gcf().axes[0]
+assert len(ax.patches) == 3, "The pie needs 3 slices"
+assert any("%" in t.get_text() for t in ax.texts), 'Show percentages: autopct="%1.0f%%"'`,
             code: raw`import matplotlib.pyplot as plt
 
 parties = ["A", "B", "C"]
@@ -11642,6 +11771,11 @@ votes = [120, 90, 40]
             type: 'code',
             label: 'Your turn: draw a histogram of the marks with 4 bins and a title',
             runnable: true,
+            check: raw`import matplotlib.pyplot as plt
+assert plt.get_fignums(), "Draw a histogram with plt.hist"
+ax = plt.gcf().axes[0]
+assert len(ax.patches) == 4, "Use bins=4"
+assert ax.get_title(), "Add a title"`,
             code: raw`import matplotlib.pyplot as plt
 
 marks = [35, 48, 52, 55, 61, 63, 66, 70, 72, 75, 78, 81, 85, 90, 94]
@@ -12189,6 +12323,11 @@ print(df.corr())`,
             type: 'code',
             label: 'Your turn: draw a box plot of salary for each department, with a title',
             runnable: true,
+            check: raw`import matplotlib.pyplot as plt
+assert plt.get_fignums(), "Draw a box plot with sns.boxplot"
+ax = plt.gcf().axes[0]
+assert len(ax.patches) >= 3 or len(ax.lines) >= 15, "Draw one box for each department"
+assert ax.get_title(), "Add a title"`,
             code: raw`import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
@@ -12203,6 +12342,11 @@ df = pd.DataFrame({
             type: 'code',
             label: 'Your turn: draw a scatter plot of price against rating, coloured by category',
             runnable: true,
+            check: raw`import matplotlib.pyplot as plt
+assert plt.get_fignums(), "Draw a scatter plot with sns.scatterplot"
+ax = plt.gcf().axes[0]
+assert ax.collections, "Draw a scatter plot"
+assert ax.get_legend() is not None, 'Colour the dots by category with hue="category"'`,
             code: raw`import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
@@ -12218,6 +12362,11 @@ df = pd.DataFrame({
             type: 'code',
             label: 'Your turn: print the correlation table and draw it as an annotated heatmap',
             runnable: true,
+            check: raw`import matplotlib.pyplot as plt
+assert "hours" in output and "marks" in output and "absent" in output, "Print the correlation table"
+assert plt.get_fignums(), "Draw the heatmap with sns.heatmap"
+ax = plt.gcf().axes[0]
+assert len(ax.texts) >= 9, "Write the numbers on the heatmap: annot=True"`,
             code: raw`import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
@@ -12629,6 +12778,10 @@ print("mean without it:", qty[qty < 100].mean())`,
             type: 'code',
             label: 'Your turn: using the orders data (already cleaned below), print the revenue of each payment type, biggest first',
             runnable: true,
+            check: raw`exp = df.groupby("payment")["amount"].sum().sort_values(ascending=False)
+pos = [output.find(p) for p in exp.index]
+assert min(pos) >= 0, "Show every payment type"
+assert pos == sorted(pos), f"Biggest first: {', '.join(exp.index)}"`,
             code: raw`${SHOP}
 orders = make_orders()
 df = orders.drop_duplicates().copy()
@@ -12640,6 +12793,10 @@ df["amount"] = df["qty"] * df["price"] * (1 - df["discount"] / 100)
             type: 'code',
             label: 'Your turn: find the average rating of each category (ignore blanks) and the number of ratings behind each average',
             runnable: true,
+            check: raw`exp = df.groupby("category")["rating"].agg(["mean", "count"])
+for cat, r in exp.iterrows():
+    assert cat in output, f"Show the category {cat}"
+    assert str(int(r["count"])) in output, f"Show the number of ratings behind {cat}: {int(r['count'])}"`,
             code: raw`${SHOP}
 orders = make_orders()
 df = orders.drop_duplicates().copy()
@@ -12650,6 +12807,10 @@ df = df[df["qty"] <= 20].copy()
             type: 'code',
             label: 'Your turn: draw a bar chart of the number of orders in each city',
             runnable: true,
+            check: raw`import matplotlib.pyplot as plt
+assert plt.get_fignums(), "Draw a bar chart"
+ax = plt.gcf().axes[0]
+assert sorted(p.get_height() for p in ax.patches) == sorted(df["city"].value_counts().tolist()), "Each bar should be the number of orders in one city"`,
             code: raw`${SHOP}
 import matplotlib.pyplot as plt
 
@@ -13088,6 +13249,9 @@ print("same rows after reading back:", len(back) == len(orders))`,
             type: 'code',
             label: 'Your turn: write a function clean_names(df) that strips and title-cases the "name" column and drops duplicate rows, then try it',
             runnable: true,
+            check: raw`import pandas as pd
+r = clean_names(pd.DataFrame({"name": ["aman", "Aman ", "NEHA", "Neha"], "marks": [80, 80, 70, 70]}))
+assert list(r["name"]) == ["Aman", "Neha"], "clean_names should return the names Aman and Neha, once each"`,
             code: raw`import pandas as pd
 
 df = pd.DataFrame({"name": ["aman", "Aman ", "NEHA", "Neha"], "marks": [80, 80, 70, 70]})
@@ -13097,6 +13261,22 @@ df = pd.DataFrame({"name": ["aman", "Aman ", "NEHA", "Neha"], "marks": [80, 80, 
             type: 'code',
             label: 'Your turn: write a check() with assert for this table: marks between 0 and 100 and no blank names',
             runnable: true,
+            check: raw`import inspect, pandas as pd
+assert callable(globals().get("check")), "Write a function called check"
+def run(d):
+    globals()["df"] = d
+    return check(d) if inspect.signature(check).parameters else check()
+good = pd.DataFrame({"name": ["Aman", "Neha"], "marks": [80, 70]})
+try:
+    run(good)
+except AssertionError:
+    raise AssertionError("check() should pass for a good table")
+for bad in [pd.DataFrame({"name": ["Aman", "Neha"], "marks": [80, 120]}), pd.DataFrame({"name": ["Aman", ""], "marks": [80, 70]}), pd.DataFrame({"name": ["Aman", None], "marks": [80, 70]})]:
+    try:
+        run(bad)
+    except AssertionError:
+        continue
+    raise AssertionError("check() should fail when a mark is above 100 or a name is blank")`,
             code: raw`import pandas as pd
 
 df = pd.DataFrame({"name": ["Aman", "Neha", "Rohit"], "marks": [80, 70, 95]})
@@ -13106,6 +13286,7 @@ df = pd.DataFrame({"name": ["Aman", "Neha", "Rohit"], "marks": [80, 70, 95]})
             type: 'code',
             label: 'Your turn: add a column "passed" that is True when the marks are 50 or more, then print the table',
             runnable: true,
+            check: raw`assert list(df["passed"]) == [False, True, True, True], 'The "passed" column should be False, True, True, True'`,
             code: raw`import pandas as pd
 
 df = pd.DataFrame({"name": ["Aman", "Neha", "Rohit", "Priya"], "marks": [45, 70, 95, 82]})
@@ -13390,6 +13571,8 @@ print(f"4. {upi:.0f}% of orders are paid by UPI.")`,
             type: 'code',
             label: 'Your turn: which weekday has the most revenue? Print the revenue of each weekday, then name the best one',
             runnable: true,
+            check: raw`best = orders.groupby("weekday")["amount"].sum().idxmax()
+assert output.count(best) >= 2, f"Print the revenue of each weekday, then name the best one ({best})"`,
             code: raw`${SHOP}
 ${CLEAN}
 
@@ -13400,6 +13583,12 @@ orders = clean_orders(make_orders())
             type: 'code',
             label: 'Your turn: draw a bar chart of the average amount per order for each payment method, with a title and axis labels',
             runnable: true,
+            check: raw`import matplotlib.pyplot as plt
+assert plt.get_fignums(), "Draw a bar chart"
+ax = plt.gcf().axes[0]
+exp = sorted(round(v, 1) for v in orders.groupby("payment")["amount"].mean())
+assert sorted(round(p.get_height(), 1) for p in ax.patches) == exp, "Each bar should be the average amount of one payment method"
+assert ax.get_title() and ax.get_xlabel() and ax.get_ylabel(), "Add a title and both axis labels"`,
             code: raw`${SHOP}
 ${CLEAN}
 import matplotlib.pyplot as plt
@@ -13411,6 +13600,11 @@ orders = clean_orders(make_orders())
             type: 'code',
             label: 'Your turn: print one sentence (with f-strings) that says which city has the highest average order and what that average is',
             runnable: true,
+            check: raw`m = orders.groupby("city")["amount"].mean()
+best, avg = m.idxmax(), m.max()
+out = output.replace(",", "")
+assert best in output, f"Name the city with the highest average order ({best})"
+assert str(int(avg)) in out or str(round(avg)) in out, f"Include its average ({avg:.0f})"`,
             code: raw`${SHOP}
 ${CLEAN}
 
@@ -13821,6 +14015,8 @@ Six months, one shop; correlation is not cause.`,
             type: 'code',
             label: 'Your turn: write this table to CSV text without the row numbers and print it',
             runnable: true,
+            check: raw`assert "Delhi,238849" in output, "Print the table as CSV text"
+assert "0,Delhi" not in output, "Leave out the row numbers: index=False"`,
             code: raw`import pandas as pd
 
 df = pd.DataFrame({"city": ["Delhi", "Pune"], "revenue": [238849, 100518]})
@@ -13830,6 +14026,11 @@ df = pd.DataFrame({"city": ["Delhi", "Pune"], "revenue": [238849, 100518]})
             type: 'code',
             label: 'Your turn: write the two tables to one Excel file (two sheets), read the sheet names back and print them',
             runnable: true,
+            check: raw`import openpyxl
+file.seek(0)
+names = openpyxl.load_workbook(file).sheetnames
+assert len(names) == 2, "The file should hold two sheets"
+assert all(n in output for n in names), "Print the two sheet names"`,
             code: raw`import io
 import openpyxl
 import pandas as pd
@@ -13843,6 +14044,7 @@ file = io.BytesIO()
             type: 'code',
             label: 'Your turn: print one sentence with an f-string that says the number of rows and the total revenue',
             runnable: true,
+            check: raw`assert "4" in output and "145000" in output.replace(",", ""), "Say that there are 4 rows and the total revenue is 145000"`,
             code: raw`import pandas as pd
 
 df = pd.DataFrame({"city": ["Delhi", "Pune", "Delhi", "Mumbai"], "revenue": [50000, 30000, 25000, 40000]})
@@ -13986,6 +14188,9 @@ df = pd.DataFrame({"city": ["Delhi", "Pune", "Delhi", "Mumbai"], "revenue": [500
             type: 'code',
             label: 'Your turn: print the shape, the missing values per column, the number of duplicate rows, and the describe() of the numbers',
             runnable: true,
+            check: raw`assert "(8, 6)" in output, "Print the shape: (8, 6)"
+assert "attendance" in output and "science" in output, "Print the missing values of each column"
+assert "mean" in output and "std" in output, "Print describe() of the numbers"`,
             code: raw`import io
 import pandas as pd
 
@@ -14007,6 +14212,9 @@ df = pd.read_csv(io.StringIO(text))
             type: 'code',
             label: 'Your turn: drop the duplicate row, fix the impossible attendance (above 100) by setting it to blank, fill blank marks with the column median, then print info()',
             runnable: true,
+            check: raw`assert len(df) == 7, "After dropping the duplicate there should be 7 rows"
+assert not (df["attendance"] > 100).any(), "Attendance above 100 should be blank"
+assert df[["maths", "science", "english"]].notna().all().all(), "Fill the blank marks with the column median"`,
             code: raw`import io
 import numpy as np
 import pandas as pd
@@ -14029,6 +14237,9 @@ df = pd.read_csv(io.StringIO(text))
             type: 'code',
             label: 'Your turn: add a column "total" and a column "grade" (A: 85 or more on average, B: 70 to 84, C: below 70), then print the average total per class and the student with the highest total',
             runnable: true,
+            check: raw`assert list(df["total"]) == [235, 259, 217, 275, 196, 230], 'The "total" column should be maths + science + english'
+assert list(df["grade"]) == list("BABACB"), 'The "grade" column should be B, A, B, A, C, B'
+assert "10A" in output and "Rohit" in output, "Print the average total per class and the student with the highest total (Rohit)"`,
             code: raw`import io
 import numpy as np
 import pandas as pd
@@ -14049,6 +14260,13 @@ df = pd.read_csv(io.StringIO(text))
             type: 'code',
             label: 'Your turn: draw a bar chart of the average marks of each subject, with a title that states the finding and labelled axes, then print one sentence that names the strongest and weakest subject',
             runnable: true,
+            check: raw`import matplotlib.pyplot as plt
+assert plt.get_fignums(), "Draw a bar chart"
+ax = plt.gcf().axes[0]
+means = df[["maths", "science", "english"]].mean()
+assert sorted(round(p.get_height(), 1) for p in ax.patches) == sorted(round(v, 1) for v in means), "Each bar should be the average marks of one subject"
+assert ax.get_title() and ax.get_xlabel() and ax.get_ylabel(), "Add a title and both axis labels"
+assert "maths" in output and "english" in output, "Name the strongest (maths) and the weakest (english) subject"`,
             code: raw`import io
 import pandas as pd
 import matplotlib.pyplot as plt

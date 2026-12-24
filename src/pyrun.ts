@@ -6,6 +6,7 @@ type Pyodide = {
   runPythonAsync(code: string): Promise<unknown>
   loadPackagesFromImports(code: string): Promise<void>
   loadPackage(names: string | string[]): Promise<void>
+  globals: { set(key: string, value: unknown): void }
   setStdout(o: { write: (bytes: Uint8Array) => number }): void
   setStderr(o: { write: (bytes: Uint8Array) => number }): void
 }
@@ -63,10 +64,11 @@ async function installExtras(py: Pyodide, source: string) {
   await py.runPythonAsync(`import micropip\nawait micropip.install(${JSON.stringify(extras)})`)
 }
 
-export type PyResult = { text: string; error: boolean; images?: string[] }
+// verdict: only for a box with a check. ok = the check passed; message = what to fix (or empty when it passed)
+export type PyResult = { text: string; error: boolean; images?: string[]; verdict?: { ok: boolean; message: string } }
 
 // Run a piece of Python and give back what it printed (and any charts, as PNG data). Never throws: errors come back in the result.
-export async function runPython(source: string, onStatus?: (s: 'loading' | 'running') => void): Promise<PyResult> {
+export async function runPython(source: string, onStatus?: (s: 'loading' | 'running') => void, check?: string): Promise<PyResult> {
   // Raw output capture: unlike the line-by-line mode it keeps text that has no newline yet, such as print(i, end=" ").
   let out = ''
   const decoder = new TextDecoder()
@@ -90,10 +92,31 @@ export async function runPython(source: string, onStatus?: (s: 'loading' | 'runn
     await py.runPythonAsync('import warnings\nwarnings.filterwarnings("ignore", category=DeprecationWarning)')
     const charts = /matplotlib|seaborn/.test(source)
     if (charts) await py.runPythonAsync(CHART_SETUP)
-    await py.runPythonAsync(source)
+    let verdict: PyResult['verdict']
+    if (check) {
+      // a checked run starts from a clean namespace, so a variable left by another box cannot make the answer look right
+      py.globals.set('_src', source)
+      py.globals.set('_chk', check)
+      await py.runPythonAsync('_ns = {"__name__": "__main__"}\nexec(compile(_src, "<exec>", "exec"), _ns)')
+      await flushOutput(py)
+      py.globals.set('_out', out)
+      const message = (await py.runPythonAsync(`_ns["output"] = _out
+_ns["source"] = _src
+try:
+    exec(compile(_chk, "<check>", "exec"), _ns)
+    _verdict = ""
+except AssertionError as _e:
+    _verdict = str(_e) or "Not quite yet."
+except Exception as _e:
+    _verdict = "Not yet: " + type(_e).__name__ + " " + str(_e)
+_verdict`)) as string
+      verdict = { ok: message === '', message }
+    } else {
+      await py.runPythonAsync(source)
+    }
     await flushOutput(py)
     const images = charts ? (JSON.parse((await py.runPythonAsync(CHART_COLLECT)) as string) as string[]) : []
-    return { text: out.replace(/\n$/, '') || (images.length ? '' : '(no output)'), error: false, images }
+    return { text: out.replace(/\n$/, '') || (images.length ? '' : '(no output)'), error: false, images, verdict }
   } catch (e) {
     const ready = await pyodide?.catch(() => null)
     if (ready) await flushOutput(ready)
