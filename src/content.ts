@@ -9672,28 +9672,6 @@ print(df.loc[:, "name":"city"])`,
               ['`df.loc[:, "name":"city"]`', 'all rows, columns from name **to** city'],
             ],
           },
-          { type: 'h3', text: 'Names as row labels' },
-          {
-            type: 'p',
-            text: 'It is more natural when the rows have meaningful labels. `set_index` turns a column into the labels.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "name":  ["Aman", "Ankit", "Neha"],
-    "maths": [85, 90, 78],
-    "science": [78, 88, 70],
-}).set_index("name")
-
-print(df)
-print()
-print(df.loc["Ankit"])
-print(df.loc["Ankit", "maths"])
-print(df.loc[["Aman", "Neha"], "science"])`,
-          },
         ],
       },
       {
@@ -9739,32 +9717,6 @@ print(df.iloc[0:2, 0:2])`,
               ['`df.iloc[-1]`', 'the **last** row'],
               ['`df.iloc[0:2, 0:2]`', 'the top-left 2 by 2 block'],
             ],
-          },
-          { type: 'h3', text: 'loc versus iloc' },
-          {
-            type: 'table',
-            head: ['', 'loc', 'iloc'],
-            rows: [
-              ['Picks by', '**labels** (names)', '**positions** (numbers)'],
-              ['`1:3` gives', 'rows 1, 2, 3 (end included)', 'rows 1, 2 (end excluded)'],
-              ['Remember', '**l** for label', '**i** for integer position'],
-            ],
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({"x": [10, 20, 30, 40]}, index=[3, 2, 1, 0])
-print(df)
-print()
-print(df.loc[1])      # the row LABELLED 1
-print()
-print(df.iloc[1])     # the SECOND row`,
-          },
-          {
-            type: 'p',
-            text: 'Here the labels are shuffled, so `loc[1]` and `iloc[1]` give different rows. After sorting or filtering, labels and positions often differ, so know which one you want.',
           },
         ],
       },
@@ -9903,62 +9855,6 @@ print(df[df["maths"].between(75, 90)])`,
             type: 'p',
             text: '`between(75, 90)` is the same as `(maths >= 75) & (maths <= 90)`. Both ends are **included**.',
           },
-          { type: 'h3', text: 'Text columns: str methods' },
-          {
-            type: 'p',
-            text: 'Text columns have a `.str` helper with the string methods you learned in lesson 3, working on the whole column at once.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "name": ["Aman", "ankit", "Neha", "ROHIT", "Priya", "Sana"],
-})
-
-print(df["name"].str.upper())
-print()
-print(df["name"].str.title())
-print()
-print(df["name"].str.len())
-print()
-print(df[df["name"].str.startswith("A")])
-print()
-print(df[df["name"].str.lower().str.contains("an")])`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`.str.upper()`, `.str.lower()`, `.str.title()`, `.str.strip()`, `.str.replace(a, b)`, `.str.len()` work like the normal string methods.',
-              '`.str.startswith("A")`, `.str.endswith(...)` and `.str.contains("an")` give `True` / `False` per row, so they are filters.',
-              'Capital letters count: `"ankit"` does not start with `"A"`. Lower-case the column first when you do not care.',
-            ],
-          },
-          { type: 'h3', text: 'query: a readable shortcut' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "name":    ["Aman", "Ankit", "Neha", "Rohit"],
-    "city":    ["Delhi", "Mumbai", "Delhi", "Pune"],
-    "maths":   [85, 90, 78, 92],
-})
-
-print(df.query("maths > 80"))
-print()
-print(df.query("maths > 80 and city == 'Delhi'"))
-
-limit = 85
-print()
-print(df.query("maths > @limit"))`,
-          },
-          {
-            type: 'p',
-            text: '`query` takes the condition as **text**, and there you *can* write `and` / `or`. Use `@name` to bring in a normal variable. It is neat for simple filters; the bracket style works everywhere.',
-          },
         ],
       },
       {
@@ -10047,212 +9943,6 @@ print(df)
 print()
 print(df["result"].value_counts())`,
           },
-          { type: 'h3', text: 'Many bands: np.select' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-import pandas as pd
-
-df = pd.DataFrame({"name": ["Aman", "Ankit", "Neha", "Priya"], "maths": [85, 92, 70, 40]})
-
-conditions = [df["maths"] >= 90, df["maths"] >= 75, df["maths"] >= 50]
-grades     = ["A", "B", "C"]
-df["grade"] = np.select(conditions, grades, default="F")
-print(df)`,
-          },
-          {
-            type: 'p',
-            text: '`np.select` checks the conditions **in order** and takes the first one that is true. If none is true, it uses `default`.',
-          },
-        ],
-      },
-      {
-        id: 's20-change',
-        title: 'Changing columns: map, apply, astype',
-        blocks: [
-          { type: 'h3', text: 'map: swap values using a dictionary' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({"city": ["Delhi", "Mumbai", "Pune", "Delhi"]})
-
-short = {"Delhi": "DEL", "Mumbai": "BOM", "Pune": "PNQ"}
-df["code"] = df["city"].map(short)
-print(df)`,
-          },
-          { type: 'h3', text: 'apply: run your own function on each value' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({"name": ["Aman", "Ankit", "Neha"], "maths": [85, 90, 78]})
-
-def grade(m):
-    if m >= 90:
-        return "A"
-    if m >= 80:
-        return "B"
-    return "C"
-
-df["grade"] = df["maths"].apply(grade)
-df["name_len"] = df["name"].apply(len)
-df["double"] = df["maths"].apply(lambda m: m * 2)
-print(df)`,
-          },
-          {
-            type: 'note',
-            tone: 'tip',
-            title: 'Vectorised first',
-            text: 'Whole-column maths (`df["maths"] * 2`) and `np.where` are **much faster** than `apply`. Use `apply` only when the rule is too complicated for those.',
-          },
-          { type: 'h3', text: 'astype: change the type' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({"age": ["20", "22", "21"], "fee": [1000, 1500, 1200]})
-print(df.dtypes)
-print()
-
-df["age"] = df["age"].astype(int)
-df["fee"] = df["fee"].astype(float)
-print(df.dtypes)
-print(df["age"].sum())`,
-          },
-          {
-            type: 'p',
-            text: 'Numbers stored as text (`"20"`) cannot be added. `astype(int)` converts them. If a value cannot be converted, `pd.to_numeric(col, errors="coerce")` turns the bad ones into `NaN` instead of failing.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-s = pd.Series(["10", "20", "abc", "40"])
-print(pd.to_numeric(s, errors="coerce"))`,
-          },
-        ],
-      },
-      {
-        id: 's20-edit',
-        title: 'Renaming, dropping and updating',
-        blocks: [
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "name":    ["Aman", "Ankit", "Neha"],
-    "maths":   [85, 90, 78],
-    "science": [78, 88, 70],
-})
-
-df = df.rename(columns={"maths": "math_marks"})
-print(df)
-print()
-df = df.drop(columns=["science"])
-print(df)
-print()
-df = df.drop(index=[1])
-print(df)
-print()
-df.columns = ["student", "marks"]
-print(df)`,
-          },
-          {
-            type: 'table',
-            head: ['Call', 'Does'],
-            rows: [
-              ['`rename(columns={"old": "new"})`', 'renames some columns'],
-              ['`drop(columns=["a"])`', 'removes columns'],
-              ['`drop(index=[1])`', 'removes rows by label'],
-              ['`df.columns = [...]`', 'replaces all the names at once'],
-            ],
-          },
-          {
-            type: 'note',
-            tone: 'warn',
-            title: 'Save the result',
-            text: '`rename` and `drop` give back a **new** table and leave the old one alone. Write `df = df.drop(...)`, or nothing changes.',
-          },
-          { type: 'h3', text: 'Updating selected rows' },
-          {
-            type: 'p',
-            text: 'Put a condition and a column in `loc` on the left of `=` to change only some cells.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "name":  ["Aman", "Ankit", "Neha", "Priya"],
-    "maths": [85, 90, 78, 40],
-})
-
-df.loc[df["maths"] < 50, "maths"] = 50          # raise failures to 50
-df.loc[df["name"] == "Neha", "maths"] += 5      # add 5 to one student
-print(df)`,
-          },
-          {
-            type: 'note',
-            tone: 'warn',
-            title: 'Use loc to change, not chained brackets',
-            text: '`df[df["maths"] < 50]["maths"] = 50` looks right but changes a **copy**, so the table stays the same (and pandas warns). Always write `df.loc[condition, "column"] = value`.',
-          },
-        ],
-      },
-      {
-        id: 's20-example',
-        title: 'Example: a sales report',
-        blocks: [
-          {
-            type: 'p',
-            text: 'We combine everything: new columns, a filter, a sort.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-import pandas as pd
-
-df = pd.DataFrame({
-    "order": [101, 102, 103, 104, 105, 106],
-    "item":  ["pen", "book", "bag", "pen", "book", "bag"],
-    "qty":   [10, 2, 1, 5, 3, 2],
-    "price": [5, 350, 800, 5, 350, 800],
-    "city":  ["Delhi", "Mumbai", "Delhi", "Pune", "Pune", "Mumbai"],
-})
-
-df["amount"] = df["qty"] * df["price"]
-df["size"] = np.where(df["amount"] >= 1000, "big", "small")
-
-print(df)
-print()
-print("Big orders in Delhi or Mumbai:")
-big = df[(df["size"] == "big") & (df["city"].isin(["Delhi", "Mumbai"]))]
-print(big[["order", "item", "amount"]])
-print()
-print("Total sales:", df["amount"].sum())
-print("Biggest order:", df.loc[df["amount"].idxmax(), "item"])
-print()
-print(df.sort_values("amount", ascending=False).head(3)[["order", "amount"]])`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`qty * price` made the `amount` column with no loop.',
-              '`np.where` made a `size` label from a rule.',
-              'The filter used `&` with brackets, and `isin` for two cities.',
-              '`idxmax()` gave the row **label** of the biggest amount, and `loc` used it to get that item.',
-            ],
-          },
         ],
       },
       {
@@ -10266,10 +9956,8 @@ print(df.sort_values("amount", ascending=False).head(3)[["order", "amount"]])`,
               '**No brackets around each condition** when combining with `&` or `|`.',
               '**One bracket for several columns.** `df["a", "b"]` fails; use `df[["a", "b"]]`.',
               '**`loc` versus `iloc` mix-up.** `loc[1:3]` has 3 rows, `iloc[1:3]` has 2.',
-              '**Chained assignment.** `df[cond]["col"] = x` changes a copy; use `df.loc[cond, "col"] = x`.',
-              '**Forgetting to save** `rename`, `drop`, `sort_values`: write `df = df.drop(...)`.',
+              '**Forgetting to save** `sort_values`: write `df = df.sort_values(...)`.',
               '**Comparing text with the wrong case.** `"delhi" == "Delhi"` is `False`.',
-              '**Numbers stored as text.** `"20" + "5"` is `"205"`; convert with `astype(int)` first.',
             ],
           },
           {
@@ -10361,11 +10049,9 @@ df = pd.DataFrame({
               'Make a DataFrame of **8 students** with name, city, age, maths and science.',
               'Print: the `name` column; the `name` and `city` columns; row 3 with `loc`; rows 2 to 4 with `iloc`.',
               'Filter: students with maths above the class average; students from two chosen cities (use `isin`); students older than 20 **and** with science above 75.',
-              'Add columns `total`, `percentage` and `grade` (use `np.select` with A, B, C, F).',
-              'Use `loc` to give every student below 40 in maths a grace of 5 marks.',
+              'Add columns `total`, `percentage` and `result` (use `np.where` for Pass or Fail).',
               'Sort by `total` (biggest first) and print the top 3 names.',
-              'Rename a column and drop another, saving the result.',
-              'Revise: `loc`, `iloc`, mask, `&` `|` `~`, `isin`, `between`, `.str`, `query`, `np.where`, `np.select`, `map`, `apply`, `astype`, `rename`, `drop`.',
+              'Revise: `loc`, `iloc`, mask, `&` `|` `~`, `isin`, `between`, `np.where`.',
             ],
           },
           {

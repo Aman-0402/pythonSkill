@@ -18,6 +18,4 @@ print(len(pd.DataFrame({"a": range(6)}).iloc[1:3]))`],
   [`Why are brackets needed in (df["a"] > 1) & (df["b"] < 5)?`, `Because & is done before > and <`, [`They only make it look neat`, `They make it faster`, `Brackets turn it into a list`], `Without them you get an error.`],
   [`What is the short way to check for one of several cities?`, `df["city"].isin(["Delhi", "Pune"])`, [`df["city"].among("Delhi", "Pune")`, `df["city"] == ["Delhi", "Pune"]`, `df["city"].contains("Delhi", "Pune")`], `isin replaces many == joined with |.`],
   [`Does between(75, 90) include 75 and 90?`, `Yes, both ends`, [`No, neither end`, `Only 75`, `Only 90`], `Both ends are included by default.`],
-  [`Which line changes cells safely?`, `df.loc[df["maths"] < 50, "maths"] = 50`, [`df[df["maths"] < 50]["maths"] = 50`, `df.maths < 50 = 50`, `df.change("maths", 50)`], `Chained brackets may change a copy, not the table.`],
-  [`Which function turns numbers stored as text into NaN when they cannot convert?`, `pd.to_numeric(col, errors="coerce")`, [`col.astype(int)`, `col.fillna(0)`, `pd.to_text(col)`], `astype(int) would crash instead.`],
 ]
