@@ -471,6 +471,8 @@ The code font (JetBrains Mono) turns `>=`, `!=` and `==` into single symbols. Le
 127. **Selecting and Filtering (session 19)**, rule "remove extra and hard": removed names as row labels, loc versus iloc, str methods, query, np.select, the whole map/apply/astype section, rename/drop and updating rows, and the sales report. 26 slides became 15. Mistakes and homework no longer use the removed topics. Quiz `s19.mjs`: 14 questions (2 removed). PDF and CSV not regenerated.
 128. **Data Cleaning (session 20)**, rule "remove extra and hard": removed fill a whole table, to_numeric, other types, split into parts, fix wrong spellings, outliers, and the clean-the-whole-table example. 18 slides became 11. Homework and revise line updated. Quiz `s20.mjs`: 12 questions (2 removed). PDF and CSV not regenerated.
 129. Data Cleaning (session 20): the "why clean" table no longer lists to_numeric or wild values.
+130. **Grouping and Aggregation (session 21)**, rule "remove extra and hard": removed grouping by two columns, your own calculation, transform, looping over groups, top one in each group, crosstab, and the sales summary example. 17 slides became 10. Mistakes, homework and revise line updated. Quiz `s21.mjs`: 10 questions (5 removed). PDF and CSV not regenerated.
+131. Grouping and Aggregation (session 21): the pivot_table note no longer mentions unstack.
 
 ## Gotchas and lessons learned
 

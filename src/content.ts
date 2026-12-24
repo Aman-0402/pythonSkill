@@ -10655,45 +10655,6 @@ print(df.groupby("city")[["maths", "science"]].sum())`,
         ],
       },
       {
-        id: 's22-two-keys',
-        title: 'Grouping by two columns',
-        blocks: [
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "city":   ["Delhi", "Mumbai", "Delhi", "Pune", "Mumbai", "Pune", "Delhi", "Mumbai"],
-    "gender": ["M", "M", "F", "M", "F", "F", "M", "F"],
-    "maths":  [85, 90, 78, 92, 66, 74, 81, 95],
-})
-
-g = df.groupby(["city", "gender"])["maths"].mean()
-print(g)
-print()
-print(g.unstack())
-print()
-print(g.reset_index())`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`groupby(["city", "gender"])` makes a group for each **pair**. The result has a **two-level index**.',
-              '`unstack()` moves the inner level (gender) into **columns**: a handy cross-table.',
-              '`reset_index()` turns the index levels back into normal columns, giving a plain table.',
-              'A pair with no rows (like Pune females if there were none) shows as `NaN` after `unstack`.',
-            ],
-          },
-          {
-            type: 'note',
-            tone: 'tip',
-            title: 'as_index=False',
-            text: '`df.groupby("city", as_index=False)["maths"].mean()` returns a normal table straight away (the group names stay as a column), so you can skip `reset_index()`.',
-          },
-        ],
-      },
-      {
         id: 's22-agg',
         title: 'agg: several calculations at once',
         blocks: [
@@ -10743,125 +10704,6 @@ print(report)`,
             type: 'p',
             text: 'The form `new_name=("column", "calculation")` gives clean, readable result columns. This is the style most analysts prefer.',
           },
-          { type: 'h3', text: 'Your own calculation' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "city":  ["Delhi", "Mumbai", "Delhi", "Pune", "Mumbai", "Pune"],
-    "maths": [85, 90, 78, 92, 66, 74],
-})
-
-def spread(s):
-    return s.max() - s.min()
-
-print(df.groupby("city")["maths"].agg(spread))
-print()
-print(df.groupby("city")["maths"].agg(lambda s: (s >= 80).sum()))`,
-          },
-          {
-            type: 'p',
-            text: 'Give `agg` any function that takes a group (a Series) and returns **one value**. Here: the spread (max minus min), and how many scored 80 or more.',
-          },
-        ],
-      },
-      {
-        id: 's22-transform',
-        title: 'Group results next to each row',
-        blocks: [
-          {
-            type: 'p',
-            text: '`groupby(...).mean()` gives **one row per group**. Sometimes you want the group average added as a column on **every original row**, for example "how far above the city average is each student?". That is `transform`.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "name":  ["Aman", "Ankit", "Neha", "Rohit", "Priya", "Sana"],
-    "city":  ["Delhi", "Mumbai", "Delhi", "Pune", "Mumbai", "Pune"],
-    "maths": [85, 90, 78, 92, 66, 74],
-})
-
-df["city_avg"] = df.groupby("city")["maths"].transform("mean")
-df["diff"] = df["maths"] - df["city_avg"]
-print(df)`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`transform("mean")` keeps the **same number of rows** as the original and repeats each group result.',
-              'That makes it easy to compare every row with its own group.',
-              'Also useful: `transform("sum")`, `transform("max")`, `rank`, and `cumsum` inside each group.',
-            ],
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "city":  ["Delhi", "Mumbai", "Delhi", "Pune", "Mumbai", "Pune"],
-    "maths": [85, 90, 78, 92, 66, 74],
-})
-
-df["rank_in_city"] = df.groupby("city")["maths"].rank(ascending=False)
-print(df.sort_values(["city", "rank_in_city"]))`,
-          },
-        ],
-      },
-      {
-        id: 's22-filter-groups',
-        title: 'Looping over groups, and picking rows from groups',
-        blocks: [
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "name":  ["Aman", "Ankit", "Neha", "Rohit", "Priya", "Sana"],
-    "city":  ["Delhi", "Mumbai", "Delhi", "Pune", "Mumbai", "Pune"],
-    "maths": [85, 90, 78, 92, 66, 74],
-})
-
-for city, group in df.groupby("city"):
-    print(city, "->", list(group["name"]), "average", group["maths"].mean())
-
-print()
-print(df.groupby("city").get_group("Delhi"))`,
-          },
-          {
-            type: 'p',
-            text: 'A groupby can be looped over: each step gives the **group name** and a small **DataFrame** for that group. `get_group` fetches one group directly.',
-          },
-          { type: 'h3', text: 'Top one (or top two) in each group' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "name":  ["Aman", "Ankit", "Neha", "Rohit", "Priya", "Sana"],
-    "city":  ["Delhi", "Mumbai", "Delhi", "Pune", "Mumbai", "Pune"],
-    "maths": [85, 90, 78, 92, 66, 74],
-})
-
-best = df.sort_values("maths", ascending=False).groupby("city").head(1)
-print(best.sort_values("city"))
-print()
-print(df.loc[df.groupby("city")["maths"].idxmax()])`,
-          },
-          {
-            type: 'ul',
-            items: [
-              'Sort first, then `groupby("city").head(1)` keeps the **first row of each group**, which is the highest.',
-              '`idxmax()` per group gives the row **label** of the best row, and `loc` fetches those rows.',
-            ],
-          },
         ],
       },
       {
@@ -10910,34 +10752,6 @@ print(df.groupby("city").size())`,
         ],
       },
       {
-        id: 's22-crosstab',
-        title: 'crosstab',
-        blocks: [
-          {
-            type: 'p',
-            text: '`pd.crosstab(rows, columns)` counts how often each **pair** appears, laid out as a table. It is quick for "how many of each kind in each place".',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "city":   ["Delhi", "Mumbai", "Delhi", "Pune", "Mumbai", "Pune", "Delhi", "Mumbai"],
-    "gender": ["M", "M", "F", "M", "F", "F", "M", "F"],
-})
-
-print(pd.crosstab(df["city"], df["gender"]))
-print()
-print(pd.crosstab(df["city"], df["gender"], margins=True))`,
-          },
-          {
-            type: 'p',
-            text: '`margins=True` adds an **All** row and column with the totals.',
-          },
-        ],
-      },
-      {
         id: 's22-pivot',
         title: 'pivot_table',
         blocks: [
@@ -10980,49 +10794,7 @@ print(pd.pivot_table(df, index="city", columns="gender", values="maths",
             type: 'note',
             tone: 'tip',
             title: 'pivot_table or groupby?',
-            text: 'They give the same answers. `groupby` + `unstack` is the programmer\'s way; `pivot_table` reads more like Excel and is quicker when you want a cross-table with totals.',
-          },
-        ],
-      },
-      {
-        id: 's22-example',
-        title: 'Example: a sales summary',
-        blocks: [
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-sales = pd.DataFrame({
-    "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar"],
-    "item":  ["pen", "book", "bag", "pen", "book", "bag", "pen", "book", "bag"],
-    "qty":   [10, 2, 1, 15, 3, 2, 12, 4, 1],
-    "price": [5, 350, 800, 5, 350, 800, 5, 350, 800],
-})
-sales["amount"] = sales["qty"] * sales["price"]
-
-print("Total sales:", sales["amount"].sum())
-print()
-print("By item")
-print(sales.groupby("item")["amount"].sum().sort_values(ascending=False))
-print()
-print("By month (in order)")
-order = ["Jan", "Feb", "Mar"]
-print(sales.groupby("month")["amount"].sum().reindex(order))
-print()
-print("Month by item")
-print(sales.pivot_table(index="month", columns="item", values="amount", aggfunc="sum").reindex(order))
-print()
-top = sales.groupby("item")["amount"].sum().idxmax()
-print("Best item:", top)`,
-          },
-          {
-            type: 'ul',
-            items: [
-              'Group results come sorted by name (Feb, Jan, Mar). `reindex(order)` puts the months in the right order.',
-              '`sort_values(ascending=False)` shows the biggest first.',
-              '`idxmax()` on the grouped totals gives the **name** of the best item.',
-            ],
+            text: '`pivot_table` reads like an Excel pivot table, and it is quick when you want a cross-table with totals.',
           },
         ],
       },
@@ -11038,8 +10810,6 @@ print("Best item:", top)`,
               '**Averaging text columns.** Choose the number columns first.',
               '**Missing values are skipped** by `mean`, `sum` and `count`. `size()` counts every row, `count()` only the non-blank ones.',
               '**Group names become the index.** Use `reset_index()` or `as_index=False` when you want a plain table.',
-              '**Months in the wrong order.** Groups sort alphabetically; use `reindex` or a proper date column.',
-              '**Mixing up `agg` and `transform`.** `agg` shrinks to one row per group; `transform` keeps every row.',
             ],
           },
           {
@@ -11122,12 +10892,11 @@ df = pd.DataFrame({
             type: 'ul',
             items: [
               'Make a table of **12 sales** with date (month), item, city, qty and price. Add an `amount` column.',
-              'Find the total amount per item, per city, and per city and item together.',
+              'Find the total amount per item and per city.',
               'Use named aggregation to build a report: number of orders, total amount and biggest order for each city.',
-              'Add a column with each city\'s total using `transform`, then the percentage each row contributes to its city.',
               'Make a `pivot_table` with months down the side and items across, with totals (`margins=True`).',
               'Use `value_counts(normalize=True)` to find the share of each item.',
-              'Revise: `groupby`, `agg`, named aggregation, `transform`, `size` vs `count`, `unstack`, `reset_index`, `value_counts`, `crosstab`, `pivot_table`.',
+              'Revise: `groupby`, `agg`, named aggregation, `size` vs `count`, `reset_index`, `value_counts`, `pivot_table`.',
             ],
           },
           {
