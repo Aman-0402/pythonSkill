@@ -1,0 +1,1001 @@
+customer_id,gender,senior_citizen,tenure_months,contract,internet_service,payment_method,monthly_charges,total_charges,churn
+C00001,Male,No,40,Two year,Fiber optic,Bank transfer,83.84,3353.6,No
+C00002,Female,No,68,One year,Fiber optic,Cash,85.49,5813.32,No
+C00003,Male,No,37,Month-to-month,Fiber optic,UPI,88.86,3287.82,No
+C00004,Male,No,30,Month-to-month,DSL,Bank transfer,59.25,1777.5,No
+C00005,Female,No,14,Month-to-month,Fiber optic,Credit card,84.1,1177.4,Yes
+C00006,Female,No,17,Month-to-month,DSL,Bank transfer,43.42,738.14,No
+C00007,Female,No,37,Month-to-month,No,UPI,17.5,647.5,No
+C00008,Female,No,68,Two year,Fiber optic,UPI,86.51,5882.68,No
+C00009,Male,No,31,Month-to-month,DSL,Bank transfer,60.01,1860.31,No
+C00010,Female,No,69,One year,No,Credit card,9.73,671.37,No
+C00011,Male,No,1,Month-to-month,DSL,Cash,64.8,64.8,No
+C00012,Female,No,6,One year,DSL,Bank transfer,63.28,379.68,No
+C00013,Female,No,38,Month-to-month,No,Credit card,26.45,1005.1,No
+C00014,Male,No,18,Month-to-month,DSL,Credit card,62.7,1128.6,No
+C00015,Male,No,22,Two year,No,Cash,7.78,171.16,No
+C00016,Female,No,33,Month-to-month,DSL,Credit card,49.28,1626.24,No
+C00017,Male,No,9,Month-to-month,DSL,Bank transfer,49.47,445.23,No
+C00018,Male,No,6,Month-to-month,No,Cash,24.92,149.52,No
+C00019,Male,Yes,69,One year,DSL,UPI,65.37,4510.53,No
+C00020,Male,No,20,Two year,No,Credit card,37.17,743.4,No
+C00021,Female,No,19,Month-to-month,Fiber optic,UPI,89.19,1694.61,No
+C00022,Male,No,13,One year,DSL,Credit card,66.16,860.08,No
+C00023,Male,No,22,Month-to-month,Fiber optic,Credit card,95.34,2097.48,Yes
+C00024,Female,No,57,Two year,DSL,UPI,57.55,3280.35,No
+C00025,Female,No,30,Month-to-month,DSL,Cash,58.67,1760.1,No
+C00026,Female,No,57,One year,Fiber optic,Cash,102.87,5863.59,No
+C00027,Female,Yes,63,One year,Fiber optic,Bank transfer,98.22,6187.86,No
+C00028,Female,No,13,Two year,DSL,UPI,42.67,554.71,No
+C00029,Female,No,12,Month-to-month,Fiber optic,Bank transfer,98.23,1178.76,No
+C00030,Female,Yes,15,Month-to-month,Fiber optic,Credit card,90.31,1354.65,No
+C00031,Female,No,12,Two year,No,Bank transfer,19.39,232.68,No
+C00032,Male,No,28,Month-to-month,DSL,Credit card,27.51,770.28,No
+C00033,Male,No,39,Month-to-month,DSL,UPI,60.8,2371.2,No
+C00034,Female,No,24,Month-to-month,No,Bank transfer,27.99,671.76,Yes
+C00035,Male,No,22,Month-to-month,Fiber optic,Credit card,90.46,1990.12,No
+C00036,Male,Yes,25,Month-to-month,DSL,Cash,45.71,1142.75,No
+C00037,Male,No,59,Two year,DSL,UPI,68.32,4030.88,No
+C00038,Female,No,18,Two year,Fiber optic,Bank transfer,95.83,1724.94,No
+C00039,Female,No,15,Month-to-month,Fiber optic,UPI,97.8,1467.0,Yes
+C00040,Male,No,9,Month-to-month,No,Cash,15.26,137.34,No
+C00041,Male,No,15,Month-to-month,Fiber optic,Credit card,79.52,1192.8,Yes
+C00042,Male,No,40,One year,No,Bank transfer,22.12,884.8,No
+C00043,Female,No,5,Month-to-month,Fiber optic,Cash,90.91,454.55,No
+C00044,Male,No,33,Month-to-month,Fiber optic,UPI,91.3,3012.9,Yes
+C00045,Female,Yes,19,Month-to-month,DSL,Cash,71.45,1357.55,No
+C00046,Male,Yes,28,One year,Fiber optic,Bank transfer,91.69,2567.32,No
+C00047,Male,No,24,Month-to-month,Fiber optic,Cash,91.5,2196.0,No
+C00048,Female,No,54,Two year,Fiber optic,Cash,93.95,5073.3,No
+C00049,Male,No,52,Two year,DSL,UPI,59.45,3091.4,No
+C00050,Female,No,18,Month-to-month,No,UPI,26.94,484.92,No
+C00051,Female,No,67,Two year,Fiber optic,Credit card,84.24,5644.08,No
+C00052,Female,Yes,8,Month-to-month,Fiber optic,Cash,87.33,698.64,No
+C00053,Male,No,35,Month-to-month,Fiber optic,UPI,87.8,3073.0,No
+C00054,Male,Yes,36,Two year,No,Cash,13.29,478.44,No
+C00055,Female,No,40,One year,Fiber optic,Bank transfer,81.41,3256.4,No
+C00056,Male,No,1,Month-to-month,Fiber optic,Credit card,77.78,77.78,Yes
+C00057,Male,No,23,Month-to-month,No,Cash,20.35,,No
+C00058,Female,Yes,16,Month-to-month,DSL,UPI,57.43,918.88,No
+C00059,Male,No,12,Month-to-month,No,UPI,24.26,291.12,No
+C00060,Female,No,34,One year,DSL,Cash,49.99,1699.66,No
+C00061,Male,No,59,One year,No,Cash,18.1,1067.9,No
+C00062,Male,No,32,One year,No,Bank transfer,14.1,451.2,No
+C00063,Male,No,19,Month-to-month,DSL,UPI,73.74,1401.06,No
+C00064,Female,No,25,Month-to-month,DSL,Bank transfer,63.78,,No
+C00065,Male,No,26,Month-to-month,No,Credit card,5.28,137.28,Yes
+C00066,Female,No,18,Month-to-month,Fiber optic,Cash,93.46,1682.28,No
+C00067,Male,Yes,35,Month-to-month,No,Credit card,18.44,645.4,No
+C00068,Female,No,31,Month-to-month,Fiber optic,UPI,92.33,2862.23,Yes
+C00069,Female,No,31,Month-to-month,Fiber optic,UPI,87.68,2718.08,No
+C00070,Female,No,9,Month-to-month,Fiber optic,Credit card,100.4,903.6,No
+C00071,Female,No,24,Month-to-month,DSL,UPI,65.17,1564.08,No
+C00072,Female,Yes,11,Two year,Fiber optic,Credit card,82.58,908.38,No
+C00073,Male,No,51,Two year,Fiber optic,Cash,108.94,5555.94,No
+C00074,Male,No,60,One year,Fiber optic,Bank transfer,93.92,5635.2,No
+C00075,Male,No,7,Month-to-month,DSL,Cash,68.6,480.2,No
+C00076,Male,No,35,Month-to-month,DSL,Credit card,47.86,1675.1,No
+C00077,Female,No,27,Month-to-month,Fiber optic,Credit card,95.72,2584.44,No
+C00078,Male,No,8,Month-to-month,DSL,Bank transfer,59.2,473.6,No
+C00079,Male,Yes,35,Month-to-month,DSL,Credit card,55.79,1952.65,No
+C00080,Male,No,51,One year,Fiber optic,Bank transfer,86.2,4396.2,No
+C00081,Male,No,5,Month-to-month,Fiber optic,UPI,79.22,396.1,Yes
+C00082,Female,No,34,Two year,Fiber optic,UPI,84.19,2862.46,No
+C00083,Female,No,35,Month-to-month,Fiber optic,Credit card,93.15,3260.25,No
+C00084,Female,No,48,One year,Fiber optic,Credit card,91.58,4395.84,No
+C00085,Male,No,24,One year,No,UPI,34.83,835.92,No
+C00086,Female,No,30,One year,Fiber optic,Cash,99.38,2981.4,No
+C00087,Male,No,20,Two year,DSL,Cash,42.86,857.2,No
+C00088,Male,No,7,Two year,Fiber optic,Cash,94.58,662.06,No
+C00089,Female,Yes,21,Month-to-month,No,Cash,13.89,291.69,Yes
+C00090,Female,No,2,Month-to-month,DSL,UPI,61.65,123.3,Yes
+C00091,Male,No,35,One year,Fiber optic,UPI,88.53,3098.55,No
+C00092,Male,Yes,33,One year,DSL,Cash,63.82,2106.06,No
+C00093,Male,No,7,Month-to-month,DSL,Cash,54.09,378.63,No
+C00094,Male,No,52,One year,No,Bank transfer,25.25,1313.0,No
+C00095,Female,Yes,32,Month-to-month,DSL,UPI,37.12,1187.84,No
+C00096,Male,No,25,Month-to-month,No,Cash,13.36,334.0,No
+C00097,Female,No,20,Month-to-month,Fiber optic,UPI,86.49,1729.8,No
+C00098,Male,No,68,One year,Fiber optic,Credit card,98.95,6728.6,No
+C00099,Male,No,14,Two year,DSL,UPI,64.07,896.98,No
+C00100,Female,No,45,One year,Fiber optic,Bank transfer,86.83,3907.35,No
+C00101,Male,Yes,37,Month-to-month,No,Cash,19.2,710.4,No
+C00102,Female,No,36,Month-to-month,DSL,Credit card,47.53,1711.08,No
+C00103,Male,Yes,38,One year,No,Credit card,30.53,1160.14,No
+C00104,Female,No,64,Two year,DSL,Bank transfer,54.13,3464.32,No
+C00105,Female,No,48,One year,No,Bank transfer,21.31,1022.88,No
+C00106,Female,No,11,One year,No,UPI,14.54,159.94,No
+C00107,Male,Yes,61,Two year,Fiber optic,Bank transfer,98.94,6035.34,No
+C00108,Female,No,22,Month-to-month,DSL,UPI,66.96,1473.12,No
+C00109,Male,No,17,Month-to-month,Fiber optic,UPI,85.02,1445.34,No
+C00110,Female,No,1,Month-to-month,Fiber optic,UPI,83.47,83.47,Yes
+C00111,Female,No,28,One year,Fiber optic,Cash,96.56,2703.68,No
+C00112,Female,No,4,Month-to-month,No,Cash,18.94,75.76,No
+C00113,Female,No,39,Month-to-month,Fiber optic,Cash,95.71,3732.69,No
+C00114,Female,No,24,One year,Fiber optic,Credit card,89.89,2157.36,No
+C00115,Male,No,3,Month-to-month,No,Bank transfer,15.22,45.66,No
+C00116,Male,No,35,Month-to-month,DSL,Cash,56.61,1981.35,Yes
+C00117,Female,Yes,27,One year,No,Bank transfer,17.79,480.33,No
+C00118,Male,No,2,Month-to-month,Fiber optic,Credit card,105.03,210.06,Yes
+C00119,Male,No,21,One year,DSL,Cash,64.72,1359.12,No
+C00120,Male,No,10,One year,DSL,Cash,56.26,562.6,No
+C00121,Male,No,43,Two year,No,Bank transfer,31.2,1341.6,No
+C00122,Male,No,12,Month-to-month,Fiber optic,Credit card,90.55,1086.6,No
+C00123,Male,No,39,Month-to-month,No,Bank transfer,30.14,1175.46,Yes
+C00124,Male,No,16,Month-to-month,Fiber optic,Credit card,85.97,1375.52,Yes
+C00125,Female,No,15,Month-to-month,DSL,UPI,63.55,953.25,No
+C00126,Male,No,19,One year,Fiber optic,Credit card,71.4,1356.6,No
+C00127,Female,No,61,Two year,No,Bank transfer,14.57,888.77,No
+C00128,Female,No,3,Month-to-month,No,Cash,23.56,70.68,No
+C00129,Male,Yes,12,Month-to-month,DSL,Bank transfer,56.31,675.72,Yes
+C00130,Male,No,71,Two year,Fiber optic,Cash,93.85,6663.35,No
+C00131,Female,No,24,Two year,DSL,UPI,65.33,1567.92,No
+C00132,Male,Yes,30,Two year,Fiber optic,UPI,90.02,2700.6,No
+C00133,Female,No,33,Month-to-month,Fiber optic,Bank transfer,92.23,3043.59,No
+C00134,Male,No,18,Month-to-month,Fiber optic,Cash,89.81,1616.58,Yes
+C00135,Male,No,17,Month-to-month,Fiber optic,Credit card,87.0,1479.0,No
+C00136,Female,No,20,Month-to-month,DSL,Cash,60.54,1210.8,No
+C00137,Male,No,33,Month-to-month,Fiber optic,UPI,89.91,2967.03,No
+C00138,Male,No,63,Two year,Fiber optic,Cash,92.31,5815.53,No
+C00139,Female,Yes,34,Month-to-month,DSL,Bank transfer,55.38,1882.92,No
+C00140,Male,No,18,Two year,DSL,Cash,49.89,898.02,No
+C00141,Female,No,27,Month-to-month,DSL,Credit card,55.8,1506.6,No
+C00142,Male,Yes,26,Month-to-month,Fiber optic,Bank transfer,85.96,2234.96,No
+C00143,Male,Yes,25,Month-to-month,Fiber optic,Bank transfer,76.82,1920.5,Yes
+C00144,Male,Yes,20,Month-to-month,DSL,Credit card,71.63,1432.6,No
+C00145,Female,No,39,Month-to-month,No,Cash,11.86,462.54,Yes
+C00146,Female,No,25,Month-to-month,No,UPI,31.49,787.25,Yes
+C00147,Female,No,3,Month-to-month,Fiber optic,Bank transfer,88.64,265.92,No
+C00148,Male,No,71,One year,DSL,Cash,45.78,3250.38,No
+C00149,Female,No,33,One year,Fiber optic,Cash,83.73,2763.09,No
+C00150,Male,No,53,Two year,DSL,Credit card,56.54,2996.62,No
+C00151,Female,No,69,Two year,Fiber optic,Credit card,76.83,5301.27,No
+C00152,Male,No,23,Month-to-month,DSL,UPI,58.96,1356.08,Yes
+C00153,Female,No,43,Two year,DSL,Bank transfer,52.86,2272.98,No
+C00154,Female,No,26,Month-to-month,DSL,UPI,49.85,1296.1,Yes
+C00155,Female,Yes,15,Two year,DSL,Credit card,62.17,932.55,Yes
+C00156,Male,No,21,Month-to-month,Fiber optic,Credit card,89.13,1871.73,Yes
+C00157,Female,No,23,Month-to-month,Fiber optic,UPI,91.03,2093.69,Yes
+C00158,Male,No,22,Month-to-month,DSL,Bank transfer,45.82,1008.04,No
+C00159,Female,Yes,26,Month-to-month,Fiber optic,Cash,98.08,2550.08,Yes
+C00160,Male,Yes,27,Two year,DSL,Bank transfer,59.39,1603.53,No
+C00161,Male,Yes,25,Month-to-month,Fiber optic,Bank transfer,80.2,2005.0,No
+C00162,Male,Yes,39,Month-to-month,DSL,UPI,57.82,2254.98,No
+C00163,Male,No,2,Month-to-month,DSL,Credit card,66.54,133.08,No
+C00164,Female,No,28,Two year,DSL,Bank transfer,60.59,1696.52,No
+C00165,Male,No,13,Month-to-month,Fiber optic,UPI,93.85,1220.05,Yes
+C00166,Male,No,59,One year,DSL,Credit card,52.75,3112.25,No
+C00167,Female,No,64,Two year,Fiber optic,Bank transfer,86.04,5506.56,No
+C00168,Male,No,57,Two year,No,Bank transfer,6.18,352.26,No
+C00169,Male,No,30,Month-to-month,No,Cash,12.25,367.5,No
+C00170,Female,Yes,68,One year,Fiber optic,UPI,87.94,5979.92,No
+C00171,Male,No,52,One year,No,Bank transfer,12.02,625.04,No
+C00172,Male,No,59,One year,DSL,Credit card,71.84,4238.56,No
+C00173,Female,No,31,Month-to-month,DSL,Cash,52.33,1622.23,No
+C00174,Male,No,10,One year,No,Bank transfer,40.51,405.1,No
+C00175,Male,Yes,20,Month-to-month,DSL,UPI,52.4,1048.0,No
+C00176,Male,No,8,One year,DSL,UPI,54.71,437.68,No
+C00177,Female,No,35,Month-to-month,DSL,UPI,45.09,1578.15,No
+C00178,Male,No,35,Two year,DSL,Credit card,39.87,1395.45,No
+C00179,Male,Yes,38,Month-to-month,No,UPI,9.47,359.86,No
+C00180,Male,No,27,Month-to-month,No,Credit card,28.74,775.98,Yes
+C00181,Male,No,17,Month-to-month,Fiber optic,Credit card,97.43,1656.31,Yes
+C00182,Female,Yes,48,Two year,Fiber optic,Credit card,84.03,4033.44,No
+C00183,Female,No,37,Two year,DSL,Bank transfer,53.86,1992.82,No
+C00184,Male,No,5,Month-to-month,Fiber optic,UPI,94.76,473.8,No
+C00185,Male,No,25,Month-to-month,Fiber optic,UPI,88.09,2202.25,No
+C00186,Female,No,51,One year,DSL,UPI,63.71,3249.21,No
+C00187,Male,No,66,One year,Fiber optic,Credit card,94.55,6240.3,No
+C00188,Female,No,69,Two year,Fiber optic,Cash,84.59,5836.71,No
+C00189,Female,No,60,Two year,Fiber optic,Bank transfer,90.28,5416.8,No
+C00190,Female,No,4,Month-to-month,Fiber optic,Bank transfer,82.96,331.84,No
+C00191,Male,No,28,Month-to-month,DSL,Credit card,41.7,1167.6,No
+C00192,Female,Yes,35,Month-to-month,DSL,Credit card,60.11,2103.85,No
+C00193,Male,Yes,15,Month-to-month,Fiber optic,Cash,93.71,1405.65,Yes
+C00194,Female,No,9,Month-to-month,DSL,Cash,62.01,558.09,Yes
+C00195,Male,No,15,Month-to-month,No,UPI,15.24,228.6,Yes
+C00196,Male,No,36,Month-to-month,No,Bank transfer,25.67,924.12,Yes
+C00197,Male,No,28,Month-to-month,DSL,Credit card,66.63,1865.64,Yes
+C00198,Female,No,20,Two year,DSL,Credit card,69.51,1390.2,No
+C00199,Female,Yes,52,One year,Fiber optic,Cash,91.18,4741.36,No
+C00200,Male,No,24,Month-to-month,No,Bank transfer,29.83,715.92,No
+C00201,Female,No,10,Month-to-month,Fiber optic,Cash,92.67,926.7,Yes
+C00202,Female,No,24,One year,Fiber optic,Cash,94.1,2258.4,No
+C00203,Female,No,27,Month-to-month,Fiber optic,UPI,87.27,2356.29,No
+C00204,Female,No,26,Two year,Fiber optic,Cash,97.99,2547.74,No
+C00205,Female,No,43,One year,No,Bank transfer,30.31,1303.33,No
+C00206,Male,No,1,Month-to-month,DSL,Credit card,51.48,51.48,Yes
+C00207,Male,No,5,Month-to-month,Fiber optic,Credit card,98.73,493.65,No
+C00208,Female,No,30,Two year,Fiber optic,Credit card,91.06,2731.8,No
+C00209,Female,No,20,Two year,DSL,Cash,51.65,1033.0,No
+C00210,Female,No,37,Month-to-month,DSL,Cash,34.13,1262.81,No
+C00211,Male,No,22,Month-to-month,Fiber optic,UPI,78.09,1717.98,No
+C00212,Female,No,6,Month-to-month,DSL,Cash,49.26,295.56,No
+C00213,Male,No,8,Month-to-month,No,Credit card,7.83,62.64,Yes
+C00214,Female,Yes,1,Month-to-month,Fiber optic,Cash,99.8,99.8,No
+C00215,Male,No,28,Month-to-month,DSL,UPI,67.56,1891.68,No
+C00216,Male,No,59,One year,No,Bank transfer,11.93,703.87,No
+C00217,Male,No,19,Month-to-month,No,Bank transfer,8.87,168.53,No
+C00218,Male,No,59,Two year,No,UPI,20.84,1229.56,No
+C00219,Male,No,62,One year,Fiber optic,Credit card,86.03,5333.86,No
+C00220,Male,No,15,One year,Fiber optic,Bank transfer,99.14,1487.1,No
+C00221,Male,No,8,Month-to-month,DSL,UPI,48.37,386.96,No
+C00222,Male,No,36,Month-to-month,Fiber optic,Credit card,82.72,2977.92,Yes
+C00223,Male,No,26,Month-to-month,Fiber optic,UPI,79.94,2078.44,No
+C00224,Female,No,34,Month-to-month,Fiber optic,Cash,76.25,2592.5,Yes
+C00225,Female,Yes,60,Two year,Fiber optic,Credit card,98.99,5939.4,No
+C00226,Female,No,5,Month-to-month,No,Credit card,37.78,188.9,No
+C00227,Female,No,66,Two year,No,Credit card,16.74,1104.84,No
+C00228,Female,No,23,One year,Fiber optic,Cash,98.61,2268.03,No
+C00229,Female,No,71,One year,Fiber optic,Credit card,86.14,,No
+C00230,Female,No,35,Two year,Fiber optic,UPI,100.74,3525.9,No
+C00231,Female,No,13,Month-to-month,DSL,Bank transfer,58.53,760.89,Yes
+C00232,Male,No,11,Month-to-month,No,Credit card,14.9,163.9,No
+C00233,Male,Yes,21,Month-to-month,DSL,UPI,54.6,1146.6,No
+C00234,Female,No,43,One year,Fiber optic,Cash,92.37,3971.91,No
+C00235,Male,No,22,Month-to-month,No,Bank transfer,33.85,744.7,No
+C00236,Female,No,35,Month-to-month,Fiber optic,Bank transfer,90.35,3162.25,No
+C00237,Female,No,34,Month-to-month,Fiber optic,Bank transfer,88.85,3020.9,No
+C00238,Female,No,28,Month-to-month,DSL,UPI,55.08,1542.24,No
+C00239,Female,No,45,One year,Fiber optic,UPI,85.06,3827.7,No
+C00240,Male,No,30,Two year,Fiber optic,UPI,94.32,2829.6,No
+C00241,Male,No,21,One year,No,UPI,8.38,175.98,No
+C00242,Male,No,10,Month-to-month,DSL,Credit card,45.97,459.7,Yes
+C00243,Male,No,32,Month-to-month,DSL,Cash,51.45,1646.4,Yes
+C00244,Female,No,41,Two year,Fiber optic,Credit card,76.87,3151.67,No
+C00245,Female,No,38,Month-to-month,DSL,UPI,56.32,2140.16,Yes
+C00246,Male,No,2,Month-to-month,DSL,Credit card,50.98,101.96,No
+C00247,Female,Yes,35,Month-to-month,Fiber optic,Cash,86.89,3041.15,No
+C00248,Female,No,16,One year,Fiber optic,Credit card,82.57,1321.12,No
+C00249,Male,No,23,Month-to-month,Fiber optic,Credit card,100.24,2305.52,No
+C00250,Male,No,33,One year,Fiber optic,UPI,85.15,2809.95,No
+C00251,Female,No,37,Two year,DSL,Credit card,42.66,1578.42,No
+C00252,Male,No,11,Month-to-month,Fiber optic,Credit card,85.69,942.59,No
+C00253,Male,Yes,67,One year,Fiber optic,UPI,91.19,6109.73,No
+C00254,Male,Yes,33,Month-to-month,Fiber optic,Credit card,80.27,2648.91,No
+C00255,Male,No,35,Month-to-month,DSL,UPI,54.4,1904.0,Yes
+C00256,Female,No,9,Month-to-month,Fiber optic,Bank transfer,83.01,747.09,Yes
+C00257,Male,No,8,Month-to-month,DSL,Bank transfer,45.41,363.28,Yes
+C00258,Female,Yes,39,Month-to-month,Fiber optic,Credit card,86.99,3392.61,Yes
+C00259,Male,No,10,Month-to-month,Fiber optic,Credit card,79.02,790.2,No
+C00260,Female,Yes,21,Month-to-month,Fiber optic,Cash,89.15,1872.15,No
+C00261,Male,No,35,Month-to-month,No,Cash,32.82,1148.7,No
+C00262,Male,No,31,One year,DSL,UPI,43.43,1346.33,No
+C00263,Male,No,7,Two year,Fiber optic,Credit card,85.27,596.89,No
+C00264,Female,No,45,One year,DSL,UPI,49.41,2223.45,No
+C00265,Male,No,6,Two year,No,UPI,29.76,178.56,No
+C00266,Male,No,32,Two year,No,Bank transfer,8.82,282.24,No
+C00267,Male,No,36,Month-to-month,DSL,Cash,49.34,1776.24,Yes
+C00268,Female,No,39,Two year,DSL,Credit card,53.52,2087.28,No
+C00269,Female,Yes,62,One year,DSL,Credit card,51.64,3201.68,No
+C00270,Female,No,24,Month-to-month,Fiber optic,UPI,81.79,1962.96,Yes
+C00271,Female,Yes,1,Month-to-month,No,Cash,28.46,28.46,No
+C00272,Female,No,59,Two year,Fiber optic,UPI,95.35,5625.65,No
+C00273,Female,No,37,Month-to-month,Fiber optic,Cash,87.94,3253.78,No
+C00274,Female,No,28,Two year,No,Bank transfer,31.32,876.96,No
+C00275,Male,No,69,One year,No,Cash,14.55,1003.95,No
+C00276,Male,No,15,Month-to-month,No,Cash,12.43,186.45,No
+C00277,Female,No,39,Month-to-month,Fiber optic,Bank transfer,89.02,3471.78,No
+C00278,Male,No,61,Two year,Fiber optic,Bank transfer,87.33,5327.13,No
+C00279,Male,No,30,Month-to-month,Fiber optic,UPI,93.97,2819.1,No
+C00280,Male,No,30,Month-to-month,DSL,Cash,53.68,1610.4,No
+C00281,Male,No,18,Month-to-month,No,Bank transfer,16.03,288.54,Yes
+C00282,Female,No,36,Two year,DSL,UPI,50.77,1827.72,No
+C00283,Female,No,66,Two year,Fiber optic,Credit card,80.64,5322.24,No
+C00284,Male,No,61,One year,Fiber optic,Cash,85.13,5192.93,No
+C00285,Female,No,21,Month-to-month,DSL,Bank transfer,61.26,1286.46,No
+C00286,Female,No,19,One year,Fiber optic,Cash,99.12,1883.28,No
+C00287,Female,No,27,Month-to-month,Fiber optic,UPI,89.86,2426.22,Yes
+C00288,Female,No,23,Month-to-month,Fiber optic,UPI,91.61,2107.03,No
+C00289,Male,No,25,Month-to-month,No,Bank transfer,26.81,670.25,No
+C00290,Male,No,25,Month-to-month,No,Credit card,25.82,645.5,No
+C00291,Female,No,4,Month-to-month,Fiber optic,Cash,95.13,380.52,No
+C00292,Female,Yes,63,Two year,Fiber optic,Credit card,76.71,4832.73,No
+C00293,Female,No,55,Two year,DSL,Bank transfer,63.17,3474.35,No
+C00294,Male,No,43,Two year,Fiber optic,UPI,92.44,3974.92,No
+C00295,Female,No,53,One year,DSL,Cash,46.03,2439.59,No
+C00296,Female,No,15,Month-to-month,Fiber optic,UPI,90.9,1363.5,No
+C00297,Female,No,48,Two year,DSL,Cash,39.99,1919.52,No
+C00298,Male,No,64,One year,Fiber optic,UPI,83.54,5346.56,No
+C00299,Male,No,33,Two year,Fiber optic,Cash,89.51,2953.83,No
+C00300,Female,No,54,One year,DSL,UPI,60.99,3293.46,No
+C00301,Male,No,11,Month-to-month,Fiber optic,UPI,87.02,957.22,Yes
+C00302,Male,No,49,Two year,No,Credit card,25.55,1251.95,No
+C00303,Female,No,24,Month-to-month,DSL,Credit card,58.73,1409.52,No
+C00304,Female,No,8,Month-to-month,No,UPI,31.16,249.28,No
+C00305,Female,No,29,Two year,No,UPI,24.38,707.02,No
+C00306,Male,No,2,Month-to-month,No,Bank transfer,28.59,57.18,Yes
+C00307,Male,No,18,Month-to-month,No,Cash,16.77,301.86,Yes
+C00308,Male,Yes,15,Month-to-month,Fiber optic,Cash,89.59,1343.85,Yes
+C00309,Male,No,9,Month-to-month,Fiber optic,UPI,68.43,615.87,Yes
+C00310,Female,No,61,One year,DSL,Cash,52.24,3186.64,No
+C00311,Female,No,2,Month-to-month,Fiber optic,Cash,90.01,180.02,No
+C00312,Male,No,25,Month-to-month,Fiber optic,Credit card,95.55,2388.75,Yes
+C00313,Female,No,1,Month-to-month,Fiber optic,UPI,78.41,78.41,No
+C00314,Female,No,32,Two year,Fiber optic,Bank transfer,89.63,2868.16,No
+C00315,Female,No,64,One year,No,Bank transfer,17.65,1129.6,No
+C00316,Male,No,24,Month-to-month,Fiber optic,Bank transfer,98.77,2370.48,Yes
+C00317,Female,Yes,11,One year,Fiber optic,Credit card,85.85,944.35,No
+C00318,Female,No,9,Two year,DSL,Credit card,67.32,605.88,No
+C00319,Male,No,25,Two year,Fiber optic,Bank transfer,85.8,2145.0,No
+C00320,Male,Yes,51,One year,DSL,Bank transfer,55.03,2806.53,No
+C00321,Female,No,24,Month-to-month,Fiber optic,Cash,87.72,2105.28,No
+C00322,Male,Yes,20,Month-to-month,Fiber optic,UPI,91.38,1827.6,Yes
+C00323,Female,No,35,One year,DSL,Credit card,57.03,1996.05,No
+C00324,Male,No,22,Month-to-month,DSL,UPI,51.27,1127.94,Yes
+C00325,Male,No,19,Month-to-month,DSL,Bank transfer,50.99,968.81,Yes
+C00326,Female,No,17,Month-to-month,Fiber optic,Cash,97.24,1653.08,No
+C00327,Male,Yes,8,Month-to-month,DSL,UPI,46.18,369.44,Yes
+C00328,Male,No,17,Month-to-month,DSL,Cash,77.14,1311.38,No
+C00329,Male,No,12,Month-to-month,No,Credit card,8.08,96.96,No
+C00330,Male,No,55,Two year,DSL,UPI,43.41,2387.55,No
+C00331,Male,No,23,Two year,DSL,Cash,54.33,1249.59,No
+C00332,Female,No,30,One year,Fiber optic,Credit card,76.68,2300.4,No
+C00333,Female,No,67,One year,DSL,Bank transfer,53.35,3574.45,No
+C00334,Male,No,20,Two year,DSL,Credit card,57.84,1156.8,No
+C00335,Male,Yes,39,Month-to-month,DSL,UPI,59.39,2316.21,No
+C00336,Female,No,12,Month-to-month,DSL,Cash,48.74,,Yes
+C00337,Male,Yes,9,Month-to-month,Fiber optic,Cash,101.44,912.96,No
+C00338,Male,No,24,Month-to-month,DSL,Credit card,54.36,1304.64,No
+C00339,Female,No,16,Month-to-month,Fiber optic,UPI,82.53,1320.48,No
+C00340,Male,No,64,One year,DSL,Cash,59.91,3834.24,No
+C00341,Female,No,11,Month-to-month,Fiber optic,Cash,75.0,825.0,No
+C00342,Male,No,11,Month-to-month,Fiber optic,Cash,73.4,807.4,Yes
+C00343,Female,No,48,One year,Fiber optic,Bank transfer,90.37,4337.76,No
+C00344,Male,No,34,One year,Fiber optic,Credit card,96.21,3271.14,No
+C00345,Female,No,35,One year,Fiber optic,UPI,106.57,3729.95,No
+C00346,Female,No,48,One year,DSL,UPI,39.96,1918.08,No
+C00347,Male,No,19,One year,DSL,Bank transfer,37.28,708.32,No
+C00348,Male,No,19,Month-to-month,Fiber optic,Cash,84.43,1604.17,Yes
+C00349,Female,No,29,One year,DSL,Credit card,50.13,1453.77,No
+C00350,Female,No,13,One year,DSL,Cash,60.92,791.96,No
+C00351,Male,No,7,Two year,DSL,Bank transfer,52.19,365.33,No
+C00352,Female,No,30,Month-to-month,DSL,Cash,56.98,1709.4,No
+C00353,Male,No,35,Month-to-month,DSL,Cash,50.22,1757.7,No
+C00354,Male,No,28,One year,Fiber optic,UPI,95.96,2686.88,No
+C00355,Female,No,4,Month-to-month,Fiber optic,Cash,83.67,334.68,No
+C00356,Female,No,53,One year,No,Credit card,3.72,197.16,No
+C00357,Female,No,12,Month-to-month,DSL,Bank transfer,53.8,645.6,No
+C00358,Male,No,49,One year,No,Credit card,17.86,875.14,No
+C00359,Male,No,6,Month-to-month,DSL,Credit card,58.8,352.8,Yes
+C00360,Female,No,27,Month-to-month,DSL,Credit card,59.91,1617.57,No
+C00361,Male,No,46,Two year,Fiber optic,Credit card,80.48,3702.08,No
+C00362,Female,No,6,One year,Fiber optic,Cash,91.17,547.02,No
+C00363,Female,Yes,27,One year,No,Cash,18.28,493.56,No
+C00364,Male,No,19,Month-to-month,No,Cash,23.22,441.18,No
+C00365,Male,No,24,Two year,Fiber optic,Cash,104.77,2514.48,No
+C00366,Female,Yes,21,Month-to-month,Fiber optic,Credit card,94.01,1974.21,Yes
+C00367,Male,Yes,43,One year,DSL,Bank transfer,45.11,1939.73,No
+C00368,Male,No,54,One year,Fiber optic,Cash,79.41,4288.14,No
+C00369,Male,No,29,Month-to-month,Fiber optic,Bank transfer,94.63,2744.27,Yes
+C00370,Male,No,21,Month-to-month,Fiber optic,Cash,81.08,1702.68,No
+C00371,Male,No,38,One year,Fiber optic,Cash,99.2,3769.6,No
+C00372,Female,No,18,Month-to-month,Fiber optic,Cash,87.21,1569.78,No
+C00373,Female,No,69,Two year,Fiber optic,Credit card,98.7,6810.3,No
+C00374,Male,No,12,Month-to-month,DSL,Cash,63.75,765.0,Yes
+C00375,Female,No,67,One year,No,UPI,23.0,1541.0,No
+C00376,Female,No,2,Month-to-month,Fiber optic,UPI,87.54,175.08,Yes
+C00377,Female,No,17,Month-to-month,Fiber optic,Credit card,70.68,1201.56,Yes
+C00378,Male,No,14,Month-to-month,No,UPI,22.91,320.74,Yes
+C00379,Female,No,33,Month-to-month,Fiber optic,Bank transfer,92.65,3057.45,No
+C00380,Male,No,11,Month-to-month,No,Cash,26.75,294.25,No
+C00381,Female,No,26,One year,DSL,Bank transfer,67.22,1747.72,No
+C00382,Female,No,63,Two year,DSL,UPI,51.96,3273.48,No
+C00383,Male,No,37,Month-to-month,No,Credit card,18.44,682.28,No
+C00384,Female,No,28,Month-to-month,No,UPI,14.37,402.36,Yes
+C00385,Female,No,2,Month-to-month,DSL,Cash,56.52,113.04,No
+C00386,Male,No,18,Month-to-month,DSL,Cash,47.3,851.4,Yes
+C00387,Male,Yes,3,Month-to-month,DSL,Cash,37.64,112.92,No
+C00388,Male,No,25,Two year,No,UPI,11.31,282.75,No
+C00389,Female,No,64,Two year,DSL,Credit card,64.75,4144.0,No
+C00390,Female,No,19,Month-to-month,DSL,Bank transfer,40.19,763.61,No
+C00391,Male,No,37,One year,Fiber optic,UPI,78.68,2911.16,No
+C00392,Female,No,15,One year,DSL,Bank transfer,54.11,811.65,No
+C00393,Male,No,31,Month-to-month,Fiber optic,Credit card,104.41,3236.71,Yes
+C00394,Female,Yes,4,Month-to-month,No,Bank transfer,23.78,95.12,No
+C00395,Female,No,46,One year,DSL,Bank transfer,55.72,2563.12,No
+C00396,Female,No,6,Two year,Fiber optic,Bank transfer,91.1,546.6,No
+C00397,Female,No,60,One year,Fiber optic,Cash,85.05,5103.0,No
+C00398,Male,Yes,24,Month-to-month,Fiber optic,Credit card,89.15,2139.6,Yes
+C00399,Female,No,9,Month-to-month,Fiber optic,UPI,88.08,792.72,Yes
+C00400,Male,No,7,Month-to-month,No,UPI,23.45,164.15,No
+C00401,Female,No,2,Month-to-month,Fiber optic,Cash,97.35,194.7,No
+C00402,Male,No,29,Month-to-month,Fiber optic,Bank transfer,91.12,2642.48,Yes
+C00403,Male,No,14,Two year,DSL,Cash,54.3,760.2,No
+C00404,Male,No,60,One year,No,UPI,10.68,640.8,No
+C00405,Female,No,48,One year,No,Credit card,13.79,661.92,No
+C00406,Female,Yes,18,Month-to-month,Fiber optic,Credit card,90.76,1633.68,Yes
+C00407,Female,No,10,Month-to-month,DSL,UPI,62.48,624.8,No
+C00408,Female,Yes,66,One year,DSL,Bank transfer,46.47,3067.02,No
+C00409,Male,No,25,Month-to-month,Fiber optic,UPI,85.48,2137.0,Yes
+C00410,Male,No,31,Month-to-month,DSL,Bank transfer,48.7,1509.7,No
+C00411,Female,No,3,Month-to-month,Fiber optic,Cash,86.15,258.45,No
+C00412,Male,No,45,One year,No,Credit card,28.06,1262.7,No
+C00413,Male,Yes,24,Month-to-month,Fiber optic,Cash,83.47,2003.28,No
+C00414,Male,No,24,Two year,DSL,UPI,59.95,1438.8,No
+C00415,Male,No,9,Month-to-month,Fiber optic,UPI,89.69,807.21,Yes
+C00416,Male,No,11,Month-to-month,Fiber optic,Credit card,84.59,930.49,No
+C00417,Male,No,18,Month-to-month,DSL,Bank transfer,60.57,1090.26,Yes
+C00418,Male,No,60,One year,DSL,Cash,53.55,3213.0,No
+C00419,Male,No,10,Month-to-month,Fiber optic,Bank transfer,94.33,943.3,No
+C00420,Male,No,6,Month-to-month,Fiber optic,Credit card,81.59,489.54,No
+C00421,Female,No,60,Two year,No,Credit card,18.62,1117.2,No
+C00422,Female,No,24,Month-to-month,No,UPI,15.39,369.36,Yes
+C00423,Female,No,32,Month-to-month,DSL,Bank transfer,62.67,2005.44,No
+C00424,Male,No,69,One year,Fiber optic,Bank transfer,95.89,6616.41,No
+C00425,Male,No,11,One year,DSL,UPI,60.35,663.85,No
+C00426,Male,Yes,34,Month-to-month,DSL,UPI,59.54,2024.36,No
+C00427,Male,No,22,Month-to-month,Fiber optic,Credit card,96.4,2120.8,No
+C00428,Female,No,37,Month-to-month,Fiber optic,Credit card,88.79,3285.23,Yes
+C00429,Male,No,36,One year,Fiber optic,Credit card,93.88,3379.68,No
+C00430,Male,No,2,Month-to-month,DSL,Bank transfer,42.72,85.44,No
+C00431,Male,No,16,Month-to-month,Fiber optic,Cash,99.18,1586.88,Yes
+C00432,Male,No,12,Month-to-month,Fiber optic,UPI,86.08,1032.96,No
+C00433,Female,No,46,One year,Fiber optic,Bank transfer,98.26,4519.96,No
+C00434,Female,Yes,2,Month-to-month,DSL,UPI,56.21,112.42,No
+C00435,Female,No,2,Month-to-month,Fiber optic,UPI,78.47,156.94,Yes
+C00436,Male,Yes,16,Month-to-month,DSL,UPI,68.79,1100.64,No
+C00437,Male,No,69,One year,DSL,UPI,61.81,4264.89,No
+C00438,Male,No,57,One year,Fiber optic,Bank transfer,89.9,5124.3,Yes
+C00439,Female,Yes,13,Two year,DSL,Credit card,43.87,570.31,No
+C00440,Female,No,50,One year,DSL,Cash,34.63,1731.5,No
+C00441,Male,No,49,Two year,DSL,Cash,64.79,3174.71,No
+C00442,Male,No,19,Month-to-month,Fiber optic,Bank transfer,86.11,1636.09,Yes
+C00443,Female,No,34,Month-to-month,Fiber optic,Cash,94.08,3198.72,Yes
+C00444,Female,No,7,One year,Fiber optic,UPI,87.85,614.95,No
+C00445,Female,No,38,Month-to-month,DSL,Credit card,32.09,1219.42,No
+C00446,Female,No,24,Month-to-month,No,Credit card,18.63,447.12,No
+C00447,Male,No,9,Month-to-month,DSL,Credit card,55.78,502.02,No
+C00448,Female,No,46,Two year,DSL,UPI,70.52,3243.92,No
+C00449,Female,No,56,Two year,No,Credit card,10.88,609.28,No
+C00450,Male,No,31,Month-to-month,Fiber optic,Credit card,93.61,2901.91,Yes
+C00451,Male,No,6,Month-to-month,DSL,Bank transfer,48.26,289.56,Yes
+C00452,Female,Yes,27,Month-to-month,DSL,Credit card,51.77,1397.79,No
+C00453,Female,No,4,Month-to-month,Fiber optic,Cash,91.46,365.84,No
+C00454,Female,No,11,Month-to-month,Fiber optic,UPI,88.06,968.66,Yes
+C00455,Male,No,13,Month-to-month,Fiber optic,Cash,93.94,1221.22,Yes
+C00456,Male,No,22,Two year,Fiber optic,Cash,102.14,2247.08,No
+C00457,Male,No,31,Month-to-month,Fiber optic,Cash,90.02,2790.62,Yes
+C00458,Male,No,38,One year,Fiber optic,UPI,78.07,2966.66,No
+C00459,Female,No,56,Two year,DSL,Credit card,44.9,2514.4,No
+C00460,Male,No,37,One year,DSL,Cash,65.24,2413.88,No
+C00461,Female,No,39,One year,No,UPI,24.63,,No
+C00462,Female,No,18,Two year,No,Cash,11.36,204.48,No
+C00463,Male,Yes,58,Two year,DSL,Credit card,59.23,3435.34,No
+C00464,Male,No,13,Month-to-month,Fiber optic,UPI,97.92,1272.96,No
+C00465,Female,No,11,One year,No,Cash,37.94,417.34,No
+C00466,Male,No,42,Two year,DSL,Bank transfer,64.22,2697.24,No
+C00467,Female,No,33,Month-to-month,No,Cash,21.04,694.32,No
+C00468,Female,No,51,One year,DSL,Bank transfer,43.65,2226.15,No
+C00469,Female,No,70,Two year,No,Bank transfer,17.73,1241.1,No
+C00470,Female,No,27,Month-to-month,DSL,Credit card,57.12,1542.24,No
+C00471,Female,No,15,Month-to-month,Fiber optic,UPI,83.0,1245.0,Yes
+C00472,Female,Yes,13,Month-to-month,Fiber optic,Credit card,88.91,1155.83,No
+C00473,Male,Yes,69,One year,No,UPI,23.12,1595.28,No
+C00474,Female,No,18,Month-to-month,Fiber optic,UPI,90.53,1629.54,No
+C00475,Male,No,23,Month-to-month,Fiber optic,Bank transfer,95.63,2199.49,Yes
+C00476,Male,No,11,Month-to-month,Fiber optic,Cash,89.87,988.57,No
+C00477,Female,Yes,5,Month-to-month,No,Credit card,17.41,87.05,No
+C00478,Male,No,37,Month-to-month,Fiber optic,Bank transfer,107.98,3995.26,Yes
+C00479,Male,No,11,Month-to-month,Fiber optic,Bank transfer,78.87,867.57,Yes
+C00480,Male,No,18,Month-to-month,DSL,Bank transfer,59.53,1071.54,No
+C00481,Male,No,54,One year,DSL,Cash,52.28,2823.12,No
+C00482,Female,No,17,One year,DSL,Bank transfer,34.28,582.76,No
+C00483,Female,No,22,Month-to-month,No,UPI,15.03,330.66,Yes
+C00484,Female,No,31,Month-to-month,DSL,Bank transfer,53.27,1651.37,Yes
+C00485,Male,No,31,Month-to-month,DSL,Cash,55.98,1735.38,Yes
+C00486,Female,No,45,Two year,DSL,Bank transfer,54.55,2454.75,No
+C00487,Male,No,14,Month-to-month,Fiber optic,UPI,84.95,1189.3,No
+C00488,Female,Yes,8,Month-to-month,Fiber optic,Bank transfer,101.93,815.44,Yes
+C00489,Male,No,16,Month-to-month,Fiber optic,UPI,84.21,1347.36,No
+C00490,Female,No,71,Two year,DSL,Bank transfer,53.55,3802.05,No
+C00491,Female,No,20,Two year,DSL,Bank transfer,55.9,1118.0,No
+C00492,Female,No,7,Month-to-month,DSL,UPI,60.67,424.69,No
+C00493,Female,No,53,One year,DSL,Credit card,50.63,2683.39,No
+C00494,Female,No,13,Two year,No,Bank transfer,11.95,155.35,No
+C00495,Male,No,56,Two year,Fiber optic,Cash,90.27,5055.12,No
+C00496,Female,No,23,Month-to-month,DSL,UPI,46.08,1059.84,Yes
+C00497,Male,No,36,Month-to-month,Fiber optic,UPI,84.48,3041.28,No
+C00498,Female,No,23,Month-to-month,Fiber optic,Bank transfer,89.69,2062.87,Yes
+C00499,Male,No,18,Month-to-month,Fiber optic,UPI,88.13,1586.34,No
+C00500,Male,No,13,Two year,DSL,Bank transfer,40.21,522.73,No
+C00501,Female,No,7,Month-to-month,Fiber optic,Bank transfer,88.29,618.03,Yes
+C00502,Male,No,22,Month-to-month,No,Cash,17.28,380.16,Yes
+C00503,Female,No,15,Month-to-month,Fiber optic,Credit card,86.75,1301.25,No
+C00504,Female,No,19,Two year,No,UPI,26.56,504.64,No
+C00505,Male,No,3,Month-to-month,Fiber optic,Cash,84.37,253.11,No
+C00506,Female,No,24,Month-to-month,No,Bank transfer,33.62,806.88,No
+C00507,Male,No,15,One year,Fiber optic,Bank transfer,92.79,1391.85,No
+C00508,Male,No,10,Two year,No,UPI,18.71,187.1,No
+C00509,Female,No,38,One year,DSL,Credit card,71.12,2702.56,No
+C00510,Female,No,59,One year,Fiber optic,Cash,75.31,4443.29,No
+C00511,Female,No,10,Month-to-month,Fiber optic,Cash,84.53,845.3,Yes
+C00512,Female,Yes,63,One year,DSL,Cash,67.71,4265.73,No
+C00513,Female,No,54,One year,No,Cash,24.94,1346.76,No
+C00514,Male,Yes,2,Month-to-month,Fiber optic,Cash,101.2,202.4,Yes
+C00515,Female,No,14,Month-to-month,DSL,Cash,44.58,624.12,No
+C00516,Male,No,64,One year,DSL,Bank transfer,42.69,2732.16,No
+C00517,Male,No,29,One year,DSL,Bank transfer,65.76,1907.04,No
+C00518,Male,No,31,Month-to-month,DSL,Cash,52.05,1613.55,No
+C00519,Female,No,32,Two year,Fiber optic,Bank transfer,87.21,2790.72,No
+C00520,Female,No,39,Month-to-month,Fiber optic,Credit card,79.4,3096.6,No
+C00521,Male,No,67,One year,No,Cash,9.94,665.98,No
+C00522,Female,Yes,8,Month-to-month,DSL,Bank transfer,49.44,395.52,No
+C00523,Male,No,19,Month-to-month,Fiber optic,Credit card,80.34,1526.46,No
+C00524,Female,No,15,Month-to-month,DSL,Cash,56.08,841.2,Yes
+C00525,Male,No,7,Month-to-month,No,UPI,22.3,156.1,No
+C00526,Male,No,39,Month-to-month,Fiber optic,Credit card,97.79,3813.81,No
+C00527,Male,Yes,13,Two year,DSL,Credit card,52.07,676.91,No
+C00528,Female,No,39,Month-to-month,DSL,UPI,59.75,2330.25,Yes
+C00529,Male,No,12,Two year,DSL,Cash,57.44,689.28,No
+C00530,Female,No,70,One year,Fiber optic,Credit card,88.96,6227.2,No
+C00531,Male,No,14,Two year,Fiber optic,Bank transfer,87.84,1229.76,Yes
+C00532,Male,No,70,Two year,DSL,Cash,60.04,4202.8,No
+C00533,Female,No,46,One year,Fiber optic,UPI,82.77,3807.42,No
+C00534,Female,No,10,Month-to-month,No,Cash,18.99,189.9,No
+C00535,Female,No,52,One year,No,Credit card,9.7,504.4,No
+C00536,Female,No,50,Two year,DSL,UPI,44.76,2238.0,No
+C00537,Female,No,59,One year,Fiber optic,Credit card,83.21,4909.39,No
+C00538,Female,No,29,Month-to-month,No,UPI,19.17,555.93,No
+C00539,Male,No,28,One year,No,Bank transfer,18.37,514.36,No
+C00540,Male,No,30,Month-to-month,DSL,Bank transfer,63.23,1896.9,No
+C00541,Female,No,46,Two year,No,UPI,23.02,1058.92,No
+C00542,Female,No,59,One year,No,UPI,14.06,829.54,No
+C00543,Female,Yes,26,One year,DSL,Bank transfer,57.99,1507.74,No
+C00544,Female,No,27,Month-to-month,DSL,Credit card,53.71,1450.17,Yes
+C00545,Male,No,47,One year,DSL,Bank transfer,48.19,2264.93,No
+C00546,Male,No,31,Month-to-month,Fiber optic,UPI,93.07,2885.17,Yes
+C00547,Male,No,16,Month-to-month,DSL,Credit card,57.06,912.96,Yes
+C00548,Male,No,7,Month-to-month,DSL,Bank transfer,48.11,336.77,No
+C00549,Female,No,26,Two year,DSL,UPI,69.81,1815.06,No
+C00550,Female,No,8,Month-to-month,Fiber optic,Cash,86.65,693.2,Yes
+C00551,Female,No,32,Month-to-month,No,Cash,18.14,580.48,Yes
+C00552,Male,No,33,Two year,Fiber optic,Credit card,89.69,2959.77,No
+C00553,Female,No,10,Month-to-month,Fiber optic,Bank transfer,91.34,913.4,No
+C00554,Male,Yes,2,Month-to-month,Fiber optic,UPI,99.07,198.14,Yes
+C00555,Female,No,49,One year,DSL,Cash,72.87,3570.63,No
+C00556,Male,No,35,Month-to-month,DSL,Credit card,45.58,,No
+C00557,Male,No,33,Month-to-month,No,Credit card,17.06,562.98,Yes
+C00558,Male,No,21,One year,Fiber optic,Bank transfer,85.02,1785.42,Yes
+C00559,Male,Yes,3,Month-to-month,Fiber optic,Credit card,84.34,253.02,Yes
+C00560,Male,No,29,Month-to-month,No,Bank transfer,10.93,316.97,No
+C00561,Female,No,3,Month-to-month,Fiber optic,Credit card,85.19,255.57,No
+C00562,Female,Yes,18,Month-to-month,DSL,UPI,69.81,1256.58,Yes
+C00563,Female,No,8,Month-to-month,Fiber optic,Credit card,90.52,724.16,No
+C00564,Male,No,8,Month-to-month,Fiber optic,UPI,90.04,720.32,Yes
+C00565,Male,No,38,One year,Fiber optic,Credit card,84.34,3204.92,No
+C00566,Female,No,24,One year,Fiber optic,Cash,88.7,2128.8,No
+C00567,Female,No,63,One year,DSL,Cash,57.13,3599.19,No
+C00568,Female,No,18,Month-to-month,Fiber optic,UPI,88.34,1590.12,No
+C00569,Female,Yes,17,Month-to-month,No,Credit card,7.52,127.84,No
+C00570,Female,Yes,35,Month-to-month,Fiber optic,UPI,92.88,3250.8,Yes
+C00571,Male,No,38,Month-to-month,Fiber optic,Cash,92.99,3533.62,Yes
+C00572,Male,No,54,Two year,Fiber optic,UPI,107.12,5784.48,No
+C00573,Male,No,41,One year,No,Cash,31.21,1279.61,No
+C00574,Female,Yes,54,One year,Fiber optic,Credit card,92.06,4971.24,No
+C00575,Female,No,22,One year,Fiber optic,Bank transfer,85.54,1881.88,No
+C00576,Male,No,23,Month-to-month,DSL,UPI,48.79,1122.17,No
+C00577,Female,No,38,Month-to-month,Fiber optic,Credit card,104.41,3967.58,Yes
+C00578,Male,No,25,Two year,No,UPI,18.67,466.75,No
+C00579,Female,No,38,Month-to-month,DSL,UPI,50.47,1917.86,No
+C00580,Female,No,39,Month-to-month,Fiber optic,Credit card,90.75,3539.25,No
+C00581,Male,No,7,Month-to-month,DSL,Bank transfer,47.56,332.92,Yes
+C00582,Male,No,71,One year,Fiber optic,Cash,80.43,5710.53,No
+C00583,Female,Yes,8,Month-to-month,DSL,UPI,62.34,498.72,No
+C00584,Male,No,20,Month-to-month,No,Bank transfer,17.34,346.8,No
+C00585,Female,No,3,Month-to-month,DSL,Cash,57.62,172.86,No
+C00586,Male,No,13,Two year,DSL,Bank transfer,74.39,967.07,No
+C00587,Male,No,5,Month-to-month,DSL,Credit card,48.08,240.4,No
+C00588,Female,No,46,Two year,No,Credit card,33.79,1554.34,No
+C00589,Female,No,35,Month-to-month,Fiber optic,Credit card,78.68,2753.8,Yes
+C00590,Male,Yes,21,Month-to-month,No,UPI,2.58,54.18,Yes
+C00591,Female,No,28,Month-to-month,DSL,Cash,53.69,1503.32,Yes
+C00592,Male,No,37,Month-to-month,Fiber optic,Cash,86.32,3193.84,No
+C00593,Female,No,31,Month-to-month,DSL,Credit card,66.72,2068.32,No
+C00594,Male,Yes,35,Month-to-month,No,Cash,13.58,475.3,No
+C00595,Male,No,36,Month-to-month,DSL,Cash,60.79,2188.44,Yes
+C00596,Female,Yes,56,One year,DSL,Credit card,51.96,2909.76,No
+C00597,Male,No,24,One year,No,UPI,24.76,594.24,No
+C00598,Female,No,22,Month-to-month,DSL,UPI,51.43,1131.46,No
+C00599,Male,No,30,Month-to-month,DSL,Bank transfer,42.31,1269.3,Yes
+C00600,Female,Yes,19,Month-to-month,DSL,Credit card,62.88,1194.72,No
+C00601,Female,No,17,One year,DSL,Credit card,62.62,1064.54,No
+C00602,Female,No,7,Month-to-month,DSL,UPI,60.79,425.53,Yes
+C00603,Female,Yes,10,Month-to-month,Fiber optic,UPI,81.65,816.5,No
+C00604,Female,No,37,Month-to-month,No,Cash,25.15,930.55,No
+C00605,Male,Yes,39,Month-to-month,DSL,Bank transfer,61.32,2391.48,No
+C00606,Female,No,2,Month-to-month,Fiber optic,Cash,99.46,198.92,Yes
+C00607,Male,No,25,Month-to-month,Fiber optic,Cash,95.05,2376.25,No
+C00608,Male,No,33,Month-to-month,Fiber optic,Cash,77.53,2558.49,No
+C00609,Female,Yes,30,Month-to-month,No,UPI,26.53,795.9,No
+C00610,Female,No,27,Month-to-month,Fiber optic,Cash,84.76,2288.52,No
+C00611,Female,No,10,Month-to-month,DSL,Bank transfer,40.11,401.1,Yes
+C00612,Male,No,40,One year,Fiber optic,Credit card,85.99,3439.6,No
+C00613,Male,No,39,One year,Fiber optic,Bank transfer,93.18,3634.02,No
+C00614,Female,No,35,One year,No,Bank transfer,10.11,353.85,No
+C00615,Male,No,69,Two year,DSL,Credit card,58.05,4005.45,No
+C00616,Male,No,26,One year,Fiber optic,UPI,91.34,2374.84,No
+C00617,Male,No,64,One year,Fiber optic,Bank transfer,93.95,6012.8,No
+C00618,Male,Yes,23,One year,DSL,Bank transfer,48.24,1109.52,No
+C00619,Female,No,22,Month-to-month,No,Cash,37.62,827.64,No
+C00620,Female,No,24,One year,Fiber optic,UPI,87.48,2099.52,No
+C00621,Female,No,9,Month-to-month,Fiber optic,Cash,89.39,804.51,No
+C00622,Male,No,19,One year,Fiber optic,UPI,78.16,1485.04,No
+C00623,Male,No,20,One year,No,UPI,18.57,371.4,No
+C00624,Female,No,67,One year,Fiber optic,Bank transfer,101.92,6828.64,No
+C00625,Female,No,14,Month-to-month,Fiber optic,Bank transfer,80.22,1123.08,No
+C00626,Female,No,53,Two year,No,Cash,12.37,655.61,No
+C00627,Female,No,23,Month-to-month,Fiber optic,Bank transfer,92.87,2136.01,No
+C00628,Male,Yes,70,Two year,No,UPI,30.47,2132.9,No
+C00629,Male,No,13,Two year,DSL,Bank transfer,56.32,732.16,No
+C00630,Male,No,55,Two year,DSL,Credit card,50.63,2784.65,No
+C00631,Female,Yes,17,Month-to-month,Fiber optic,Credit card,73.67,1252.39,No
+C00632,Female,No,34,Month-to-month,No,UPI,24.28,825.52,No
+C00633,Female,No,37,Two year,No,Cash,12.85,475.45,No
+C00634,Male,No,22,One year,Fiber optic,Cash,101.49,2232.78,No
+C00635,Female,No,11,Month-to-month,DSL,UPI,53.48,588.28,Yes
+C00636,Male,No,46,Two year,No,Credit card,38.78,1783.88,No
+C00637,Male,No,35,Two year,Fiber optic,Cash,100.64,3522.4,No
+C00638,Male,No,26,Month-to-month,Fiber optic,Bank transfer,85.99,2235.74,Yes
+C00639,Female,No,29,Month-to-month,Fiber optic,Cash,92.26,2675.54,No
+C00640,Female,No,13,Month-to-month,Fiber optic,Credit card,85.65,1113.45,Yes
+C00641,Female,No,52,One year,Fiber optic,Cash,70.64,3673.28,No
+C00642,Female,No,34,Month-to-month,No,Cash,17.82,605.88,Yes
+C00643,Female,No,1,Month-to-month,Fiber optic,Credit card,96.6,96.6,No
+C00644,Female,No,15,Month-to-month,DSL,Bank transfer,47.94,719.1,Yes
+C00645,Male,No,4,Month-to-month,Fiber optic,Bank transfer,87.1,348.4,No
+C00646,Female,No,3,Month-to-month,Fiber optic,Bank transfer,97.06,291.18,Yes
+C00647,Female,No,36,Month-to-month,No,Bank transfer,19.59,705.24,No
+C00648,Male,No,8,Month-to-month,DSL,UPI,42.45,339.6,No
+C00649,Female,No,40,One year,Fiber optic,Credit card,79.84,3193.6,No
+C00650,Male,No,6,Month-to-month,DSL,UPI,68.04,408.24,No
+C00651,Male,No,30,Month-to-month,DSL,Bank transfer,61.45,1843.5,No
+C00652,Female,No,37,One year,Fiber optic,UPI,85.48,3162.76,No
+C00653,Female,No,32,One year,DSL,UPI,43.06,1377.92,No
+C00654,Female,Yes,66,Two year,No,Credit card,11.13,734.58,No
+C00655,Female,No,26,One year,No,UPI,36.97,961.22,No
+C00656,Male,No,23,Month-to-month,No,UPI,32.97,758.31,Yes
+C00657,Male,No,28,One year,Fiber optic,UPI,82.27,2303.56,No
+C00658,Female,No,22,Month-to-month,No,UPI,5.3,116.6,No
+C00659,Male,No,31,One year,Fiber optic,Credit card,83.03,2573.93,No
+C00660,Male,No,7,Month-to-month,Fiber optic,Credit card,84.56,591.92,Yes
+C00661,Male,No,42,Two year,No,Credit card,4.4,184.8,No
+C00662,Female,No,17,One year,Fiber optic,Credit card,79.6,1353.2,No
+C00663,Male,Yes,46,One year,DSL,Credit card,51.62,2374.52,No
+C00664,Male,No,31,Two year,Fiber optic,UPI,90.37,2801.47,No
+C00665,Female,No,7,Two year,Fiber optic,Bank transfer,96.32,674.24,No
+C00666,Male,No,6,Month-to-month,DSL,Credit card,75.1,450.6,Yes
+C00667,Male,No,9,Month-to-month,Fiber optic,UPI,94.57,851.13,Yes
+C00668,Male,No,28,Month-to-month,Fiber optic,Bank transfer,83.19,2329.32,Yes
+C00669,Female,Yes,27,Month-to-month,DSL,Bank transfer,50.23,1356.21,No
+C00670,Female,No,9,Two year,No,UPI,29.09,261.81,No
+C00671,Male,No,31,Two year,Fiber optic,Credit card,75.16,2329.96,No
+C00672,Female,No,39,Month-to-month,DSL,Credit card,64.51,2515.89,No
+C00673,Female,No,19,Month-to-month,DSL,Credit card,58.32,1108.08,No
+C00674,Female,Yes,30,Month-to-month,Fiber optic,Bank transfer,91.29,2738.7,Yes
+C00675,Female,No,9,Month-to-month,Fiber optic,Credit card,93.21,838.89,No
+C00676,Female,No,17,Month-to-month,No,Bank transfer,9.02,153.34,No
+C00677,Male,No,11,Month-to-month,DSL,Cash,52.03,572.33,Yes
+C00678,Male,No,2,Month-to-month,DSL,Credit card,62.79,125.58,Yes
+C00679,Male,No,64,One year,Fiber optic,Bank transfer,93.18,5963.52,No
+C00680,Male,No,45,One year,No,Credit card,21.01,945.45,No
+C00681,Female,No,22,Month-to-month,Fiber optic,UPI,82.75,1820.5,No
+C00682,Male,No,35,Month-to-month,No,UPI,18.39,643.65,No
+C00683,Male,Yes,7,Two year,Fiber optic,Credit card,88.25,617.75,No
+C00684,Female,No,17,Two year,DSL,UPI,53.3,906.1,No
+C00685,Male,No,35,Two year,Fiber optic,UPI,87.53,3063.55,No
+C00686,Male,No,6,One year,DSL,Credit card,42.26,253.56,No
+C00687,Male,No,7,Month-to-month,No,Cash,18.17,127.19,Yes
+C00688,Female,Yes,38,Month-to-month,Fiber optic,Credit card,95.38,3624.44,No
+C00689,Male,No,8,One year,DSL,Credit card,54.65,437.2,No
+C00690,Male,No,13,Month-to-month,DSL,Credit card,54.23,704.99,Yes
+C00691,Male,No,11,Month-to-month,Fiber optic,Credit card,94.0,1034.0,No
+C00692,Female,No,36,Month-to-month,No,Bank transfer,15.62,562.32,No
+C00693,Female,Yes,14,Month-to-month,DSL,Bank transfer,58.56,819.84,Yes
+C00694,Female,No,27,Month-to-month,Fiber optic,Credit card,96.85,2614.95,Yes
+C00695,Female,No,8,Month-to-month,DSL,Cash,67.53,540.24,No
+C00696,Male,No,51,Two year,DSL,Bank transfer,62.15,3169.65,No
+C00697,Female,Yes,13,Month-to-month,Fiber optic,Bank transfer,86.82,1128.66,No
+C00698,Female,No,22,Month-to-month,DSL,UPI,53.74,1182.28,No
+C00699,Female,No,54,One year,DSL,Cash,46.61,2516.94,No
+C00700,Male,Yes,23,Two year,Fiber optic,Bank transfer,81.35,1871.05,No
+C00701,Female,No,9,Month-to-month,Fiber optic,Cash,85.38,768.42,Yes
+C00702,Male,Yes,30,Month-to-month,Fiber optic,Bank transfer,82.71,2481.3,No
+C00703,Male,No,22,Month-to-month,No,UPI,39.46,868.12,Yes
+C00704,Male,No,22,Month-to-month,Fiber optic,Credit card,82.45,1813.9,No
+C00705,Male,No,26,Month-to-month,Fiber optic,Credit card,92.37,2401.62,Yes
+C00706,Male,No,7,Two year,Fiber optic,Credit card,84.84,593.88,No
+C00707,Male,No,11,Month-to-month,Fiber optic,Credit card,103.48,1138.28,No
+C00708,Female,No,44,One year,Fiber optic,Credit card,91.85,4041.4,No
+C00709,Female,No,41,Two year,Fiber optic,UPI,95.32,3908.12,No
+C00710,Female,No,11,Month-to-month,Fiber optic,Cash,88.68,975.48,Yes
+C00711,Male,Yes,66,Two year,No,Bank transfer,35.52,2344.32,No
+C00712,Male,No,25,Month-to-month,DSL,UPI,58.98,1474.5,No
+C00713,Male,No,14,Two year,Fiber optic,UPI,89.07,1246.98,No
+C00714,Male,No,6,Month-to-month,No,Cash,17.51,105.06,No
+C00715,Male,No,31,One year,DSL,Bank transfer,60.26,1868.06,No
+C00716,Male,Yes,38,Month-to-month,Fiber optic,UPI,90.76,3448.88,Yes
+C00717,Female,Yes,62,Two year,Fiber optic,Bank transfer,84.46,5236.52,No
+C00718,Female,No,27,Month-to-month,Fiber optic,Credit card,101.67,2745.09,No
+C00719,Male,No,62,Two year,Fiber optic,Credit card,99.36,6160.32,No
+C00720,Female,No,3,Month-to-month,No,Cash,32.74,98.22,Yes
+C00721,Female,No,15,Month-to-month,Fiber optic,Cash,95.61,1434.15,No
+C00722,Male,No,37,Month-to-month,Fiber optic,Bank transfer,84.49,3126.13,Yes
+C00723,Male,Yes,23,One year,No,Credit card,21.13,485.99,No
+C00724,Male,No,10,Month-to-month,DSL,Bank transfer,53.1,531.0,No
+C00725,Female,No,1,Month-to-month,Fiber optic,UPI,83.39,83.39,Yes
+C00726,Male,No,60,Two year,Fiber optic,Bank transfer,108.2,6492.0,No
+C00727,Male,Yes,25,Two year,DSL,Credit card,50.63,1265.75,No
+C00728,Female,No,10,One year,No,Credit card,15.29,152.9,No
+C00729,Female,No,48,One year,No,Cash,5.19,249.12,No
+C00730,Male,No,26,Month-to-month,Fiber optic,Bank transfer,101.8,2646.8,Yes
+C00731,Female,No,24,Month-to-month,DSL,Cash,59.39,1425.36,No
+C00732,Female,No,22,Month-to-month,Fiber optic,Credit card,94.11,2070.42,Yes
+C00733,Male,Yes,12,Month-to-month,DSL,Bank transfer,55.0,660.0,No
+C00734,Female,No,32,Month-to-month,No,Credit card,28.8,921.6,No
+C00735,Female,Yes,35,Month-to-month,Fiber optic,Credit card,99.3,3475.5,No
+C00736,Male,Yes,56,Two year,Fiber optic,Credit card,85.99,4815.44,No
+C00737,Male,No,11,One year,Fiber optic,Cash,76.98,846.78,No
+C00738,Male,No,60,One year,DSL,UPI,58.47,3508.2,No
+C00739,Male,Yes,31,Month-to-month,DSL,UPI,52.72,1634.32,No
+C00740,Male,Yes,21,Month-to-month,DSL,Cash,56.37,1183.77,Yes
+C00741,Male,No,15,Month-to-month,Fiber optic,UPI,94.67,1420.05,Yes
+C00742,Female,No,8,Month-to-month,DSL,UPI,58.08,464.64,No
+C00743,Male,No,27,Month-to-month,Fiber optic,UPI,92.59,2499.93,No
+C00744,Male,No,31,Two year,DSL,UPI,61.1,1894.1,No
+C00745,Female,No,10,Month-to-month,Fiber optic,Credit card,97.97,979.7,No
+C00746,Male,Yes,15,Month-to-month,Fiber optic,Bank transfer,94.31,1414.65,Yes
+C00747,Male,No,38,One year,No,Bank transfer,21.26,807.88,No
+C00748,Female,No,23,Month-to-month,No,Cash,8.88,204.24,No
+C00749,Male,Yes,23,Two year,No,Credit card,32.21,740.83,No
+C00750,Male,No,7,Month-to-month,Fiber optic,UPI,82.78,579.46,No
+C00751,Female,No,28,Month-to-month,DSL,Cash,61.87,1732.36,No
+C00752,Female,No,33,One year,Fiber optic,Bank transfer,83.56,2757.48,No
+C00753,Male,No,36,Month-to-month,DSL,UPI,57.44,2067.84,No
+C00754,Female,No,11,Month-to-month,DSL,Bank transfer,65.17,716.87,No
+C00755,Male,No,11,One year,DSL,UPI,48.97,538.67,No
+C00756,Male,Yes,21,Month-to-month,Fiber optic,Credit card,82.0,1722.0,No
+C00757,Male,No,9,Two year,No,Cash,13.78,124.02,No
+C00758,Male,No,53,One year,DSL,UPI,58.79,3115.87,No
+C00759,Female,No,51,Two year,DSL,Cash,57.57,2936.07,No
+C00760,Female,No,44,One year,DSL,Cash,59.78,2630.32,No
+C00761,Female,No,33,One year,Fiber optic,Credit card,95.33,3145.89,No
+C00762,Female,No,37,One year,DSL,UPI,36.29,1342.73,No
+C00763,Male,No,69,Two year,DSL,Credit card,62.52,4313.88,No
+C00764,Female,No,19,Month-to-month,Fiber optic,Credit card,90.09,1711.71,No
+C00765,Female,Yes,43,One year,Fiber optic,UPI,84.57,3636.51,No
+C00766,Male,No,22,One year,DSL,Credit card,43.4,954.8,No
+C00767,Female,No,44,One year,No,Bank transfer,26.31,1157.64,No
+C00768,Male,No,52,Two year,No,Credit card,29.85,1552.2,No
+C00769,Male,No,31,Month-to-month,DSL,Cash,64.93,2012.83,No
+C00770,Male,No,33,One year,DSL,UPI,52.8,1742.4,No
+C00771,Female,No,22,Month-to-month,DSL,Bank transfer,48.34,1063.48,No
+C00772,Female,No,19,Month-to-month,No,Cash,17.58,334.02,No
+C00773,Female,No,2,Month-to-month,Fiber optic,Credit card,91.34,,Yes
+C00774,Male,Yes,13,One year,No,Credit card,23.77,309.01,No
+C00775,Female,No,28,Month-to-month,DSL,UPI,53.6,1500.8,No
+C00776,Male,No,25,Month-to-month,Fiber optic,Credit card,90.22,2255.5,No
+C00777,Female,No,6,Month-to-month,DSL,Cash,66.22,397.32,No
+C00778,Male,No,7,Month-to-month,No,Bank transfer,15.21,106.47,No
+C00779,Female,No,8,One year,DSL,Bank transfer,47.23,377.84,No
+C00780,Male,No,8,Month-to-month,Fiber optic,Bank transfer,66.76,534.08,No
+C00781,Female,No,38,Month-to-month,DSL,Bank transfer,64.75,2460.5,No
+C00782,Male,No,41,Two year,Fiber optic,UPI,99.6,4083.6,No
+C00783,Male,No,6,One year,Fiber optic,Credit card,78.98,473.88,Yes
+C00784,Male,Yes,21,One year,Fiber optic,Credit card,93.09,1954.89,No
+C00785,Female,No,6,Month-to-month,Fiber optic,Credit card,86.29,517.74,Yes
+C00786,Male,No,26,Month-to-month,Fiber optic,Cash,77.74,2021.24,Yes
+C00787,Male,No,20,Month-to-month,DSL,Bank transfer,49.69,993.8,No
+C00788,Male,No,8,Month-to-month,Fiber optic,Credit card,90.7,725.6,No
+C00789,Female,Yes,26,Two year,No,Bank transfer,16.58,431.08,No
+C00790,Male,No,32,Two year,Fiber optic,Credit card,90.93,2909.76,No
+C00791,Male,No,3,Month-to-month,Fiber optic,UPI,85.44,256.32,Yes
+C00792,Female,No,1,Month-to-month,Fiber optic,Cash,81.51,81.51,Yes
+C00793,Male,No,16,Month-to-month,DSL,UPI,50.79,812.64,No
+C00794,Female,No,48,One year,DSL,Bank transfer,69.75,3348.0,No
+C00795,Male,No,18,Month-to-month,DSL,UPI,52.44,943.92,No
+C00796,Male,No,18,Two year,No,Cash,23.86,429.48,No
+C00797,Female,No,16,Month-to-month,Fiber optic,UPI,81.52,1304.32,No
+C00798,Female,No,28,Month-to-month,No,UPI,12.48,349.44,Yes
+C00799,Male,Yes,31,Month-to-month,DSL,UPI,58.87,1824.97,No
+C00800,Female,No,62,Two year,Fiber optic,Cash,89.72,5562.64,No
+C00801,Female,No,57,One year,Fiber optic,UPI,91.98,5242.86,No
+C00802,Male,No,55,One year,No,Credit card,27.03,1486.65,No
+C00803,Male,No,18,Two year,DSL,Bank transfer,72.58,1306.44,Yes
+C00804,Female,No,61,One year,DSL,Cash,78.65,4797.65,No
+C00805,Female,Yes,7,Month-to-month,Fiber optic,Cash,86.43,605.01,Yes
+C00806,Male,Yes,19,Month-to-month,Fiber optic,Credit card,80.01,1520.19,No
+C00807,Male,No,55,Two year,No,Credit card,37.25,2048.75,No
+C00808,Female,No,65,Two year,No,Credit card,19.03,1236.95,No
+C00809,Male,No,7,Month-to-month,Fiber optic,Bank transfer,87.69,613.83,Yes
+C00810,Male,No,27,Two year,Fiber optic,Credit card,88.8,2397.6,No
+C00811,Male,Yes,27,Month-to-month,Fiber optic,Credit card,89.7,2421.9,No
+C00812,Female,No,10,One year,Fiber optic,Cash,72.37,723.7,No
+C00813,Female,No,30,Month-to-month,Fiber optic,Cash,94.73,2841.9,Yes
+C00814,Female,No,34,One year,No,UPI,23.92,813.28,No
+C00815,Female,No,23,Month-to-month,Fiber optic,Cash,91.09,2095.07,No
+C00816,Female,No,17,Month-to-month,Fiber optic,Credit card,85.48,1453.16,No
+C00817,Female,No,35,Month-to-month,No,Cash,26.67,933.45,Yes
+C00818,Male,No,29,Month-to-month,Fiber optic,Bank transfer,96.69,2804.01,No
+C00819,Male,No,1,Month-to-month,Fiber optic,UPI,106.61,106.61,No
+C00820,Female,Yes,16,One year,Fiber optic,Cash,103.64,1658.24,No
+C00821,Female,No,53,One year,Fiber optic,Bank transfer,97.23,5153.19,No
+C00822,Male,No,6,Month-to-month,DSL,Credit card,59.69,358.14,No
+C00823,Female,Yes,28,Month-to-month,Fiber optic,Credit card,93.51,2618.28,No
+C00824,Male,No,71,Two year,Fiber optic,Bank transfer,99.21,7043.91,No
+C00825,Male,Yes,67,One year,DSL,UPI,74.93,5020.31,No
+C00826,Female,No,58,One year,DSL,Bank transfer,67.43,3910.94,No
+C00827,Female,No,18,One year,Fiber optic,UPI,102.02,1836.36,Yes
+C00828,Male,No,14,Month-to-month,No,UPI,12.68,177.52,No
+C00829,Male,No,31,Month-to-month,DSL,UPI,50.84,1576.04,No
+C00830,Male,No,9,Two year,Fiber optic,Cash,86.54,778.86,No
+C00831,Female,No,69,Two year,Fiber optic,Cash,93.94,6481.86,No
+C00832,Female,No,37,Month-to-month,DSL,UPI,53.14,1966.18,No
+C00833,Male,No,67,Two year,No,UPI,26.38,1767.46,No
+C00834,Female,No,32,One year,DSL,Bank transfer,55.62,1779.84,No
+C00835,Male,No,11,Month-to-month,DSL,Credit card,46.78,514.58,No
+C00836,Female,No,29,Month-to-month,No,Cash,17.55,508.95,No
+C00837,Female,No,8,One year,DSL,Credit card,36.02,288.16,No
+C00838,Female,No,1,Month-to-month,Fiber optic,Bank transfer,84.68,84.68,No
+C00839,Male,No,18,Month-to-month,Fiber optic,Bank transfer,89.95,1619.1,Yes
+C00840,Male,Yes,45,One year,No,Cash,27.67,1245.15,No
+C00841,Male,No,15,Month-to-month,DSL,Credit card,53.09,796.35,No
+C00842,Male,No,26,Month-to-month,Fiber optic,Cash,93.48,2430.48,Yes
+C00843,Male,Yes,63,Two year,Fiber optic,Cash,87.51,5513.13,No
+C00844,Female,No,65,One year,Fiber optic,Bank transfer,105.11,6832.15,No
+C00845,Male,No,15,Month-to-month,DSL,Bank transfer,63.13,946.95,No
+C00846,Male,No,31,Month-to-month,DSL,Cash,75.4,2337.4,Yes
+C00847,Male,No,31,Month-to-month,DSL,UPI,58.71,1820.01,No
+C00848,Female,No,6,One year,DSL,Credit card,69.4,416.4,Yes
+C00849,Female,No,32,Month-to-month,Fiber optic,UPI,92.94,2974.08,No
+C00850,Female,No,24,Two year,No,Bank transfer,24.37,584.88,No
+C00851,Female,No,65,One year,No,UPI,11.19,727.35,No
+C00852,Male,No,33,Month-to-month,Fiber optic,Cash,90.95,3001.35,Yes
+C00853,Female,No,24,Month-to-month,Fiber optic,Cash,83.02,1992.48,No
+C00854,Male,No,60,Two year,DSL,Bank transfer,58.55,3513.0,No
+C00855,Male,No,27,Month-to-month,No,Bank transfer,30.24,816.48,No
+C00856,Male,No,44,One year,Fiber optic,Credit card,94.26,4147.44,No
+C00857,Male,No,37,Month-to-month,DSL,Cash,42.87,1586.19,Yes
+C00858,Male,No,41,Two year,No,Credit card,3.59,147.19,No
+C00859,Female,No,35,Two year,No,UPI,25.65,897.75,No
+C00860,Male,No,65,One year,Fiber optic,UPI,77.99,5069.35,No
+C00861,Male,No,33,Month-to-month,Fiber optic,UPI,90.59,,No
+C00862,Female,No,35,Month-to-month,Fiber optic,UPI,92.0,3220.0,No
+C00863,Female,No,16,Month-to-month,DSL,Cash,49.09,785.44,No
+C00864,Male,No,17,Month-to-month,DSL,Cash,58.33,991.61,No
+C00865,Male,No,54,Two year,No,UPI,18.28,987.12,No
+C00866,Male,No,30,Month-to-month,Fiber optic,Credit card,102.8,3084.0,Yes
+C00867,Female,No,40,One year,DSL,UPI,52.74,2109.6,No
+C00868,Male,Yes,16,Month-to-month,Fiber optic,Credit card,92.19,1475.04,Yes
+C00869,Male,No,15,Month-to-month,DSL,Bank transfer,39.44,591.6,No
+C00870,Male,No,36,Month-to-month,Fiber optic,Credit card,78.07,2810.52,Yes
+C00871,Female,No,5,Month-to-month,No,Credit card,14.29,71.45,No
+C00872,Female,No,23,Month-to-month,Fiber optic,Bank transfer,90.94,,No
+C00873,Female,Yes,14,Month-to-month,DSL,Bank transfer,53.88,754.32,No
+C00874,Female,No,14,Month-to-month,DSL,Credit card,52.1,729.4,Yes
+C00875,Male,No,27,One year,No,UPI,26.43,713.61,No
+C00876,Female,Yes,15,One year,DSL,Credit card,69.42,1041.3,No
+C00877,Female,No,31,Month-to-month,DSL,UPI,56.97,1766.07,No
+C00878,Male,Yes,37,Two year,Fiber optic,Cash,85.45,3161.65,No
+C00879,Female,No,53,One year,Fiber optic,Credit card,84.69,4488.57,No
+C00880,Male,No,16,Month-to-month,DSL,Cash,74.9,1198.4,Yes
+C00881,Female,Yes,17,Month-to-month,No,Credit card,15.14,257.38,No
+C00882,Female,No,10,One year,Fiber optic,Bank transfer,77.14,771.4,No
+C00883,Male,No,28,Month-to-month,Fiber optic,UPI,105.84,2963.52,No
+C00884,Male,No,58,One year,Fiber optic,Cash,85.82,4977.56,No
+C00885,Female,No,21,One year,DSL,Credit card,59.07,1240.47,No
+C00886,Female,Yes,19,Month-to-month,Fiber optic,UPI,95.06,1806.14,No
+C00887,Male,No,31,Two year,DSL,Bank transfer,49.44,1532.64,No
+C00888,Female,No,26,Month-to-month,Fiber optic,UPI,95.65,2486.9,Yes
+C00889,Male,No,7,Month-to-month,DSL,Cash,72.19,505.33,No
+C00890,Male,Yes,31,Month-to-month,DSL,Credit card,66.57,2063.67,No
+C00891,Female,No,63,Two year,Fiber optic,Cash,97.03,6112.89,No
+C00892,Male,Yes,1,Month-to-month,No,Credit card,24.21,24.21,Yes
+C00893,Female,Yes,38,Month-to-month,DSL,Credit card,51.51,1957.38,No
+C00894,Female,No,53,Two year,Fiber optic,Bank transfer,91.66,4857.98,No
+C00895,Female,No,24,Month-to-month,Fiber optic,Cash,90.11,2162.64,No
+C00896,Male,Yes,29,Two year,Fiber optic,Cash,96.61,2801.69,No
+C00897,Female,No,26,Month-to-month,DSL,Bank transfer,42.77,1112.02,No
+C00898,Male,No,9,Month-to-month,Fiber optic,Credit card,76.6,689.4,No
+C00899,Male,No,26,Month-to-month,Fiber optic,Bank transfer,92.27,,Yes
+C00900,Female,Yes,60,One year,DSL,Bank transfer,46.35,2781.0,No
+C00901,Male,No,10,Two year,No,Credit card,25.35,253.5,No
+C00902,Female,Yes,17,Month-to-month,No,Credit card,19.61,333.37,Yes
+C00903,Female,No,3,Month-to-month,Fiber optic,Cash,101.9,305.7,No
+C00904,Male,No,8,One year,Fiber optic,Cash,89.33,714.64,No
+C00905,Male,No,66,One year,DSL,UPI,47.19,3114.54,No
+C00906,Male,No,57,Two year,Fiber optic,Cash,85.96,4899.72,No
+C00907,Female,No,32,Month-to-month,Fiber optic,Bank transfer,98.55,3153.6,Yes
+C00908,Male,No,14,One year,DSL,Cash,59.73,836.22,No
+C00909,Male,No,27,Month-to-month,Fiber optic,Bank transfer,85.11,2297.97,No
+C00910,Male,No,53,Two year,Fiber optic,Credit card,90.72,4808.16,No
+C00911,Female,No,14,Month-to-month,DSL,Cash,42.96,601.44,No
+C00912,Female,No,24,One year,DSL,Credit card,65.43,1570.32,No
+C00913,Male,No,10,Month-to-month,No,Cash,5.26,52.6,No
+C00914,Male,No,13,Month-to-month,No,Cash,16.83,218.79,No
+C00915,Female,No,22,Month-to-month,DSL,Cash,45.4,998.8,No
+C00916,Male,No,16,Month-to-month,DSL,Bank transfer,46.01,736.16,No
+C00917,Male,No,4,Month-to-month,Fiber optic,Credit card,82.48,329.92,Yes
+C00918,Male,No,17,Month-to-month,No,Cash,22.33,379.61,No
+C00919,Female,No,9,Month-to-month,DSL,Cash,54.42,489.78,Yes
+C00920,Female,No,11,Month-to-month,Fiber optic,Cash,94.67,1041.37,No
+C00921,Male,No,70,One year,DSL,Bank transfer,39.18,2742.6,No
+C00922,Male,No,27,Two year,Fiber optic,UPI,74.2,2003.4,No
+C00923,Male,No,9,Month-to-month,Fiber optic,Cash,87.33,785.97,Yes
+C00924,Female,No,57,One year,No,Credit card,8.04,,No
+C00925,Male,No,31,Month-to-month,Fiber optic,UPI,94.0,2914.0,Yes
+C00926,Male,Yes,23,Two year,DSL,UPI,55.43,1274.89,No
+C00927,Male,Yes,2,Month-to-month,No,Cash,24.99,49.98,No
+C00928,Female,No,64,Two year,No,UPI,1.31,83.84,No
+C00929,Female,No,15,One year,Fiber optic,Cash,89.03,1335.45,No
+C00930,Female,Yes,47,One year,Fiber optic,Cash,86.51,4065.97,No
+C00931,Female,No,31,One year,DSL,Credit card,58.56,1815.36,No
+C00932,Male,No,22,Two year,DSL,Credit card,49.07,1079.54,No
+C00933,Male,Yes,13,Month-to-month,Fiber optic,Cash,83.72,1088.36,Yes
+C00934,Female,No,15,Month-to-month,No,Credit card,35.58,533.7,No
+C00935,Female,No,36,Month-to-month,No,UPI,6.23,224.28,No
+C00936,Male,No,16,Two year,Fiber optic,Bank transfer,97.63,1562.08,No
+C00937,Female,No,64,Two year,No,Credit card,20.81,1331.84,No
+C00938,Female,No,27,Month-to-month,No,Cash,28.28,763.56,No
+C00939,Male,No,11,One year,Fiber optic,Bank transfer,86.25,948.75,No
+C00940,Male,No,30,Month-to-month,No,Bank transfer,17.98,539.4,No
+C00941,Female,No,28,One year,DSL,Credit card,57.64,1613.92,No
+C00942,Female,No,9,Month-to-month,DSL,Credit card,41.17,370.53,No
+C00943,Female,No,32,Two year,Fiber optic,Cash,95.38,3052.16,Yes
+C00944,Male,No,54,One year,No,UPI,27.33,1475.82,No
+C00945,Male,No,66,One year,Fiber optic,Credit card,87.99,5807.34,No
+C00946,Male,No,31,One year,Fiber optic,Bank transfer,98.8,3062.8,Yes
+C00947,Male,No,29,One year,DSL,Credit card,59.56,1727.24,No
+C00948,Female,No,20,Month-to-month,DSL,Credit card,44.47,889.4,No
+C00949,Male,Yes,14,One year,Fiber optic,Credit card,93.54,1309.56,Yes
+C00950,Female,No,31,Month-to-month,No,Credit card,4.89,151.59,Yes
+C00951,Male,Yes,23,Month-to-month,No,UPI,12.83,295.09,No
+C00952,Female,Yes,10,Month-to-month,DSL,Cash,55.96,559.6,No
+C00953,Female,Yes,33,One year,DSL,Bank transfer,68.2,2250.6,No
+C00954,Male,No,34,Two year,No,Cash,28.32,962.88,No
+C00955,Male,No,27,Month-to-month,DSL,Bank transfer,63.56,1716.12,Yes
+C00956,Male,No,37,Month-to-month,Fiber optic,UPI,92.31,3415.47,No
+C00957,Female,No,23,Month-to-month,Fiber optic,Cash,80.17,1843.91,No
+C00958,Female,No,46,Two year,Fiber optic,Bank transfer,90.66,4170.36,No
+C00959,Female,No,24,One year,DSL,Cash,66.49,1595.76,No
+C00960,Female,No,15,Month-to-month,No,Credit card,33.6,504.0,No
+C00961,Male,No,37,One year,DSL,Credit card,47.05,1740.85,No
+C00962,Female,Yes,63,Two year,Fiber optic,Credit card,80.81,5091.03,No
+C00963,Male,Yes,30,Month-to-month,Fiber optic,Cash,87.55,2626.5,No
+C00964,Male,No,6,One year,DSL,UPI,71.44,428.64,No
+C00965,Female,No,13,Month-to-month,DSL,UPI,57.59,748.67,No
+C00966,Female,Yes,68,One year,DSL,Credit card,47.8,3250.4,No
+C00967,Female,No,20,Month-to-month,DSL,Cash,59.09,1181.8,No
+C00968,Female,No,48,Two year,Fiber optic,Cash,93.63,4494.24,No
+C00969,Female,No,30,Two year,DSL,Bank transfer,52.5,1575.0,No
+C00970,Male,Yes,29,Month-to-month,Fiber optic,Credit card,96.82,2807.78,No
+C00971,Female,No,25,Two year,No,Bank transfer,26.48,662.0,No
+C00972,Female,No,27,Month-to-month,No,Credit card,14.01,378.27,Yes
+C00973,Female,No,24,One year,DSL,Bank transfer,46.01,1104.24,No
+C00974,Male,No,1,Month-to-month,DSL,Bank transfer,52.32,52.32,No
+C00975,Female,Yes,29,Two year,Fiber optic,Credit card,95.55,2770.95,No
+C00976,Female,No,23,Two year,Fiber optic,Cash,89.37,2055.51,No
+C00977,Male,Yes,19,Month-to-month,Fiber optic,UPI,93.08,1768.52,No
+C00978,Male,No,28,Month-to-month,DSL,Credit card,50.4,1411.2,No
+C00979,Male,Yes,48,One year,No,Credit card,23.65,1135.2,No
+C00980,Female,Yes,19,One year,Fiber optic,UPI,78.47,1490.93,No
+C00981,Male,No,12,Month-to-month,DSL,Cash,60.55,726.6,Yes
+C00982,Male,No,58,One year,DSL,Bank transfer,62.79,3641.82,No
+C00983,Female,Yes,38,Month-to-month,DSL,UPI,54.49,2070.62,No
+C00984,Female,No,36,Month-to-month,DSL,Credit card,52.94,1905.84,No
+C00985,Male,No,19,Month-to-month,DSL,Credit card,48.25,916.75,Yes
+C00986,Male,No,29,Month-to-month,DSL,Cash,49.42,1433.18,No
+C00987,Female,Yes,42,One year,No,Bank transfer,6.47,271.74,No
+C00988,Male,No,31,Month-to-month,DSL,Cash,49.72,1541.32,No
+C00989,Male,Yes,20,One year,Fiber optic,Cash,97.52,1950.4,No
+C00990,Male,No,33,Month-to-month,Fiber optic,UPI,88.36,2915.88,No
+C00991,Female,No,60,One year,No,Credit card,10.57,634.2,No
+C00992,Male,No,70,One year,Fiber optic,Credit card,92.52,6476.4,No
+C00993,Male,No,13,Month-to-month,Fiber optic,Credit card,93.41,1214.33,No
+C00994,Female,No,9,Month-to-month,Fiber optic,Cash,100.45,904.05,No
+C00995,Male,No,37,Month-to-month,Fiber optic,Cash,92.07,3406.59,Yes
+C00996,Female,No,19,One year,Fiber optic,Credit card,90.56,1720.64,No
+C00997,Female,Yes,19,Month-to-month,No,UPI,19.85,377.15,No
+C00998,Male,No,53,Two year,Fiber optic,Cash,84.4,4473.2,No
+C00999,Male,Yes,28,Month-to-month,DSL,Bank transfer,60.2,1685.6,Yes
+C01000,Female,No,62,Two year,DSL,Credit card,55.05,3413.1,No

@@ -11,10 +11,16 @@ import { saveSlide } from './progress'
 import { lessons, type Block, type Lesson as LessonData, type Section } from './content'
 
 function Inline({ text }: { text: string }) {
-  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/)
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\)|`[^`]+`|\*\*[^*]+\*\*)/)
   return (
     <>
       {parts.map((part, i) => {
+        const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+        if (link) {
+          // a file in /practice-files downloads; any other path is a page of this site
+          if (link[2].startsWith('/practice-files/')) return <a key={i} href={import.meta.env.BASE_URL + link[2].slice(1)} download>{link[1]}</a>
+          return <Link key={i} href={link[2]}>{link[1]}</Link>
+        }
         if (part.startsWith('`')) return <code key={i}>{part.slice(1, -1)}</code>
         if (part.startsWith('**')) return <strong key={i}><Inline text={part.slice(2, -2)} /></strong>
         return part

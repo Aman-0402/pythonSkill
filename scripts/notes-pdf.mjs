@@ -38,8 +38,10 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 // `code` and **bold** inside running text (code can sit inside bold)
 const inline = (text) =>
   text
-    .split(/(`[^`]+`|\*\*[^*]+\*\*)/)
+    .split(/(\[[^\]]+\]\([^)]+\)|`[^`]+`|\*\*[^*]+\*\*)/)
     .map((part) => {
+      const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+      if (link) return `<u>${esc(link[1])}</u>`
       if (part.startsWith('`')) return `<code>${esc(part.slice(1, -1))}</code>`
       if (part.startsWith('**')) return `<strong>${inline(part.slice(2, -2))}</strong>`
       return esc(part)

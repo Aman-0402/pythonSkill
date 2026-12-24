@@ -9537,6 +9537,12 @@ Neha,78,
         title: 'Homework and wrap-up',
         blocks: [
           {
+            type: 'note',
+            tone: 'tip',
+            title: 'Practise on a Kaggle-style dataset',
+            text: 'Download [students_performance.csv](/practice-files/kaggle-datasets/students_performance/students_performance.csv) and its [task list](/practice-files/kaggle-datasets/students_performance/STEPS.md). Do step 1: load it, then print `shape`, `info`, `head` and `describe`, and find the columns with blanks. More files: [all datasets](/practice#kaggle).',
+          },
+          {
             type: 'ul',
             items: [
               'Create a CSV file `students.csv` in a text editor (name, city, age, marks, at least 8 rows, leave 2 values empty). Load it with `read_csv`.',
@@ -10056,6 +10062,12 @@ df = pd.DataFrame({
         title: 'Homework and wrap-up',
         blocks: [
           {
+            type: 'note',
+            tone: 'tip',
+            title: 'Practise on a Kaggle-style dataset',
+            text: 'With [students_performance.csv](/practice-files/kaggle-datasets/students_performance/students_performance.csv) do step 2: filter students with `math` above 90, and the top 10 `writing` scores. Task list: [task list](/practice-files/kaggle-datasets/students_performance/STEPS.md). More files: [all datasets](/practice#kaggle).',
+          },
+          {
             type: 'ul',
             items: [
               'Make a DataFrame of **8 students** with name, city, age, maths and science.',
@@ -10535,6 +10547,12 @@ df = pd.DataFrame({"First Name": ["Aman"], " Total Marks ": [85], "CITY": ["Delh
         title: 'Homework and wrap-up',
         blocks: [
           {
+            type: 'note',
+            tone: 'tip',
+            title: 'Practise on a Kaggle-style dataset',
+            text: 'With [students_performance.csv](/practice-files/kaggle-datasets/students_performance/students_performance.csv) do step 3: drop the repeated rows and fill each blank score with the column median. Or clean [employee_hr.csv](/practice-files/kaggle-datasets/employee_hr/employee_hr.csv) (blank salaries). More files: [all datasets](/practice#kaggle).',
+          },
+          {
             type: 'ul',
             items: [
               'Make a messy table of **10 rows**: a few blanks, two duplicate rows, names with spaces and mixed capitals, ages stored as text.',
@@ -10900,6 +10918,12 @@ df = pd.DataFrame({
         id: 's22-homework',
         title: 'Homework and wrap-up',
         blocks: [
+          {
+            type: 'note',
+            tone: 'tip',
+            title: 'Practise on a Kaggle-style dataset',
+            text: 'With [students_performance.csv](/practice-files/kaggle-datasets/students_performance/students_performance.csv) do step 4: the average score by `test_prep`, by `lunch` and by `parent_education`. Or use [telecom_churn.csv](/practice-files/kaggle-datasets/telecom_churn/telecom_churn.csv) and find the churn rate by contract. More files: [all datasets](/practice#kaggle).',
+          },
           {
             type: 'ul',
             items: [
@@ -11630,6 +11654,12 @@ marks = [35, 48, 52, 55, 61, 63, 66, 70, 72, 75, 78, 81, 85, 90, 94]
         title: 'Homework and wrap-up',
         blocks: [
           {
+            type: 'note',
+            tone: 'tip',
+            title: 'Practise on a Kaggle-style dataset',
+            text: 'Draw charts from [weather_daily.csv](/practice-files/kaggle-datasets/weather_daily/weather_daily.csv) (monthly temperature of three cities as lines) or [superstore_sales.csv](/practice-files/kaggle-datasets/superstore_sales/superstore_sales.csv) (monthly sales). Task lists are in each folder. More files: [all datasets](/practice#kaggle).',
+          },
+          {
             type: 'ul',
             items: [
               'Make a table of **6 months** of sales for two products. Draw a **line chart** with both lines, a legend, axis labels and a title.',
@@ -12206,6 +12236,12 @@ df = pd.DataFrame({
         title: 'Homework and wrap-up',
         blocks: [
           {
+            type: 'note',
+            tone: 'tip',
+            title: 'Practise on a Kaggle-style dataset',
+            text: 'Make a box plot and a correlation heatmap for [house_prices.csv](/practice-files/kaggle-datasets/house_prices/house_prices.csv) or [movies_ratings.csv](/practice-files/kaggle-datasets/movies_ratings/movies_ratings.csv). Which column links most with the price, or the rating? More files: [all datasets](/practice#kaggle).',
+          },
+          {
             type: 'ul',
             items: [
               'Create a DataFrame of **40 rows** with `city`, `hours`, `absent` and `marks` (you may copy the generator from this lesson and change the numbers).',
@@ -12629,6 +12665,12 @@ df["city"] = df["city"].str.strip().str.title()
         title: 'Homework and wrap-up',
         blocks: [
           {
+            type: 'note',
+            tone: 'tip',
+            title: 'Pick a dataset for your EDA',
+            text: 'Choose one of the eight practice data sets and run the eight EDA steps on it: [superstore_sales.csv](/practice-files/kaggle-datasets/superstore_sales/superstore_sales.csv), [employee_hr.csv](/practice-files/kaggle-datasets/employee_hr/employee_hr.csv), [telecom_churn.csv](/practice-files/kaggle-datasets/telecom_churn/telecom_churn.csv), [house_prices.csv](/practice-files/kaggle-datasets/house_prices/house_prices.csv) and more. Each has a task list. [All datasets](/practice#kaggle).',
+          },
+          {
             type: 'ul',
             items: [
               'Re-run the whole EDA on the orders data in a **new notebook or script**, one step per section, with a note under each one.',
@@ -12685,6 +12727,12 @@ df["city"] = df["city"].str.strip().str.title()
         id: 's27-choose',
         title: 'Choosing a dataset',
         blocks: [
+          {
+            type: 'note',
+            tone: 'tip',
+            title: 'Ready-made datasets',
+            text: 'No data of your own yet? Use one of our eight Kaggle-style files, for example [superstore_sales.csv](/practice-files/kaggle-datasets/superstore_sales/superstore_sales.csv) or [telecom_churn.csv](/practice-files/kaggle-datasets/telecom_churn/telecom_churn.csv), each with a [task list](/practice-files/kaggle-datasets/superstore_sales/STEPS.md) for the capstone. [See all datasets](/practice#kaggle).',
+          },
           {
             type: 'p',
             text: 'A good capstone dataset is **interesting to you**, not too big, and has more than one kind of column.',
@@ -13106,6 +13154,12 @@ df = pd.DataFrame({"name": ["Aman", "Neha", "Rohit", "Priya"], "marks": [45, 70,
         id: 's28-plan',
         title: 'From question to answer',
         blocks: [
+          {
+            type: 'note',
+            tone: 'tip',
+            title: 'Datasets for part 2',
+            text: 'Using your own data set? Good. If not, take [employee_hr.csv](/practice-files/kaggle-datasets/employee_hr/employee_hr.csv) or [movies_ratings.csv](/practice-files/kaggle-datasets/movies_ratings/movies_ratings.csv) and answer 3 to 5 questions about it. [All datasets](/practice#kaggle).',
+          },
           {
             type: 'p',
             text: 'Part 2 follows one pattern, for every question: **ask, calculate, chart, say it in a sentence**. We start from the clean table. In a notebook, this is simply `orders` loaded from your clean CSV.',

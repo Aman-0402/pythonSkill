@@ -396,6 +396,91 @@ KAGGLE_COLUMNS = {
     'movies_ratings': {'movie_id, title': 'identifiers (titles are made up)', 'genre': 'main genre', 'year': 'release year', 'runtime_min': 'length in minutes', 'budget_crore': 'cost to make, in crore rupees', 'rating': 'audience rating out of 10', 'votes': 'number of ratings', 'box_office_crore': 'earnings in crore rupees'},
 }
 
+def kg_weather():
+    rng = np.random.default_rng(106)
+    days = pd.date_range('2025-01-01', '2025-12-31')
+    rows = []
+    for city, mean, amp, rain in [('Delhi', 25, 11, 0.9), ('Mumbai', 28, 3.5, 2.6), ('Bengaluru', 24, 3, 1.4)]:
+        doy = np.arange(len(days))
+        temp = mean + amp * np.sin((doy - 100) / 365 * 2 * np.pi) + rng.normal(0, 1.6, len(days))
+        monsoon = ((doy > 165) & (doy < 270)).astype(float)
+        mm = np.where(rng.random(len(days)) < 0.08 + monsoon * 0.5 * rain / 2.6, rng.exponential(12 * rain, len(days)), 0)
+        rows.append(pd.DataFrame({'date': days.strftime('%Y-%m-%d'), 'city': city, 'temp_c': temp.round(1),
+                                  'humidity': np.clip(45 + monsoon * 30 + rain * 4 + rng.normal(0, 9, len(days)), 15, 100).round(),
+                                  'rain_mm': mm.round(1), 'wind_kmph': np.clip(rng.normal(11, 4, len(days)), 0, 40).round(1)}))
+    df = pd.concat(rows, ignore_index=True)
+    df.loc[rng.choice(len(df), 25, replace=False), 'temp_c'] = np.nan
+    df.loc[rng.choice(len(df), 20, replace=False), 'humidity'] = np.nan
+    return df
+
+
+def kg_cricket():
+    rng = np.random.default_rng(107)
+    n = 400
+    role = rng.choice(['Batter', 'All-rounder', 'Wicketkeeper', 'Bowler'], n, p=[0.4, 0.25, 0.1, 0.25])
+    skill = pd.Series(role).map({'Batter': 1.0, 'Wicketkeeper': 0.85, 'All-rounder': 0.7, 'Bowler': 0.3}).to_numpy()
+    matches = rng.integers(5, 220, n)
+    innings = np.maximum(1, (matches * rng.uniform(0.6, 0.95, n)).round()).astype(int)
+    avg = np.clip(rng.normal(30, 8, n) * skill + 4, 3, 60)
+    runs = (avg * innings * rng.uniform(0.7, 0.95, n)).round().astype(int)
+    sr = np.clip(rng.normal(125, 18, n) - (1 - skill) * 20, 60, 200)
+    balls = (runs / sr * 100).round().astype(int) + 1
+    df = pd.DataFrame({'player': [f'Player {i:03d}' for i in range(1, n + 1)], 'team': rng.choice(['MI', 'CSK', 'RCB', 'KKR', 'DC', 'SRH', 'RR', 'PBKS'], n),
+                       'role': role, 'matches': matches, 'innings': innings, 'runs': runs, 'balls_faced': balls,
+                       'fours': (runs * rng.uniform(0.07, 0.12, n)).round().astype(int), 'sixes': (runs * rng.uniform(0.01, 0.06, n) * (sr / 125)).round().astype(int)})
+    df['strike_rate'] = (df['runs'] / df['balls_faced'] * 100).round(1)
+    df.loc[rng.choice(n, 12, replace=False), 'balls_faced'] = np.nan
+    return df
+
+
+def kg_telecom():
+    rng = np.random.default_rng(108)
+    n = 1000
+    contract = rng.choice(['Month-to-month', 'One year', 'Two year'], n, p=[0.55, 0.25, 0.2])
+    tenure = np.where(contract == 'Month-to-month', rng.integers(1, 40, n), rng.integers(6, 72, n))
+    internet = rng.choice(['DSL', 'Fiber optic', 'No'], n, p=[0.35, 0.45, 0.2])
+    monthly = (np.where(internet == 'Fiber optic', 90, np.where(internet == 'DSL', 55, 20)) + rng.normal(0, 8, n)).round(2)
+    churn_p = 0.08 + (contract == 'Month-to-month') * 0.3 + (internet == 'Fiber optic') * 0.07 - np.minimum(tenure, 48) / 48 * 0.12
+    df = pd.DataFrame({'customer_id': [f'C{i:05d}' for i in range(1, n + 1)], 'gender': rng.choice(['Female', 'Male'], n),
+                       'senior_citizen': rng.choice(['Yes', 'No'], n, p=[0.16, 0.84]), 'tenure_months': tenure, 'contract': contract,
+                       'internet_service': internet, 'payment_method': rng.choice(['UPI', 'Credit card', 'Bank transfer', 'Cash'], n),
+                       'monthly_charges': monthly, 'total_charges': (monthly * tenure).round(2), 'churn': np.where(rng.random(n) < churn_p, 'Yes', 'No')})
+    df.loc[rng.choice(n, 11, replace=False), 'total_charges'] = np.nan
+    return df
+
+
+KAGGLE += [
+    ('weather_daily', kg_weather, 'A year of daily weather for three cities (1095 rows, some blank readings)', 'A travel site wants to know the best month to visit each city.',
+     [('18', 'Load it with parse_dates=["date"]. Check info and the blanks.'),
+      ('19', 'Filter: days above 40 degrees; rainy days (rain_mm above 0) in Mumbai.'),
+      ('20', 'Clean: fill blank temperatures with the average of that city. Add a "month" column.'),
+      ('21', 'Group: average temperature and total rain by city and by month.'),
+      ('23', 'Chart: monthly average temperature of the three cities as three lines; total rain by month as bars.'),
+      ('24', 'Seaborn: box plot of temp_c by city; heatmap of corr() between temperature, humidity and rain.'),
+      ('25', 'EDA: write 5 findings. Which month is best to visit each city?')]),
+    ('cricket_batting', kg_cricket, 'Batting records of 400 made-up players (blank balls_faced)', 'A team wants to find its most valuable batters.',
+     [('18', 'Load it and look. How many players per role and per team?'),
+      ('19', 'Filter: players with more than 3000 runs; the 10 highest strike_rate among players with 1000+ runs.'),
+      ('20', 'Clean: fill blank balls_faced using runs / strike_rate * 100. Add an "average" column = runs / innings.'),
+      ('21', 'Group: total runs and mean strike_rate by team and by role.'),
+      ('23', 'Chart: a bar chart of total runs by team; a histogram of strike_rate.'),
+      ('24', 'Seaborn: scatter of average against strike_rate coloured by role; box plot of runs by role.'),
+      ('25', 'EDA: who are the top 5 batters and why? Write 5 findings.')]),
+    ('telecom_churn', kg_telecom, 'Phone and internet customers (1000 rows, a few blank total_charges)', 'A telecom company wants to know why customers leave (churn).',
+     [('18', 'Load it and look. What share of customers churned (value_counts with normalize=True)?'),
+      ('19', 'Filter: month-to-month customers with fiber optic; customers with tenure above 60 months.'),
+      ('20', 'Clean: fill blank total_charges with monthly_charges * tenure_months. Add a "churned" column of 1 and 0.'),
+      ('21', 'Group: churn rate by contract, by internet_service and by payment_method.'),
+      ('23', 'Chart: a bar chart of churn rate by contract; a histogram of tenure_months.'),
+      ('24', 'Seaborn: box plot of monthly_charges by churn; countplot of contract with hue="churn".'),
+      ('25', 'EDA: which customers are most likely to leave? Write 5 findings and 2 actions.')]),
+]
+KAGGLE_COLUMNS.update({
+    'weather_daily': {'date': 'the day (2025)', 'city': 'Delhi, Mumbai or Bengaluru', 'temp_c': 'average temperature in degrees Celsius', 'humidity': 'percent', 'rain_mm': 'rain that day in millimetres', 'wind_kmph': 'wind speed'},
+    'cricket_batting': {'player, team, role': 'who they are (names are made up)', 'matches, innings': 'how many they played', 'runs, balls_faced': 'total runs and balls faced', 'fours, sixes': 'boundaries hit', 'strike_rate': 'runs per 100 balls'},
+    'telecom_churn': {'customer_id': 'customer number', 'gender, senior_citizen': 'about the person', 'tenure_months': 'months as a customer', 'contract': 'Month-to-month, One year or Two year', 'internet_service': 'DSL, Fiber optic or No', 'payment_method': 'how they pay', 'monthly_charges, total_charges': 'bills in rupees', 'churn': 'Yes if the customer left'},
+})
+
 for name, make, title, story, steps in KAGGLE:
     df = make()
     csv(df, f'kaggle-datasets/{name}/{name}.csv')

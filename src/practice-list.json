@@ -1,6 +1,6 @@
 {
  "zip": "python-practice-files.zip",
- "zipBytes": 104324,
+ "zipBytes": 139838,
  "files": [
   {
    "group": "Pandas",
@@ -421,6 +421,48 @@
    "sessions": "18 to 28",
    "what": "the step-by-step tasks and the column list for movies_ratings",
    "bytes": 1608
+  },
+  {
+   "group": "Kaggle datasets",
+   "path": "kaggle-datasets/weather_daily/weather_daily.csv",
+   "sessions": "18 to 28",
+   "what": "A year of daily weather for three cities (1095 rows, some blank readings). A travel site wants to know the best month to visit each city.",
+   "bytes": 40805
+  },
+  {
+   "group": "Kaggle datasets",
+   "path": "kaggle-datasets/weather_daily/STEPS.md",
+   "sessions": "18 to 28",
+   "what": "the step-by-step tasks and the column list for weather_daily",
+   "bytes": 1540
+  },
+  {
+   "group": "Kaggle datasets",
+   "path": "kaggle-datasets/cricket_batting/cricket_batting.csv",
+   "sessions": "18 to 28",
+   "what": "Batting records of 400 made-up players (blank balls_faced). A team wants to find its most valuable batters.",
+   "bytes": 21732
+  },
+  {
+   "group": "Kaggle datasets",
+   "path": "kaggle-datasets/cricket_batting/STEPS.md",
+   "sessions": "18 to 28",
+   "what": "the step-by-step tasks and the column list for cricket_batting",
+   "bytes": 1533
+  },
+  {
+   "group": "Kaggle datasets",
+   "path": "kaggle-datasets/telecom_churn/telecom_churn.csv",
+   "sessions": "18 to 28",
+   "what": "Phone and internet customers (1000 rows, a few blank total_charges). A telecom company wants to know why customers leave (churn).",
+   "bytes": 63867
+  },
+  {
+   "group": "Kaggle datasets",
+   "path": "kaggle-datasets/telecom_churn/STEPS.md",
+   "sessions": "18 to 28",
+   "what": "the step-by-step tasks and the column list for telecom_churn",
+   "bytes": 1722
   }
  ]
 }

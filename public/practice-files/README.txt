@@ -74,3 +74,9 @@ kaggle-datasets/house_prices/house_prices.csv  (session 18 to 28): House listing
 kaggle-datasets/house_prices/STEPS.md  (session 18 to 28): the step-by-step tasks and the column list for house_prices
 kaggle-datasets/movies_ratings/movies_ratings.csv  (session 18 to 28): Films with budget and earnings (700 rows, blank ratings and budgets). A studio wants to know what makes a film rate well and earn well.
 kaggle-datasets/movies_ratings/STEPS.md  (session 18 to 28): the step-by-step tasks and the column list for movies_ratings
+kaggle-datasets/weather_daily/weather_daily.csv  (session 18 to 28): A year of daily weather for three cities (1095 rows, some blank readings). A travel site wants to know the best month to visit each city.
+kaggle-datasets/weather_daily/STEPS.md  (session 18 to 28): the step-by-step tasks and the column list for weather_daily
+kaggle-datasets/cricket_batting/cricket_batting.csv  (session 18 to 28): Batting records of 400 made-up players (blank balls_faced). A team wants to find its most valuable batters.
+kaggle-datasets/cricket_batting/STEPS.md  (session 18 to 28): the step-by-step tasks and the column list for cricket_batting
+kaggle-datasets/telecom_churn/telecom_churn.csv  (session 18 to 28): Phone and internet customers (1000 rows, a few blank total_charges). A telecom company wants to know why customers leave (churn).
+kaggle-datasets/telecom_churn/STEPS.md  (session 18 to 28): the step-by-step tasks and the column list for telecom_churn

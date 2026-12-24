@@ -1085,3 +1085,6 @@ body { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; 
 .mw-radio.on b::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: #111827; }
 .mw-scale { min-width: 180px; height: 8px; background: #d4d4d4; border: 1px solid #999; border-radius: 4px; justify-self: stretch; position: relative; }
 .mw-scale::after { content: ''; position: absolute; left: 40%; top: -6px; width: 12px; height: 18px; background: #e1e1e1; border: 1px solid #888; }
+
+/* links inside notes, such as the dataset downloads */
+.callout a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
