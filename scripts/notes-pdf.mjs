@@ -105,6 +105,12 @@ const block = (b) => {
       return `<table><thead><tr>${b.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows
         .map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`)
         .join('')}</tbody></table>`
+    case 'window':
+      return `<figure class="win"><div class="winbar">&#128013; ${esc(b.title)}<span>&ndash; &#9634; &#10005;</span></div><div class="winbody">${b.items
+        .map((it, i) => `<div class="w w-${it.kind}${it.on ? ' on' : ''}" style="grid-row:${(it.row ?? i) + 1};grid-column:${(it.col ?? 0) + 1} / span ${it.span ?? 1}">${
+          it.kind === 'check' || it.kind === 'radio' ? `<b></b>${inline(it.text ?? '')}` : it.kind === 'list' ? (it.rows ?? []).map((r) => `<span>${esc(r)}</span>`).join('') : inline(it.text ?? '')
+        }</div>`)
+        .join('')}</div><figcaption>${esc(b.caption ?? 'What the window looks like')}</figcaption></figure>`
     default:
       return ''
   }
@@ -156,6 +162,16 @@ aside.note p { margin: 0; }
 aside.tip { background: #eef6ff; border-color: #93c5fd; } aside.tip strong { color: #1e40af; }
 aside.warn { background: #fff7e6; border-color: #f5b942; } aside.warn strong { color: #92400e; }
 aside.note > strong { display: block; margin-bottom: .8mm; }
+figure.win { width: 70mm; margin: 3mm auto 4mm; break-inside: avoid; border: .3mm solid #8a94a3; border-radius: 2mm; background: #f0f0f0; overflow: hidden; }
+.winbar { display: flex; justify-content: space-between; padding: 1.2mm 2.5mm; background: #e5e9ef; font-size: 9pt; }
+.winbody { display: grid; gap: 1.8mm 2.5mm; padding: 3.5mm 4mm; justify-items: start; align-items: center; font-size: 9.5pt; }
+.w-button { background: #e1e1e1; border: .25mm solid #adadad; padding: .6mm 4mm; justify-self: stretch; text-align: center; }
+.w-entry, .w-text, .w-list { background: #fff; border: .25mm solid #777; padding: .5mm 1.5mm; min-width: 30mm; min-height: 4.5mm; justify-self: stretch; }
+.w-list span { display: block; }
+.w-check b, .w-radio b { display: inline-block; width: 3mm; height: 3mm; border: .25mm solid #333; background: #fff; margin-right: 2mm; vertical-align: middle; }
+.w-radio b { border-radius: 50%; }
+.w-check.on b, .w-radio.on b { background: #333; }
+figure.win figcaption { margin: 0; padding: 1mm; background: #fff; font-size: 8pt; color: #64748b; text-align: center; }
 table { width: 100%; margin: 3mm 0 4mm; border-collapse: collapse; break-inside: avoid; font-size: 9.8pt; }
 th { padding: 2mm 3mm; text-align: left; font: 700 8pt 'Consolas', monospace; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--a); }
 td { padding: 1.8mm 3mm; border-bottom: .25mm solid #d9e2ee; vertical-align: top; }

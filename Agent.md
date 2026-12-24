@@ -482,6 +482,7 @@ The code font (JetBrains Mono) turns `>=`, `!=` and `==` into single symbols. Le
 138. **Capstone, Part 2 (session 27)**, rule "remove extra and hard": removed questions 3 and 4 (revenue by month with pct_change, discounts with a box plot), the relationships slide and the four-chart summary figure. 13 slides became 9. Plan table, mistakes, homework and revise line updated. Quiz `s27.mjs`: 8 questions (4 removed). PDF and CSV not regenerated.
 139. **Presentation and Reporting (session 28)**, rule "remove extra and hard": removed Excel formatting with openpyxl, exporting the notebook with nbconvert, and the text report built from code. 15 slides became 12. The f-string practice box is now one sentence; homework updated. Quiz `s28.mjs`: 13 questions (2 removed). PDF and CSV not regenerated.
 140. **Final Assessment and Next Steps (session 29)**, rule "remove extra and hard": removed the statistics (t-test, p-value) and machine learning (scikit-learn) taster slides. The roadmap and study plan still name them as later steps. 20 slides became 18. Quiz `s29.mjs`: 11 questions (5 removed). PDF and CSV not regenerated.
+141. **Cuts for sessions 26 to 29, stray files, PDFs and CSVs.** Sessions 26 to 29 cut under "easy only" (see their items above). The 32 stray practice files in the repo root were deleted. On request, PDF notes and quiz CSVs were regenerated for sessions 9 to 30 (current to this commit). `notes-pdf.mjs` now draws `window` blocks (Tkinter pictures) too.
 
 ## Gotchas and lessons learned
 
