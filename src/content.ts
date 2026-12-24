@@ -10950,73 +10950,6 @@ print(df.sort_values(["city", "maths"], ascending=[True, False]))`,
               'The row labels travel with their rows, so they look shuffled. Add `.reset_index(drop=True)` for a fresh 0, 1, 2 ...',
             ],
           },
-          { type: 'h3', text: 'More sorting tools' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-import pandas as pd
-
-df = pd.DataFrame({
-    "name":  ["Aman", "Ankit", "Neha", "Rohit", "Priya"],
-    "maths": [85, np.nan, 78, 92, 66],
-})
-
-print(df.sort_values("maths", na_position="first"))
-print()
-print(df.sort_values("name", key=lambda s: s.str.lower()))
-print()
-print(df.sort_values("maths", ascending=False).reset_index(drop=True))
-print()
-print(df.sort_index(ascending=False))
-print()
-print(df.nlargest(2, "maths"))
-print(df.nsmallest(2, "maths"))`,
-          },
-          {
-            type: 'table',
-            head: ['Call', 'Does'],
-            rows: [
-              ['`na_position="first"`', 'blanks go to the top (default: the bottom)'],
-              ['`key=lambda s: s.str.lower()`', 'sort ignoring capital letters'],
-              ['`reset_index(drop=True)`', 'renumber the rows 0, 1, 2 ... and forget the old numbers'],
-              ['`sort_index()`', 'sort by the **row labels**'],
-              ['`nlargest(n, "col")` / `nsmallest`', 'the top / bottom `n` rows (quicker than sort + head)'],
-            ],
-          },
-          {
-            type: 'note',
-            tone: 'warn',
-            title: 'Save the sorted table',
-            text: '`df.sort_values(...)` returns a new table and leaves `df` as it was. Write `df = df.sort_values(...)` to keep the order. Text is sorted by letter code, so capital letters come before small ones unless you use `key=`.',
-          },
-        ],
-      },
-      {
-        id: 's23-rank',
-        title: 'rank',
-        blocks: [
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "name":  ["Aman", "Ankit", "Neha", "Rohit", "Priya"],
-    "maths": [85, 90, 78, 90, 66],
-})
-
-df["rank"] = df["maths"].rank(ascending=False)
-df["rank_min"] = df["maths"].rank(ascending=False, method="min")
-print(df)`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`rank` gives each row its position, 1 for the best when `ascending=False`.',
-              'Two students tied on 90 share rank **1.5** (the average). `method="min"` gives both rank **1** like a school ranking.',
-            ],
-          },
         ],
       },
       {
@@ -11051,42 +10984,6 @@ print(both.loc["Feb"])`,
               'The old row numbers are kept, so you see 0, 1, 0, 1. `ignore_index=True` renumbers them.',
               '`keys=["Jan", "Feb"]` remembers which piece each row came from, as an extra index level.',
             ],
-          },
-          { type: 'h3', text: 'Columns that do not match' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-a = pd.DataFrame({"name": ["Aman"], "maths": [85]})
-b = pd.DataFrame({"name": ["Neha"], "science": [70]})
-
-print(pd.concat([a, b], ignore_index=True))`,
-          },
-          {
-            type: 'p',
-            text: 'Columns are matched **by name**. A column missing in one table is filled with `NaN`. Clean the column names first so that `"Name"` and `"name"` do not turn into two columns.',
-          },
-          { type: 'h3', text: 'Side by side: axis=1' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-names = pd.DataFrame({"name": ["Aman", "Ankit"]})
-marks = pd.DataFrame({"maths": [85, 90]})
-
-print(pd.concat([names, marks], axis=1))`,
-          },
-          {
-            type: 'p',
-            text: '`axis=1` places tables **next to each other**, lining the rows up by row label. For anything that needs matching on a value such as an id, use `merge` instead.',
-          },
-          {
-            type: 'note',
-            tone: 'tip',
-            title: 'A common pattern',
-            text: 'Read many files and join them: `pd.concat([pd.read_csv(f) for f in files], ignore_index=True)`.',
           },
         ],
       },
@@ -11166,25 +11063,6 @@ for how in ["inner", "left", "right", "outer"]:
             title: 'Left join is the everyday one',
             text: 'When in doubt, use `how="left"`: your main table stays complete, and you add information to it. Then check which rows got `NaN`.',
           },
-          { type: 'h3', text: 'Finding what did not match' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-students = pd.DataFrame({"id": [1, 2, 3, 4], "name": ["Aman", "Ankit", "Neha", "Rohit"]})
-marks = pd.DataFrame({"id": [1, 2, 3, 5], "maths": [85, 90, 78, 60]})
-
-full = pd.merge(students, marks, on="id", how="outer", indicator=True)
-print(full)
-print()
-print(full[full["_merge"] == "left_only"])
-print(full["_merge"].value_counts())`,
-          },
-          {
-            type: 'p',
-            text: '`indicator=True` adds a `_merge` column that says `both`, `left_only` or `right_only`. It is the quickest way to see which records failed to match.',
-          },
         ],
       },
       {
@@ -11209,210 +11087,6 @@ print(m.drop(columns="sid"))`,
             type: 'p',
             text: 'When the key has a **different name** in each table, use `left_on` and `right_on`. Both columns are kept, so drop the extra one.',
           },
-          { type: 'h3', text: 'Two keys' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-a = pd.DataFrame({"city": ["Delhi", "Delhi", "Pune"], "month": ["Jan", "Feb", "Jan"], "sales": [100, 120, 80]})
-b = pd.DataFrame({"city": ["Delhi", "Delhi", "Pune"], "month": ["Jan", "Feb", "Jan"], "target": [90, 130, 70]})
-
-print(pd.merge(a, b, on=["city", "month"]))`,
-          },
-          { type: 'h3', text: 'Same column name in both: suffixes' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-t1 = pd.DataFrame({"id": [1, 2], "marks": [85, 90]})
-t2 = pd.DataFrame({"id": [1, 2], "marks": [88, 92]})
-
-print(pd.merge(t1, t2, on="id"))
-print()
-print(pd.merge(t1, t2, on="id", suffixes=("_term1", "_term2")))`,
-          },
-          {
-            type: 'p',
-            text: 'If both tables have a column with the same name (that is not the key), pandas adds `_x` and `_y`. `suffixes=` lets you choose clearer endings.',
-          },
-          { type: 'h3', text: 'The key is the row label: join' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-students = pd.DataFrame({"name": ["Aman", "Ankit", "Neha"]}, index=[1, 2, 3])
-marks = pd.DataFrame({"maths": [85, 90, 78]}, index=[1, 2, 3])
-
-print(students.join(marks))`,
-          },
-          {
-            type: 'p',
-            text: '`df.join(other)` is a short form of `merge` that matches on the **row labels** (the index). It is a left join by default.',
-          },
-        ],
-      },
-      {
-        id: 's23-many',
-        title: 'One to many',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Often one row on the left matches **several** rows on the right: a student has many test results. The left row is **repeated** for each match.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-students = pd.DataFrame({"id": [1, 2], "name": ["Aman", "Ankit"]})
-tests = pd.DataFrame({
-    "id":    [1, 1, 2, 2, 2],
-    "test":  ["T1", "T2", "T1", "T2", "T3"],
-    "score": [80, 90, 70, 75, 95],
-})
-
-m = pd.merge(students, tests, on="id")
-print(m)
-print()
-print(m.groupby("name")["score"].mean())`,
-          },
-          {
-            type: 'note',
-            tone: 'warn',
-            title: 'Check the row count after a merge',
-            text: 'A left join should never give you **fewer** rows than the left table, and if the right table has duplicate keys it can give **more**. Always print `len()` before and after, and use `validate="one_to_one"` or `"one_to_many"` to make pandas raise an error if the data breaks your assumption.',
-          },
-        ],
-      },
-      {
-        id: 's23-apply',
-        title: 'apply',
-        blocks: [
-          {
-            type: 'p',
-            text: '`apply` runs **your own function** on a column, or on every row. Use it when the rule is too complicated for plain column maths.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "name":  ["Aman", "Ankit", "Neha", "Priya"],
-    "maths": [85, 92, 70, 40],
-})
-
-def grade(m):
-    if m >= 90:
-        return "A"
-    if m >= 75:
-        return "B"
-    if m >= 50:
-        return "C"
-    return "F"
-
-df["grade"] = df["maths"].apply(grade)
-df["initial"] = df["name"].apply(lambda n: n[0])
-print(df)`,
-          },
-          { type: 'h3', text: 'apply across a row: axis=1' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "name":    ["Aman", "Ankit", "Neha"],
-    "maths":   [85, 92, 70],
-    "science": [78, 88, 55],
-})
-
-def result(row):
-    if row["maths"] >= 60 and row["science"] >= 60:
-        return "Pass"
-    return "Fail"
-
-df["result"] = df.apply(result, axis=1)
-print(df)`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`df["col"].apply(f)` calls `f` on each **value** of the column.',
-              '`df.apply(f, axis=1)` calls `f` on each **row** (a Series, so use `row["maths"]`). This lets a rule use several columns.',
-              '`axis=0` (the default for a table) would call it on each column.',
-            ],
-          },
-          {
-            type: 'note',
-            tone: 'tip',
-            title: 'apply is the slow way',
-            text: '`apply` runs a Python function once per row, so it is slow on big tables. Try these first: column maths, `np.where`, `np.select`, `.str` methods, `map`. Use `apply` when nothing simpler fits.',
-          },
-          { type: 'h3', text: 'Speed check' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import time
-import numpy as np
-import pandas as pd
-
-df = pd.DataFrame({"x": np.arange(200_000)})
-
-t = time.time()
-a = df["x"].apply(lambda v: v * 2)
-t1 = time.time() - t
-
-t = time.time()
-b = df["x"] * 2
-t2 = time.time() - t
-
-print("same answer:", a.equals(b))
-print("apply is slower:", t1 > t2)`,
-          },
-        ],
-      },
-      {
-        id: 's23-example',
-        title: 'Example: a class report from three tables',
-        blocks: [
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-students = pd.DataFrame({
-    "id":   [1, 2, 3, 4, 5],
-    "name": ["Aman", "Ankit", "Neha", "Rohit", "Priya"],
-    "city": ["Delhi", "Mumbai", "Delhi", "Pune", "Mumbai"],
-})
-term1 = pd.DataFrame({"id": [1, 2, 3, 4], "maths": [80, 85, 70, 90]})
-term2 = pd.DataFrame({"id": [1, 2, 3, 5], "maths": [85, 95, 78, 60]})
-
-both = pd.merge(term1, term2, on="id", how="outer", suffixes=("_t1", "_t2"))
-report = pd.merge(students, both, on="id", how="left")
-
-report["average"] = report[["maths_t1", "maths_t2"]].mean(axis=1)
-report["improved"] = report["maths_t2"] > report["maths_t1"]
-report = report.sort_values("average", ascending=False).reset_index(drop=True)
-
-print(report)
-print()
-print(report.groupby("city")["average"].mean().round(1))`,
-          },
-          {
-            type: 'ul',
-            items: [
-              'Two merges: terms together (outer, so nobody is lost), then add the student details (left).',
-              '`suffixes` told the two `maths` columns apart.',
-              '`mean(axis=1)` averages **across a row**, ignoring a missing term.',
-              'Comparing with `NaN` gives `False`, so students with only one term show `improved = False`.',
-              'Sorted by the average, then `groupby` for a city summary.',
-            ],
-          },
         ],
       },
       {
@@ -11426,10 +11100,8 @@ print(report.groupby("city")["average"].mean().round(1))`,
               '**Keys with different types.** Id `1` (a number) never matches `"1"` (text): convert with `astype` first.',
               '**Spaces or capitals in the key.** `"Aman"` and `"aman "` do not match: clean the text first.',
               '**Wrong `how`.** The default is `inner`, which silently drops rows that do not match.',
-              '**Rows multiplying.** Duplicate keys in one table repeat rows. Check `len()` before and after.',
               '**`concat` with a table instead of a list.** It is `pd.concat([a, b])`, with square brackets.',
               '**Old row numbers after `concat`.** Use `ignore_index=True`.',
-              '**Using `apply` for simple maths.** Column maths is shorter and much faster.',
             ],
           },
           {
@@ -11483,7 +11155,7 @@ customers = pd.DataFrame({"cust_id": [10, 20], "city": ["Delhi", "Pune"]})
           },
           {
             type: 'code',
-            label: 'Your turn: add a column "tax" using apply: 18% of amount for amounts above 400, otherwise 5%',
+            label: 'Your turn: add a column "tax" that is 18 percent of the amount, then print the table',
             runnable: true,
             code: raw`import pandas as pd
 
@@ -11501,11 +11173,9 @@ df = pd.DataFrame({"amount": [500, 300, 150, 900]})
             items: [
               'Make two tables: **students** (id, name, city) and **marks** (id, subject, score), with at least 6 students and a few marks missing.',
               'Do an inner, left and outer merge and write down which rows each one keeps.',
-              'Use `indicator=True` to list students with no marks.',
               'Sort the merged table by city and then by score (highest first), and print the top 3.',
               'Split the data into two halves and put them back together with `concat`, using `ignore_index=True`.',
-              'Add a `grade` column with `apply`, then do the same with `np.select` and compare.',
-              'Revise: `sort_values`, `nlargest`, `rank`, `concat`, `merge`, `how=`, `on`, `left_on`, `suffixes`, `join`, `apply`.',
+              'Revise: `sort_values`, `concat`, `merge`, `how=`, `on`, `left_on`.',
             ],
           },
           {
