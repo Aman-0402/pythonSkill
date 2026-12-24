@@ -467,6 +467,7 @@ The code font (JetBrains Mono) turns `>=`, `!=` and `==` into single symbols. Le
 123. NumPy Operations (session 16), owner rule from here on: **"after NumPy basics remove both extra and hard; teach only the easy ones with a good example and explanation, and where and how it is used"**. Removed the hard slides: subtract each subject's average, grades with more than two choices, keepdims, standardising marks. 18 slides, 40 questions.
 124. Pandas Introduction (session 17): also removed the hard slides (getting values with loc/iloc on a Series, From CSV text with StringIO, rows with iloc and loc) under the rule "after NumPy basics remove extra and hard". 19 slides, 38 questions.
 125. Pandas Introduction (session 17): fixed Common mistakes (no loc/iloc line), homework (no to_csv/read_csv task) and the revise line, because those slides were removed.
+126. **Loading and Inspecting Data (session 18)**, rule "after NumPy basics remove extra and hard": removed header/names, index_col, na_values, parse_dates, writing and reading an Excel file, two sheets, sample, text columns and rounding, single statistics, duplicate rows, the first-look example. 28 slides became 17. Mistakes, practice (semicolon box now has a title line), homework and revise line no longer use removed options. Quiz `s18.mjs`: 13 questions (3 removed). PDF and CSV not regenerated.
 
 ## Gotchas and lessons learned
 

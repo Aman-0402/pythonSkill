@@ -9103,42 +9103,6 @@ print(pd.read_csv(io.StringIO(text), sep=";"))`,
             type: 'p',
             text: 'Without `sep=";"` everything ended up squashed into one column. If a table looks like **one wide column**, the separator is wrong.',
           },
-          { type: 'h3', text: 'header and names: no title line' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import io
-import pandas as pd
-
-text = """Aman,85
-Ankit,90
-Neha,78
-"""
-
-df = pd.read_csv(io.StringIO(text), header=None, names=["name", "maths"])
-print(df)`,
-          },
-          {
-            type: 'p',
-            text: '`header=None` says "the first line is data, not names", and `names=` supplies the names. Without them pandas would treat Aman and 85 as the column names!',
-          },
-          { type: 'h3', text: 'index_col: choose the row labels' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import io
-import pandas as pd
-
-text = """name,maths,science
-Aman,85,78
-Ankit,90,88
-Neha,78,70
-"""
-
-df = pd.read_csv(io.StringIO(text), index_col="name")
-print(df)
-print(df.loc["Ankit"])`,
-          },
           { type: 'h3', text: 'usecols and nrows: read less' },
           {
             type: 'code',
@@ -9160,52 +9124,6 @@ print(pd.read_csv(io.StringIO(text), nrows=2))`,
           {
             type: 'p',
             text: 'For a file with millions of rows, `nrows=` lets you peek at the top quickly, and `usecols=` saves memory by loading only what you need.',
-          },
-          { type: 'h3', text: 'na_values: other ways to say missing' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import io
-import pandas as pd
-
-text = """name,maths
-Aman,85
-Ankit,-
-Neha,NA
-"""
-
-print(pd.read_csv(io.StringIO(text)))
-print()
-df = pd.read_csv(io.StringIO(text), na_values=["-"])
-print(df)
-print(df.dtypes)`,
-          },
-          {
-            type: 'p',
-            text: 'The dash `-` made the whole `maths` column **text** in the first table. With `na_values=["-"]` it becomes a proper **NaN**, and the column is numeric again (`float64`, because NaN is a float). pandas already treats `NA` as missing by itself.',
-          },
-          { type: 'h3', text: 'parse_dates: real dates' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import io
-import pandas as pd
-
-text = """name,joined
-Aman,2024-01-15
-Ankit,2023-11-30
-"""
-
-plain = pd.read_csv(io.StringIO(text))
-dated = pd.read_csv(io.StringIO(text), parse_dates=["joined"])
-print(plain.dtypes)
-print()
-print(dated.dtypes)
-print(dated["joined"].dt.year)`,
-          },
-          {
-            type: 'p',
-            text: 'Without `parse_dates` a date column is just text. With it, you get a real date type and tools like `.dt.year`.',
           },
         ],
       },
@@ -9231,82 +9149,6 @@ df3 = pd.read_excel("marks.xlsx", sheet_name=1)        # a sheet by position`,
             tone: 'warn',
             title: 'Excel needs one more package',
             text: 'pandas reads `.xlsx` files through a helper package called **openpyxl**. Install it once: `pip install openpyxl`. Without it, `read_excel` fails with an `ImportError`.',
-          },
-          { type: 'h3', text: 'Try it: write an Excel file, then read it' },
-          {
-            type: 'p',
-            text: 'We cannot upload a file here, so we first **create** an Excel file in memory with `to_excel`, then read it back with `read_excel`. This is also how you save your own results.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import io
-import openpyxl
-import pandas as pd
-
-df = pd.DataFrame({
-    "name":  ["Aman", "Ankit", "Neha"],
-    "maths": [85, 90, 78],
-})
-
-file = io.BytesIO()                      # a pretend file in memory
-df.to_excel(file, index=False)           # write it as an Excel file
-file.seek(0)                             # go back to the start
-
-back = pd.read_excel(file)
-print(back)
-print(back.equals(df))`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`to_excel(..., index=False)` writes the table **without** the 0, 1, 2 row numbers.',
-              '`file.seek(0)` rewinds the pretend file so it can be read from the start.',
-              'On your computer you just give a name: `df.to_excel("marks.xlsx", index=False)`.',
-              '`import openpyxl` here makes the Try it box download that package. You do not need that line on your own computer once it is installed.',
-            ],
-          },
-          { type: 'h3', text: 'Two sheets' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import io
-import openpyxl
-import pandas as pd
-
-term1 = pd.DataFrame({"name": ["Aman", "Neha"], "maths": [85, 78]})
-term2 = pd.DataFrame({"name": ["Aman", "Neha"], "maths": [90, 82]})
-
-file = io.BytesIO()
-with pd.ExcelWriter(file) as writer:
-    term1.to_excel(writer, sheet_name="Term 1", index=False)
-    term2.to_excel(writer, sheet_name="Term 2", index=False)
-file.seek(0)
-
-print(pd.read_excel(file, sheet_name="Term 2"))
-print()
-file.seek(0)
-sheets = pd.read_excel(file, sheet_name=None)    # None = every sheet
-print(list(sheets))
-print(sheets["Term 1"])`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`sheet_name="Term 2"` reads one sheet by its name.',
-              '`sheet_name=None` reads **all** sheets into a dictionary: the keys are sheet names, the values are DataFrames.',
-            ],
-          },
-          {
-            type: 'table',
-            head: ['', 'read_csv', 'read_excel'],
-            rows: [
-              ['File type', '`.csv` (plain text)', '`.xlsx`, `.xls`'],
-              ['Sheets', 'no', 'yes, `sheet_name=`'],
-              ['Extra package', 'none', '`openpyxl`'],
-              ['Speed', 'fast', 'slower'],
-              ['Save', '`to_csv`', '`to_excel`'],
-            ],
           },
         ],
       },
@@ -9350,29 +9192,6 @@ print(df.tail(2))`,
               ['`df.tail(n)`', 'the last `n` rows'],
               ['`df.sample(n)`', '`n` **random** rows'],
             ],
-          },
-          { type: 'h3', text: 'sample: a random peek' },
-          {
-            type: 'p',
-            text: 'The top of a file may not be typical (it could be sorted). `sample` picks random rows. `random_state=` makes it repeatable.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import io
-import pandas as pd
-
-text = """name,maths
-Aman,85
-Ankit,90
-Neha,78
-Rohit,92
-Priya,66
-Sana,70
-"""
-df = pd.read_csv(io.StringIO(text))
-
-print(df.sample(2, random_state=1))`,
           },
         ],
       },
@@ -9514,63 +9333,6 @@ print(df.describe())`,
             type: 'p',
             text: 'Notice `count` for maths is **5**, not 6: `describe` skips missing values. That is a quick way to notice gaps.',
           },
-          { type: 'h3', text: 'Text columns and rounding' },
-          {
-            type: 'p',
-            text: 'By default only numeric columns are shown. `include="object"` describes the text columns, and `.round(1)` tidies the numbers.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import io
-import pandas as pd
-
-text = """name,city,age,maths,science
-Aman,Delhi,20,85,78
-Ankit,Mumbai,22,90,88
-Neha,Delhi,21,78,
-Rohit,Pune,23,92,95
-Priya,Mumbai,20,66,70
-Sana,Pune,22,,81
-"""
-df = pd.read_csv(io.StringIO(text))
-
-print(df.describe(include="object"))
-print()
-print(df.describe().round(1))
-print()
-print(df["maths"].describe())`,
-          },
-          {
-            type: 'ul',
-            items: [
-              'For text, `describe` gives `count`, `unique` (different values), `top` (most common) and `freq` (how often the top one appears).',
-              '`df["maths"].describe()` summarises **one column**.',
-            ],
-          },
-          { type: 'h3', text: 'Single statistics' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import io
-import pandas as pd
-
-text = """name,city,age,maths,science
-Aman,Delhi,20,85,78
-Ankit,Mumbai,22,90,88
-Neha,Delhi,21,78,
-Rohit,Pune,23,92,95
-Priya,Mumbai,20,66,70
-Sana,Pune,22,,81
-"""
-df = pd.read_csv(io.StringIO(text))
-
-print(df["maths"].mean())
-print(df["maths"].median())
-print(df["maths"].min(), df["maths"].max())
-print(df["maths"].count())
-print(df[["maths", "science"]].mean())`,
-          },
         ],
       },
       {
@@ -9641,75 +9403,6 @@ print(df["age"].value_counts().sort_index())`,
               ['`df.duplicated().sum()`', 'how many rows are exact copies of an earlier row'],
             ],
           },
-          { type: 'h3', text: 'Duplicate rows' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import io
-import pandas as pd
-
-text = """name,maths
-Aman,85
-Ankit,90
-Aman,85
-"""
-df = pd.read_csv(io.StringIO(text))
-
-print(df.duplicated())
-print(df.duplicated().sum())
-print(df.drop_duplicates())`,
-          },
-        ],
-      },
-      {
-        id: 's19-first-look',
-        title: 'Example: a first look at a new file',
-        blocks: [
-          {
-            type: 'p',
-            text: 'A new file arrives. Here is the routine most analysts follow, every time. Run it and read each part.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import io
-import pandas as pd
-
-text = """order_id,item,qty,price,city
-101,pen,10,5,Delhi
-102,book,2,350,Mumbai
-103,bag,1,800,Delhi
-104,pen,5,5,Pune
-105,book,,350,Pune
-106,bag,2,800,Mumbai
-"""
-df = pd.read_csv(io.StringIO(text))
-
-print("1. Shape:", df.shape)
-print()
-print("2. First rows")
-print(df.head(3))
-print()
-print("3. Types and gaps")
-df.info()
-print()
-print("4. Numbers")
-print(df[["qty", "price"]].describe().round(1))
-print()
-print("5. Missing per column")
-print(df.isna().sum())
-print()
-print("6. Items sold")
-print(df["item"].value_counts())`,
-          },
-          {
-            type: 'ul',
-            items: [
-              'The routine is always: **shape, head, info, describe, missing, value_counts**.',
-              '`info` shows `qty` has 5 of 6 values, so order 105 has no quantity. We found a problem before doing any analysis.',
-              '`value_counts` shows `pen`, `book` and `bag` each appear twice.',
-            ],
-          },
         ],
       },
       {
@@ -9752,7 +9445,6 @@ df.to_csv("students_out.csv", index=False)   # on your computer: saves a file`,
             items: [
               '**A wrong path.** `FileNotFoundError`: check the folder, the spelling and the extension.',
               '**A wrong separator.** The whole table is one wide column: add `sep=";"` or `sep="\\t"`.',
-              '**No header line** but forgetting `header=None`: the first row of data becomes the column names.',
               '**Missing `openpyxl`.** `read_excel` fails with an `ImportError`.',
               '**Writing `df.info` without brackets.** `df.info` is the method itself; you need `df.info()`.',
               '**Printing `info()`.** `print(df.info())` shows `None` at the end, because `info` prints by itself. Just call `df.info()`.',
@@ -9800,12 +9492,13 @@ bag,800,5
           },
           {
             type: 'code',
-            label: 'Your turn: read this text with a semicolon separator and no title line, naming the columns "city" and "temp"',
+            label: 'Your turn: read this semicolon text and print only the temp column',
             runnable: true,
             code: raw`import io
 import pandas as pd
 
-text = """Delhi;31
+text = """city;temp
+Delhi;31
 Mumbai;29
 Pune;27
 """
@@ -9838,9 +9531,9 @@ Neha,78,
               'Print its `shape`, `head(3)`, `tail(3)`, `info()` and `describe()`. Write down what each one told you.',
               'Find out how many values are missing in each column, and the number of different cities with `nunique`.',
               'Use `value_counts` to see which city has the most students.',
-              'Load the file again with `usecols` to keep only name and marks, and again with `index_col="name"`.',
+              'Load the file again with `usecols` to keep only name and marks.',
               'Save the table as an Excel file with `to_excel` (install `openpyxl` first), then read it back with `read_excel`.',
-              'Revise: `read_csv`, `sep`, `header`, `index_col`, `usecols`, `na_values`, `read_excel`, `sheet_name`, `head`, `info`, `describe`.',
+              'Revise: `read_csv`, `sep`, `usecols`, `read_excel`, `head`, `info`, `describe`.',
             ],
           },
           {
