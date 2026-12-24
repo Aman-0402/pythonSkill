@@ -12,7 +12,6 @@ export default [
   [`Which is usually the better typical value for skewed money data?`, `The median`, [`The mean`, `The maximum`, `The sum`], `It is not pulled by a few huge orders.`],
   [`In our shop, which category had the fewest orders but the most revenue?`, `Gadgets`, [`Stationery`, `Books`, `Bags`], `Counting orders and counting money tell different stories.`],
   [`Why look at the count next to an average?`, `An average of a few rows is a weak fact`, [`To make the table wider`, `Because mean needs it`, `To remove blanks`], `Small groups mislead.`],
-  [`What does resample("MS").sum() do on a date index?`, `Totals the values for each month`, [`Sorts the months`, `Removes the months`, `Picks a random month`], `"D" is daily and "W" is weekly.`],
   [`What should an EDA end with?`, `A short written summary`, [`A deleted file`, `Only a chart`, `A new dataset`], `Findings, problems and next steps.`],
   [`Should you fill missing ratings with made-up values?`, `No, leave them blank and say so`, [`Yes, always use 5`, `Yes, always use 0`, `Yes, use random numbers`], `Inventing data gives false results.`],
   [`What does nunique() help you spot?`, `Useless columns and identifiers`, [`Missing values only`, `The largest value`, `The chart type`], `One value is useless and all different is an id.`],

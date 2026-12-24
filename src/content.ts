@@ -12484,69 +12484,6 @@ print(df.pivot_table(index="city", columns="category", values="amount", aggfunc=
             type: 'p',
             text: 'A surprise worth noticing: **Gadgets are the fewest orders but the biggest share of the money**. Counting orders and counting rupees tell different stories. This is why EDA looks at the data from several sides.',
           },
-          { type: 'h3', text: 'Does a discount lead to a better rating?' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`${SHOP}
-orders = make_orders()
-df = orders.drop_duplicates().copy()
-df = df[df["qty"] <= 20].copy()
-
-print(df.groupby("discount")["rating"].agg(["count", "mean"]).round(2))
-print()
-print(df[["qty", "price", "discount", "rating"]].corr().round(2))`,
-          },
-          {
-            type: 'p',
-            text: 'The averages hardly move and the correlations are close to 0. In this data a discount does **not** change the rating. Noting "no relationship" is a result too. (This data is random, so you will not find strong links in it; real data usually has some.)',
-          },
-          {
-            type: 'note',
-            tone: 'warn',
-            title: 'Small groups mislead',
-            text: 'Always look at the `count` next to an average. An average of 3 rows is a weak fact.',
-          },
-        ],
-      },
-      {
-        id: 's26-time',
-        title: 'Step 7: over time',
-        blocks: [
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`${SHOP}
-import matplotlib.pyplot as plt
-
-orders = make_orders()
-df = orders.drop_duplicates().copy()
-df = df[df["qty"] <= 20].copy()
-df["amount"] = df["qty"] * df["price"] * (1 - df["discount"] / 100)
-
-monthly = df.set_index("date")["amount"].resample("MS").sum()
-print(monthly.round(0))
-
-fig, axes = plt.subplots(1, 2, figsize=(12, 4))
-monthly.plot(ax=axes[0], marker="o")
-axes[0].set_title("Revenue per month")
-axes[0].set_ylabel("Rupees")
-
-df["weekday"] = df["date"].dt.day_name()
-order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
-df.groupby("weekday")["order_id"].count().reindex(order).plot(kind="bar", ax=axes[1], color="orange")
-axes[1].set_title("Orders per weekday")
-plt.tight_layout()
-plt.show()`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`set_index("date")` then `resample("MS").sum()` totals the amount for each **month start**. (`"D"` is daily, `"W"` weekly.)',
-              '`dt.day_name()` turns dates into weekday names, and `reindex(order)` puts them in calendar order.',
-              'Look for a **trend** (going up or down), **seasons** (the same dip every year) and **spikes** worth explaining.',
-            ],
-          },
         ],
       },
       {
@@ -12583,38 +12520,6 @@ print(f"Orders with no rating: {df['rating'].isna().sum()}")`,
           {
             type: 'p',
             text: 'A good EDA summary has: how much data and what you removed; the most important numbers; two or three patterns; the problems that remain; and **what to do next**.',
-          },
-        ],
-      },
-      {
-        id: 's26-tools',
-        title: 'Two shortcuts for a first look',
-        blocks: [
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`${SHOP}
-orders = make_orders()
-
-print(orders.describe(include="all").T.round(1).head(12))
-print()
-print(orders.nunique())
-print()
-print((orders.isna().mean() * 100).round(1))`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`describe(include="all")` summarises every column, text and numbers; `.T` turns it on its side so it fits.',
-              '`nunique()` counts the different values in each column: a column with 1 value is useless; a column that is different on every row (like `order_id`) is an identifier.',
-              '`isna().mean() * 100` gives the **percent missing** per column.',
-            ],
-          },
-          {
-            type: 'note',
-            tone: 'tip',
-            title: 'Automatic reports',
-            text: 'Tools such as `ydata-profiling` or `sweetviz` build a whole EDA report from one line. They are handy for a first glance, but learn to do it by hand first: the tool cannot decide what the numbers **mean**.',
           },
         ],
       },
@@ -12718,7 +12623,7 @@ df["city"] = df["city"].str.strip().str.title()
               'Find **three more questions** the data can answer (for example: which weekday has the biggest orders?) and answer them.',
               'Pick a small real CSV (a list of sources is in the next lesson) and do steps 2 to 4 on it: size, types, blanks, duplicates, odd values.',
               'Write a 5-line summary of what you found.',
-              'Revise: the eight EDA steps, `info`, `describe`, `isna`, `duplicated`, `value_counts`, `groupby`, `corr`, `resample`.',
+              'Revise: the eight EDA steps, `info`, `describe`, `isna`, `duplicated`, `value_counts`, `groupby`, `corr`.',
             ],
           },
           {
