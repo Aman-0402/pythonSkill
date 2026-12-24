@@ -223,6 +223,7 @@ function LessonEnd({ index }: { index: number }) {
   return (
     <nav className="lesson-end" aria-label="What next">
       <Link href="/contents" className="lesson-end-btn">← Contents</Link>
+      <Link href={`/quiz/${lessons[index].slug}`} className="lesson-end-btn lesson-end-quiz">Take the full quiz →</Link>
       {next && !isLocked(index + 1) && (
         <Link href={`/contents/${next.slug}`} className="lesson-end-btn lesson-end-next">
           Next: Session {index + 2}, {next.title} →

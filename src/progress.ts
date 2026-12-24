@@ -24,6 +24,31 @@ export function saveSlide(slug: string, slide: string, pct: number, finished: bo
   }
 }
 
+// Best and latest score of the full quiz of each session.
+export type QuizScore = { best: number; last: number; total: number }
+const SCORES = 'quiz-scores'
+
+export function readScores(): Record<string, QuizScore> {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SCORES) || '{}')
+    return saved && typeof saved === 'object' ? saved : {}
+  } catch {
+    return {}
+  }
+}
+
+// a score is a percentage of the questions in that attempt; the best one is kept
+export function saveScore(slug: string, right: number, total: number) {
+  try {
+    const all = readScores()
+    const pct = Math.round((right / total) * 100)
+    all[slug] = { best: Math.max(pct, all[slug]?.best ?? 0), last: pct, total }
+    localStorage.setItem(SCORES, JSON.stringify(all))
+  } catch {
+    /* storage blocked */
+  }
+}
+
 export function clearProgress() {
   try {
     localStorage.removeItem(KEY)

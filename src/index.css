@@ -1094,3 +1094,14 @@ body { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; 
 .try-verdict { margin: 10px 0 0; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
 .try-verdict.ok { background: #dcfce7; color: #14532d; }
 .try-verdict.no { background: #fef3c7; color: #78350f; }
+
+/* full quiz page */
+.fullquiz { padding-bottom: 80px; max-width: 880px; }
+.fullquiz-missed { padding: 18px 22px; background: #fff; border: 2px solid rgba(16, 32, 58, 0.14); border-radius: 14px; }
+.fullquiz-missed h2 { margin: 0 0 10px; font-size: 1.2rem; }
+.fullquiz-missed ol { margin: 0; padding-left: 22px; display: grid; gap: 16px; }
+.fullquiz-missed p { margin: 4px 0; }
+.fq-q { font-weight: 700; white-space: pre-wrap; }
+.fq-why { color: #35506f; }
+.lesson-end-quiz { background: #fef3c7; border-color: #f59e0b; color: #78350f; }
+.topic-score { position: absolute; right: 16px; bottom: 14px; padding: 2px 10px; font: 700 0.8rem var(--mono); color: #78350f; background: #fef3c7; border-radius: 999px; }

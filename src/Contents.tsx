@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from './router'
 import { lessons } from './content'
 import { isLocked } from './lock'
-import { clearProgress, readProgress } from './progress'
+import { clearProgress, readProgress, readScores } from './progress'
 
 // the course in stages, by session number
 const stages = [
@@ -18,6 +18,7 @@ const stages = [
 
 export default function Contents() {
   const [progress, setProgress] = useState(readProgress)
+  const [scores] = useState(readScores)
   const finished = lessons.filter((l) => progress[l.slug]?.done).length
   const started = Object.keys(progress).length > 0
 
@@ -90,6 +91,7 @@ export default function Contents() {
                   <span className="topic-no">Session {i + 1}</span>
                 </div>
                 {read?.done && <span className="topic-tick" title="Finished">✓</span>}
+                {scores[t.slug] && <span className="topic-score" title="Best score in the full quiz">Quiz {scores[t.slug].best}%</span>}
                 <h2>{t.title}</h2>
                 <p>{t.summary}</p>
                 {inProgress && (

@@ -3,12 +3,15 @@ import { Code } from './Highlight'
 import after from '../scripts/quiz-data/after.json'
 
 // A quiz question in scripts/quiz-data/sN.mjs: [question, right answer, [wrong answers], explanation, optional check code]
-type Question = [string, string, string[], string, string?]
+export type Question = [string, string, string[], string, string?]
 
 // The question files load only when a quiz slide needs them, so they stay out of the main bundle.
 const banks = import.meta.glob<{ default: Question[] }>('../scripts/quiz-data/s*.mjs')
 
-const shuffle = <T,>(items: T[]) => {
+// every question of a session, for the full quiz page
+export const loadBank = (session: number) => banks[`../scripts/quiz-data/s${session}.mjs`]?.().then((m) => m.default)
+
+export const shuffle = <T,>(items: T[]) => {
   const out = [...items]
   for (let i = out.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
@@ -50,7 +53,7 @@ function pickSet(session: number, all: Question[], progress: number, before: str
 }
 
 // answers such as [1, 2, 3], {'a': 1} or df.head() read better in the code font
-const looksLikeCode = (o: string) => /^[[({'"]|[\w\])]\(|\w\.\w+\(|^\w+\s*=[^=]|^-?\d+(\.\d+)?$/.test(o) && !/^[A-Z][a-z]+ [a-z]/.test(o)
+export const looksLikeCode = (o: string) => /^[[({'"]|[\w\])]\(|\w\.\w+\(|^\w+\s*=[^=]|^-?\d+(\.\d+)?$/.test(o) && !/^[A-Z][a-z]+ [a-z]/.test(o)
 
 type Shown = { question: string; right: string; why: string; options: string[] }
 const show = (q: Question): Shown => ({ question: q[0], right: q[1], why: q[3], options: shuffle([q[1], ...q[2]]) })
