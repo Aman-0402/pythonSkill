@@ -22,6 +22,7 @@ const Contents = page(loadContents)
 const Lesson = page(() => import('./Lesson'))
 const Practice = page(() => import('./Practice'))
 const FullQuiz = page(() => import('./FullQuiz'))
+const CheatSheets = page(() => import('./CheatSheets'))
 
 function App() {
   const path = usePath().replace(/\/+$/, '')
@@ -35,7 +36,7 @@ function App() {
   return (
     <>
       <Suspense fallback={<Loader />}>
-        {path === '/contents' ? <Contents /> : path === '/practice' ? <Practice /> : path.startsWith('/quiz/') ? <FullQuiz slug={path.slice('/quiz/'.length)} /> : path.startsWith('/contents/') ? <Lesson slug={path.slice('/contents/'.length)} /> : <Landing />}
+        {path === '/contents' ? <Contents /> : path === '/practice' ? <Practice /> : path === '/cheatsheets' ? <CheatSheets /> : path.startsWith('/quiz/') ? <FullQuiz slug={path.slice('/quiz/'.length)} /> : path.startsWith('/contents/') ? <Lesson slug={path.slice('/contents/'.length)} /> : <Landing />}
       </Suspense>
       <Draw />
     </>

@@ -46,6 +46,7 @@ export default function Contents() {
                 </Link>
               )}
               <Link href="/practice" className="hero-secondary">Practice files</Link>
+              <Link href="/cheatsheets" className="hero-secondary">Cheat sheets</Link>
             </div>
             {started && (
               <div className="contents-progress">
