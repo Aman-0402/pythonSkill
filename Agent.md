@@ -474,6 +474,7 @@ The code font (JetBrains Mono) turns `>=`, `!=` and `==` into single symbols. Le
 130. **Grouping and Aggregation (session 21)**, rule "remove extra and hard": removed grouping by two columns, your own calculation, transform, looping over groups, top one in each group, crosstab, and the sales summary example. 17 slides became 10. Mistakes, homework and revise line updated. Quiz `s21.mjs`: 10 questions (5 removed). PDF and CSV not regenerated.
 131. Grouping and Aggregation (session 21): the pivot_table note no longer mentions unstack.
 132. **Sorting, Merging and Joining (session 22)**, rule "remove extra and hard": removed more sorting tools, rank, mismatched columns, axis=1, indicator, two keys, suffixes, join, one to many, apply (three slides), and the class report example. 21 slides became 8. Practice box now adds a tax column with plain maths; mistakes and homework updated. Quiz `s22.mjs`: 9 questions (7 removed). PDF and CSV not regenerated.
+133. **Matplotlib (session 23)**, rule "remove extra and hard": removed horizontal bars with labels, grouped bars, colour by value, subplots, charts straight from pandas, and the report picture example. 18 slides became 12. Mistakes, homework and revise line updated. Quiz `s23.mjs`: 13 questions (3 removed). PDF and CSV not regenerated.
 
 ## Gotchas and lessons learned
 

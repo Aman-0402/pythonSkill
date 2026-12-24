@@ -11216,7 +11216,7 @@ df = pd.DataFrame({"amount": [500, 300, 150, 900]})
             head: ['Chart', 'Call', 'Best for'],
             rows: [
               ['Line', '`plt.plot`', 'change over time (sales per month)'],
-              ['Bar', '`plt.bar`, `plt.barh`', 'compare categories (marks per student)'],
+              ['Bar', '`plt.bar`', 'compare categories (marks per student)'],
               ['Pie', '`plt.pie`', 'parts of a whole (share of each item)'],
               ['Histogram', '`plt.hist`', 'how values are spread (how many scored 60-70)'],
               ['Scatter', '`plt.scatter`', 'two numbers against each other (hours studied vs marks)'],
@@ -11362,52 +11362,6 @@ plt.show()`,
               '`color` can be one colour or a **list** of colours, one per bar.',
             ],
           },
-          { type: 'h3', text: 'Horizontal bars, and a number on each bar' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import matplotlib.pyplot as plt
-
-names = ["Aman", "Ankit", "Neha", "Rohit", "Priya"]
-maths = [85, 90, 78, 92, 66]
-colors = ["green" if m >= 80 else "orange" for m in maths]
-
-bars = plt.barh(names, maths, color=colors)
-plt.bar_label(bars)
-plt.title("Maths marks (green = 80 or more)")
-plt.xlabel("Marks")
-plt.show()`,
-          },
-          {
-            type: 'p',
-            text: '`barh` makes the bars lie down, which is easier to read when the names are long. `bar_label` prints the value at the end of each bar. A list comprehension picked a colour for each bar.',
-          },
-          { type: 'h3', text: 'Two bars per student (grouped)' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-import matplotlib.pyplot as plt
-
-names = ["Aman", "Ankit", "Neha", "Rohit"]
-maths = [85, 90, 78, 92]
-science = [78, 88, 70, 95]
-
-x = np.arange(len(names))
-w = 0.35
-
-plt.bar(x - w / 2, maths, w, label="Maths")
-plt.bar(x + w / 2, science, w, label="Science")
-plt.xticks(x, names)
-plt.legend()
-plt.title("Maths and Science")
-plt.ylabel("Marks")
-plt.show()`,
-          },
-          {
-            type: 'p',
-            text: 'We placed the bars by number (`x`), moved the two sets left and right by half a bar width, and then wrote the names back with `plt.xticks(x, names)`.',
-          },
         ],
       },
       {
@@ -11541,143 +11495,6 @@ plt.show()`,
               'A cloud with no pattern means the two are not related.',
             ],
           },
-          { type: 'h3', text: 'Colour by value' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import matplotlib.pyplot as plt
-
-hours = [1, 2, 3, 4, 5, 6, 7, 8]
-marks = [35, 45, 50, 58, 65, 72, 80, 88]
-
-plt.scatter(hours, marks, c=marks, cmap="viridis", s=100)
-plt.colorbar(label="Marks")
-plt.title("Colour follows the marks")
-plt.xlabel("Hours")
-plt.ylabel("Marks")
-plt.show()`,
-          },
-        ],
-      },
-      {
-        id: 's24-sub',
-        title: 'Several charts together: subplots',
-        blocks: [
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import matplotlib.pyplot as plt
-
-months = ["Jan", "Feb", "Mar", "Apr"]
-sales = [100, 120, 90, 150]
-items = ["Pens", "Books", "Bags"]
-share = [50, 30, 20]
-
-fig, axes = plt.subplots(1, 2, figsize=(10, 4))
-
-axes[0].plot(months, sales, marker="o", color="green")
-axes[0].set_title("Sales by month")
-axes[0].set_xlabel("Month")
-axes[0].set_ylabel("Sales")
-
-axes[1].bar(items, share, color=["#2563eb", "#f59e0b", "#10b981"])
-axes[1].set_title("Share by item")
-
-fig.suptitle("Shop report")
-plt.tight_layout()
-plt.show()`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`plt.subplots(1, 2)` makes a figure with **1 row and 2 columns** of charts.',
-              '`fig` is the whole picture; `axes` holds the individual charts: `axes[0]`, `axes[1]`.',
-              'On an `axes` object the methods are `set_title`, `set_xlabel`, `set_ylabel` (not `title`, `xlabel`).',
-              '`figsize=(10, 4)` is the width and height in inches.',
-              '`fig.suptitle` adds one heading over everything. `plt.tight_layout()` stops labels overlapping.',
-            ],
-          },
-          {
-            type: 'p',
-            text: 'There are two ways to draw: the quick `plt.plot(...)` style we used first, and this **`fig, ax`** style, which is better the moment you have more than one chart.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import matplotlib.pyplot as plt
-
-fig, ax = plt.subplots(figsize=(6, 4))
-ax.plot([1, 2, 3, 4], [2, 4, 3, 5], marker="o")
-ax.set_title("One chart, the ax way")
-ax.set_xlabel("x")
-ax.set_ylabel("y")
-ax.annotate("highest", xy=(4, 5), xytext=(2.5, 4.8), arrowprops={"arrowstyle": "->"})
-plt.show()`,
-          },
-          {
-            type: 'p',
-            text: '`annotate` writes a note with an arrow pointing at a spot (`xy`), placing the text at `xytext`.',
-          },
-        ],
-      },
-      {
-        id: 's24-pandas',
-        title: 'Charts straight from pandas',
-        blocks: [
-          {
-            type: 'p',
-            text: 'A DataFrame can draw charts itself with `.plot`, using Matplotlib underneath. Your column names become the labels.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-import matplotlib.pyplot as plt
-
-df = pd.DataFrame({
-    "month": ["Jan", "Feb", "Mar", "Apr"],
-    "sales": [100, 120, 90, 150],
-    "cost":  [70, 80, 75, 90],
-})
-
-df.plot(x="month", y=["sales", "cost"], kind="bar", title="Sales and cost")
-plt.ylabel("Amount")
-plt.show()`,
-          },
-          {
-            type: 'table',
-            head: ['kind=', 'Chart'],
-            rows: [
-              ['`"line"` (default)', 'line chart'],
-              ['`"bar"`, `"barh"`', 'bar charts'],
-              ['`"pie"`', 'pie chart (give `y="column"`)'],
-              ['`"hist"`', 'histogram'],
-              ['`"scatter"`', 'scatter plot (give `x=` and `y=`)'],
-              ['`"box"`', 'box plot'],
-            ],
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-import matplotlib.pyplot as plt
-
-df = pd.DataFrame({
-    "name":  ["Aman", "Ankit", "Neha", "Rohit", "Priya", "Sana"],
-    "city":  ["Delhi", "Mumbai", "Delhi", "Pune", "Mumbai", "Pune"],
-    "maths": [85, 90, 78, 92, 66, 74],
-})
-
-avg = df.groupby("city")["maths"].mean()
-avg.plot(kind="bar", color="orange", title="Average maths by city")
-plt.ylabel("Marks")
-plt.xticks(rotation=0)
-plt.show()`,
-          },
-          {
-            type: 'p',
-            text: 'This is the common pattern: **group, then plot**. `plt.xticks(rotation=0)` keeps the city names straight (use `rotation=45` for long names).',
-          },
         ],
       },
       {
@@ -11716,52 +11533,6 @@ plt.show()`,
         ],
       },
       {
-        id: 's24-example',
-        title: 'Example: a report picture',
-        blocks: [
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-import matplotlib.pyplot as plt
-
-sales = pd.DataFrame({
-    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-    "pens":  [40, 45, 38, 50, 55, 60],
-    "books": [20, 25, 30, 28, 35, 40],
-    "bags":  [10, 8, 12, 15, 11, 18],
-})
-sales["total"] = sales[["pens", "books", "bags"]].sum(axis=1)
-
-fig, axes = plt.subplots(1, 2, figsize=(11, 4))
-
-axes[0].plot(sales["month"], sales["total"], marker="o", color="#2563eb")
-axes[0].set_title("Total sales per month")
-axes[0].set_ylabel("Items sold")
-axes[0].grid(True, alpha=0.3)
-
-axes[1].pie(sales[["pens", "books", "bags"]].sum(), labels=["Pens", "Books", "Bags"],
-            autopct="%1.0f%%", startangle=90)
-axes[1].set_title("Share of items (Jan to Jun)")
-
-fig.suptitle("Shop report, first half of the year")
-plt.tight_layout()
-plt.show()
-
-best = sales.loc[sales["total"].idxmax(), "month"]
-print("Best month:", best)`,
-          },
-          {
-            type: 'ul',
-            items: [
-              'A DataFrame feeds the chart: columns become the data.',
-              'A line shows the **trend**, a pie shows the **share**: one picture, two answers.',
-              'We also printed the best month, because a chart and a sentence together are stronger than either alone.',
-            ],
-          },
-        ],
-      },
-      {
         id: 's24-mistakes',
         title: 'Common mistakes',
         blocks: [
@@ -11774,8 +11545,7 @@ print("Best month:", best)`,
               '**Calling `savefig` after `show`** and saving an empty picture.',
               '**A bar chart that does not start at 0.** It exaggerates small differences.',
               '**Too many slices in a pie.** Use a bar chart.',
-              '**Overlapping labels.** Use `plt.xticks(rotation=45)`, `barh`, or `plt.tight_layout()`.',
-              '**Mixing `plt.title` and `ax.set_title`.** On an `ax` use `set_title`, `set_xlabel`, `set_ylabel`.',
+              '**Overlapping labels.** Use `plt.xticks(rotation=45)` or `plt.tight_layout()`.',
             ],
           },
           {
@@ -11853,10 +11623,9 @@ marks = [35, 48, 52, 55, 61, 63, 66, 70, 72, 75, 78, 81, 85, 90, 94]
               'Make a table of **6 months** of sales for two products. Draw a **line chart** with both lines, a legend, axis labels and a title.',
               'Draw a **bar chart** of the total of each product, and a **pie chart** of their share.',
               'Draw a **histogram** of 30 marks (type them or use `default_rng(1).integers(30, 100, 30)`), and mark the average with `axvline`.',
-              'Draw a **scatter plot** of hours studied against marks, coloured by marks.',
-              'Put two of these side by side with `plt.subplots(1, 2)` and a `suptitle`.',
+              'Draw a **scatter plot** of hours studied against marks.',
               'Save your favourite chart as `report.png` with `dpi=200` on your computer.',
-              'Revise: `plot`, `bar`, `barh`, `pie`, `hist`, `scatter`, `title`, `xlabel`, `ylabel`, `legend`, `grid`, `subplots`, `savefig`, `df.plot`.',
+              'Revise: `plot`, `bar`, `pie`, `hist`, `scatter`, `title`, `xlabel`, `ylabel`, `legend`, `grid`, `savefig`.',
             ],
           },
           {
