@@ -104,7 +104,7 @@ for (let n = 1; n <= lessons.length; n++) {
     continue
   }
   fs.mkdirSync(outDir, { recursive: true })
-  const name = `Session ${n} - ${lessons[n - 1].title}.csv`
+  const name = `Session ${n} - ${lessons[n - 1].title.replace(/:/g, "")}.csv`
   fs.writeFileSync(path.join(outDir, name), '\ufeff' + [HEADER.map(csvCell).join(','), ...rows].join('\r\n') + '\r\n') // starts with a UTF-8 BOM, like the template
   console.log(`  wrote "Quiz in CSV/${name}": ${rows.length} questions; right answers by letter ${JSON.stringify(tally)}`)
 }
