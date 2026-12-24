@@ -13116,9 +13116,7 @@ df = pd.DataFrame({"name": ["Aman", "Neha", "Rohit", "Priya"], "marks": [45, 70,
             rows: [
               ['1', 'Which category earns the most, and is it also the most ordered?', '`groupby`, bar chart'],
               ['2', 'Which city brings the most revenue?', '`groupby`, bar chart'],
-              ['3', 'How does revenue change month by month?', '`groupby("month")`, line chart'],
-              ['4', 'Do discounts change how much people buy, or their rating?', '`groupby("discounted")`, box plot'],
-              ['5', 'How do customers pay?', '`value_counts`, pie or bar'],
+              ['3', 'How do customers pay?', '`value_counts`, pie or bar'],
             ],
           },
           {
@@ -13208,93 +13206,6 @@ plt.show()`,
         ],
       },
       {
-        id: 's28-q3',
-        title: 'Question 3: revenue over the months',
-        blocks: [
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`${SHOP}
-${CLEAN}
-import matplotlib.pyplot as plt
-
-orders = clean_orders(make_orders())
-
-monthly = orders.groupby("month").agg(revenue=("amount", "sum"), orders=("order_id", "count"))
-monthly["change_%"] = (monthly["revenue"].pct_change() * 100).round(1)
-print(monthly.round(0))
-
-fig, ax = plt.subplots(figsize=(8, 4))
-ax.plot(monthly.index, monthly["revenue"], marker="o", color="#7c3aed")
-best = monthly["revenue"].idxmax()
-ax.annotate("best month", xy=(best, monthly.loc[best, "revenue"]),
-            xytext=(0, 12), textcoords="offset points", ha="center")
-ax.set_title("Revenue per month")
-ax.set_ylabel("Rupees")
-ax.grid(True, alpha=0.3)
-plt.tight_layout()
-plt.show()
-
-print()
-print("Best month:", best, " Weakest month:", monthly["revenue"].idxmin())`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`pct_change()` gives the **percent change** from the previous month. The first month has no previous one, so it shows `NaN`.',
-              'The line goes **up and down** rather than climbing: there is no steady growth in this data. Do not invent a trend that is not there.',
-              'With only 6 months we cannot say anything about **seasons**. Say so in the report.',
-            ],
-          },
-        ],
-      },
-      {
-        id: 's28-q4',
-        title: 'Question 4: do discounts matter?',
-        blocks: [
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`${SHOP}
-${CLEAN}
-import numpy as np
-import matplotlib.pyplot as plt
-
-orders = clean_orders(make_orders())
-orders["discounted"] = np.where(orders["discount"] > 0, "Discounted", "Full price")
-
-summary = orders.groupby("discounted").agg(
-    orders=("order_id", "count"),
-    avg_qty=("qty", "mean"),
-    avg_amount=("amount", "mean"),
-    avg_rating=("rating", "mean"),
-    ratings=("rating", "count"),
-).round(2)
-print(summary)
-
-fig, axes = plt.subplots(1, 3, figsize=(13, 4))
-orders.boxplot(column="qty", by="discounted", ax=axes[0])
-orders.boxplot(column="amount", by="discounted", ax=axes[1])
-orders.boxplot(column="rating", by="discounted", ax=axes[2])
-for ax in axes:
-    ax.set_xlabel("")
-plt.suptitle("Discounted and full-price orders")
-plt.tight_layout()
-plt.show()`,
-          },
-          {
-            type: 'p',
-            text: '**Insight:** the average quantity is almost the same (about 3 items) for discounted and full-price orders, and the amount and rating differ only a little, while the boxes overlap almost completely. In this data, a discount does **not** clearly bring bigger orders or happier customers. A careful sentence: "we found no clear effect of discounts on order size or rating". Never write more than the data shows.',
-          },
-          {
-            type: 'note',
-            tone: 'warn',
-            title: 'No effect is a finding',
-            text: 'Do not hunt for a pattern until you find one. "We checked and found nothing" is a useful result: it may save the shop money on discounts.',
-          },
-        ],
-      },
-      {
         id: 's28-q5',
         title: 'Question 5: how do customers pay?',
         blocks: [
@@ -13328,80 +13239,6 @@ plt.show()`,
           {
             type: 'p',
             text: '**Insight:** about half of the orders are paid by **UPI**, then Card, then Cash, and UPI is the top method in every city, though the mix changes (Cash is about 29% in Mumbai but about 9% in Pune). `div(..., axis=0)` turned the counts into row percentages so the cities (with different sizes) can be compared fairly.',
-          },
-        ],
-      },
-      {
-        id: 's28-corr',
-        title: 'One more look: relationships',
-        blocks: [
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`${SHOP}
-${CLEAN}
-import seaborn as sns
-import matplotlib.pyplot as plt
-
-orders = clean_orders(make_orders())
-
-corr = orders[["qty", "price", "discount", "rating", "amount"]].corr()
-print(corr.round(2))
-
-sns.set_theme()
-sns.heatmap(corr, annot=True, fmt=".2f", cmap="coolwarm", vmin=-1, vmax=1)
-plt.title("Correlation of the number columns")
-plt.show()`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`amount` is strongly linked to `price` and `qty`, but that is **by construction** (we made `amount` from them). Do not report it as a discovery.',
-              '`rating` has almost no link to anything: price, discount and quantity do not explain it.',
-              'A heatmap answers "is there anything surprising?" in one glance.',
-            ],
-          },
-        ],
-      },
-      {
-        id: 's28-dashboard',
-        title: 'One picture for the report',
-        blocks: [
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`${SHOP}
-${CLEAN}
-import matplotlib.pyplot as plt
-
-orders = clean_orders(make_orders())
-
-fig, axes = plt.subplots(2, 2, figsize=(11, 8))
-
-orders.groupby("category")["amount"].sum().sort_values().plot(kind="barh", ax=axes[0, 0], color="#10b981")
-axes[0, 0].set_title("Revenue by category (Rs)")
-axes[0, 0].set_ylabel("")
-
-orders.groupby("city")["amount"].sum().sort_values(ascending=False).plot(kind="bar", ax=axes[0, 1], color="#2563eb")
-axes[0, 1].set_title("Revenue by city (Rs)")
-axes[0, 1].set_xlabel("")
-axes[0, 1].tick_params(axis="x", rotation=0)
-
-orders.groupby("month")["amount"].sum().plot(marker="o", ax=axes[1, 0], color="#7c3aed")
-axes[1, 0].set_title("Revenue by month (Rs)")
-axes[1, 0].set_xlabel("")
-
-orders["payment"].value_counts().plot(kind="pie", ax=axes[1, 1], autopct="%1.0f%%")
-axes[1, 1].set_title("Payment methods")
-axes[1, 1].set_ylabel("")
-
-fig.suptitle("Online shop, January to June 2024", fontsize=14)
-plt.tight_layout()
-plt.show()`,
-          },
-          {
-            type: 'p',
-            text: 'Four small charts with titles that **say what they show**, one overall heading and consistent colours make a strong summary picture for a report.',
           },
         ],
       },
@@ -13485,7 +13322,6 @@ print(f"4. {upi:.0f}% of orders are paid by UPI.")`,
               '**Reporting numbers you typed by hand.** Print them from the data with f-strings.',
               '**Showing only counts or only totals.** Show both, they can disagree.',
               '**Claiming a trend from 6 points.** Say what you can and cannot see.',
-              '**Reporting a built-in link** (like `amount` and `price`) as a discovery.',
               '**Forgetting the limits.** Every dataset has them.',
               '**Too many charts.** Four good ones beat fourteen random ones.',
             ],
@@ -13538,11 +13374,10 @@ orders = clean_orders(make_orders())
             items: [
               'Load your **clean file** from part 1 in a notebook.',
               'Answer each of your **3 to 5 questions**: calculate, chart, then write one sentence with a number.',
-              'Make at least **4 charts**, each with a title, axis labels and units, and use at least 3 different kinds (bar, line, histogram, box, scatter, heatmap).',
-              'Build one **summary figure** with `subplots`.',
+              'Make at least **4 charts**, each with a title, axis labels and units, and use at least 3 different kinds (bar, line, pie, histogram).',
               'Let the code print a **KEY INSIGHTS** list using f-strings.',
               'Write a **limits** paragraph and 2 or 3 **next steps**.',
-              'Revise: `groupby`, `pivot_table`, `pct_change`, `pd.cut`, `subplots`, `heatmap`, f-strings.',
+              'Revise: `groupby`, `value_counts`, bar and pie charts, f-strings.',
             ],
           },
           {
