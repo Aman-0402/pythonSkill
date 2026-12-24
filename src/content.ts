@@ -13614,48 +13614,6 @@ print("data rows:", len(book["Data"]))`,
               '`pd.read_excel(file, sheet_name=None)` reads **all** the sheets back, as a dictionary.',
             ],
           },
-          { type: 'h3', text: 'A little formatting' },
-          {
-            type: 'p',
-            text: 'Because pandas writes through **openpyxl**, you can reach the sheet and adjust the width of columns, the header colour and the number format.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import io
-import openpyxl
-import pandas as pd
-from openpyxl.styles import Font, PatternFill
-
-df = pd.DataFrame({
-    "category": ["Gadgets", "Bags", "Books", "Stationery"],
-    "revenue":  [314195.4, 168654.0, 92738.5, 26604.2],
-})
-
-file = io.BytesIO()
-with pd.ExcelWriter(file, engine="openpyxl") as writer:
-    df.to_excel(writer, sheet_name="Summary", index=False)
-    sheet = writer.sheets["Summary"]
-
-    for cell in sheet[1]:                                   # the header row
-        cell.font = Font(bold=True, color="FFFFFF")
-        cell.fill = PatternFill("solid", fgColor="2563EB")
-    sheet.column_dimensions["A"].width = 18
-    sheet.column_dimensions["B"].width = 14
-    for row in sheet.iter_rows(min_row=2, min_col=2, max_col=2):
-        for cell in row:
-            cell.number_format = "#,##0"                    # 314,195
-
-file.seek(0)
-check = openpyxl.load_workbook(file)["Summary"]
-print(check["A1"].font.bold, check["B2"].number_format, check.column_dimensions["A"].width)`,
-          },
-          {
-            type: 'note',
-            tone: 'tip',
-            title: 'CSV or Excel?',
-            text: '**CSV** for data that another program will read (small, universal). **Excel** when a person will open it, want several sheets, or needs formatting. Send the **clean CSV and the notebook** to people who will repeat your work.',
-          },
         ],
       },
       {
@@ -13692,83 +13650,6 @@ plt.show()`,
               'An **SVG** or **PDF** stays sharp at any size, good for print.',
               '**Make the title the finding**: "Gadgets bring half of the revenue" tells the reader more than "Revenue by category".',
               'Same chart, same colours across the report. One colour for one thing.',
-            ],
-          },
-        ],
-      },
-      {
-        id: 's29-export-nb',
-        title: 'Exporting the notebook itself',
-        blocks: [
-          {
-            type: 'p',
-            text: 'A reader without Python can still read your notebook if you export it as an **HTML** or **PDF** file.',
-          },
-          {
-            type: 'code',
-            label: 'On your computer (terminal)',
-            code: raw`jupyter nbconvert --to html notebook.ipynb
-jupyter nbconvert --to html --no-input notebook.ipynb   # hide the code, show only results
-jupyter nbconvert --to pdf  notebook.ipynb              # needs a LaTeX install, so HTML is easier`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`--to html` makes one `.html` file anyone can open in a browser.',
-              '`--no-input` hides the code cells, which suits a manager who only wants the results.',
-              'In the notebook menu: **File, Download as**, and in Google Colab **File, Print** gives a PDF.',
-              'You can also put the notebook on **GitHub**: it shows `.ipynb` files nicely, and it becomes part of your portfolio.',
-            ],
-          },
-        ],
-      },
-      {
-        id: 's29-report',
-        title: 'A text report from code',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Some reports are just text: an email, a README, a one-page summary. Let the code write it, so the numbers always match the data.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`${SHOP}
-${CLEAN}
-
-orders = clean_orders(make_orders())
-
-rev = orders.groupby("category")["amount"].sum().sort_values(ascending=False)
-city = orders.groupby("city")["amount"].sum().sort_values(ascending=False)
-monthly = orders.groupby("month")["amount"].sum()
-
-lines = [
-    "ONLINE SHOP REPORT, JANUARY TO JUNE 2024",
-    "=" * 42,
-    "",
-    "SUMMARY",
-    f"- {len(orders)} orders, total revenue Rs {orders['amount'].sum():,.0f}.",
-    f"- {rev.index[0]} is the biggest category: Rs {rev.iloc[0]:,.0f} ({rev.iloc[0] / rev.sum():.0%} of revenue).",
-    f"- {city.index[0]} is the biggest city: Rs {city.iloc[0]:,.0f}.",
-    f"- Best month: {monthly.idxmax()}. Weakest month: {monthly.idxmin()}.",
-    "",
-    "REVENUE BY CATEGORY",
-]
-lines += [f"  {name:<12} Rs {value:>10,.0f}" for name, value in rev.items()]
-lines += ["", "LIMITS", "- Six months of data from one shop; no seasons can be seen."]
-
-report = "\n".join(lines)
-print(report)
-
-with open("report.txt", "w") as f:           # on your computer: saves report.txt
-    f.write(report)`,
-          },
-          {
-            type: 'ul',
-            items: [
-              'f-string formats: `:,.0f` is a thousands separator with no decimals, `:.0%` turns 0.52 into 52%, `:<12` pads on the right to 12 characters, `:>10,.0f` aligns numbers on the right.',
-              '`"\\n".join(lines)` glues the lines into one text.',
-              'The report writes itself again when the data changes: re-run and send.',
             ],
           },
         ],
@@ -13906,7 +13787,7 @@ file = io.BytesIO()
           },
           {
             type: 'code',
-            label: 'Your turn: print a 3-line text summary with f-strings: the number of rows, the total revenue with a thousands separator, and the best city',
+            label: 'Your turn: print one sentence with an f-string that says the number of rows and the total revenue',
             runnable: true,
             code: raw`import pandas as pd
 
@@ -13926,7 +13807,6 @@ df = pd.DataFrame({"city": ["Delhi", "Pune", "Delhi", "Mumbai"], "revenue": [500
               'Add a **Markdown sentence** under every chart. Make every chart title a finding.',
               '**Restart and run all** and fix any error.',
               'Export an **Excel workbook** with a summary sheet per question plus the data sheet, and the **clean CSV**.',
-              'Export the notebook to **HTML** (`nbconvert`).',
               'Write a **README.md** and, if you can, put the project on GitHub.',
               'Prepare a **5-minute talk**: question, data, three findings with one chart each, advice, limits. Practise it once out loud.',
             ],
@@ -14189,7 +14069,7 @@ df = pd.read_csv(io.StringIO(text))
           },
           {
             type: 'p',
-            text: 'We give you a **taste of each** below, in a few lines you can run.',
+            text: 'We give you a **taste of SQL and Power BI** below.',
           },
         ],
       },
@@ -14251,47 +14131,6 @@ print(students[students["maths"] >= 70].groupby("city")["maths"].agg(["count", "
         ],
       },
       {
-        id: 's30-stats',
-        title: 'Next: statistics',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Statistics answers the question charts cannot: **is this difference real, or just luck?** Suppose class A averaged 74 and class B averaged 79. Is B really better?',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-from scipy import stats
-
-a = np.array([70, 72, 75, 68, 80, 74, 71, 77, 73, 76])
-b = np.array([74, 79, 82, 76, 85, 78, 77, 81, 80, 78])
-
-print("mean A:", a.mean(), " mean B:", b.mean())
-print("spread (std) A:", a.std(ddof=1).round(1), " B:", b.std(ddof=1).round(1))
-
-result = stats.ttest_ind(a, b)
-print("p-value:", round(result.pvalue, 4))
-print("Probably a real difference?", result.pvalue < 0.05)`,
-          },
-          {
-            type: 'ul',
-            items: [
-              'A **t-test** compares two averages. The **p-value** is the chance of seeing a gap this big **if the two groups were really the same**.',
-              'A small p-value (under 0.05 by habit) means "unlikely to be luck".',
-              'This is only a taste. The real topics: **mean, median, standard deviation, the normal curve, probability, sampling, confidence intervals, hypothesis tests, correlation and regression**.',
-              'Good first books and courses: *Khan Academy statistics*, *StatQuest* on YouTube, and *Think Stats* (free).',
-            ],
-          },
-          {
-            type: 'note',
-            tone: 'warn',
-            title: 'Statistics prevents false stories',
-            text: 'Without it, it is easy to "find" a pattern in random numbers. This is the most valuable skill after you can code.',
-          },
-        ],
-      },
-      {
         id: 's30-powerbi',
         title: 'Next: Power BI and dashboards',
         blocks: [
@@ -14318,66 +14157,6 @@ print("Probably a real difference?", result.pvalue < 0.05)`,
               'Your Python helps: Power BI can run Python scripts, and what you know about tidy tables makes the data model easy.',
               'A dashboard needs the same discipline: clear questions, clean data, honest charts, titles that state the finding.',
             ],
-          },
-        ],
-      },
-      {
-        id: 's30-ml',
-        title: 'Next: machine learning',
-        blocks: [
-          {
-            type: 'p',
-            text: '**Machine learning** (ML) means letting the computer **learn a pattern from examples** and then **predict** for new cases. Everything you learned is the foundation: ML starts with a **clean table**.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-import pandas as pd
-from sklearn.linear_model import LinearRegression
-from sklearn.model_selection import train_test_split
-
-rng = np.random.default_rng(1)
-hours = rng.uniform(1, 9, 60)
-marks = 30 + 6 * hours + rng.normal(0, 5, 60)
-df = pd.DataFrame({"hours": hours, "marks": marks})
-
-X = df[["hours"]]            # the clue (a table)
-y = df["marks"]              # the answer to predict
-
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)
-
-model = LinearRegression()
-model.fit(X_train, y_train)
-
-print("each extra hour adds about", round(model.coef_[0], 1), "marks")
-print("score on unseen data:", round(model.score(X_test, y_test), 2))
-new = pd.DataFrame({"hours": [2, 5, 8]})
-print(model.predict(new).round(0))`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`X` holds the **features** (the clues), `y` the **target** (what we predict).',
-              '`train_test_split` hides part of the data. We **train** on one part and **test** on the part the model has never seen: the only honest way to measure it.',
-              '`fit` learns, `predict` guesses, `score` measures (1.0 is perfect, 0 is no better than guessing the average).',
-              'The pattern here is a straight line: **linear regression**, the simplest model.',
-            ],
-          },
-          {
-            type: 'table',
-            head: ['Kind of ML', 'Predicts', 'Example'],
-            rows: [
-              ['**Regression**', 'a number', 'house price, sales next month'],
-              ['**Classification**', 'a category', 'spam or not, will the customer leave'],
-              ['**Clustering**', 'groups (no answers given)', 'types of customers'],
-            ],
-          },
-          {
-            type: 'note',
-            tone: 'tip',
-            title: 'The honest order',
-            text: 'Most of the work in ML is what you already did: **gathering, cleaning and understanding the data** (80% by common estimate). A fancy model on dirty data gives nonsense. Learn **statistics first**, then scikit-learn, then deeper topics.',
           },
         ],
       },

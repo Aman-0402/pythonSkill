@@ -13,8 +13,6 @@ export default [
   [`What does .to_frame("revenue") do?`, `Turns a Series into a one-column table`, [`Draws a frame on a chart`, `Renames the file`, `Adds a row`], `The name becomes the column name.`],
   [`Which picture format stays sharp at any size?`, `SVG`, [`PNG`, `JPG`, `BMP`], `A PDF also works for print.`],
   [`Which is the better chart title?`, `Gadgets bring half of the revenue`, [`Revenue by category`, `Chart 1`, `My bar chart`], `State the finding.`],
-  [`Which command makes an HTML copy of a notebook?`, `jupyter nbconvert --to html notebook.ipynb`, [`pip install html`, `python notebook.html`, `jupyter save html`], `Add --no-input to hide the code.`],
-  [`What does the f-string format :,.0f do?`, `Adds thousands separators with no decimals`, [`Rounds to the nearest ten`, `Adds a percent sign`, `Pads with zeros`], `For example 1,234,567.`, `print(f"{1234567.4:,.0f}" == "1,234,567" and "Adds thousands separators with no decimals")`],
   [`How many messages should one slide carry?`, `One`, [`Three`, `As many as fit`, `None`], `Remove everything that does not support it.`],
   [`What should a good README start with?`, `What the project is and its key findings`, [`A list of every file`, `Your full life story`, `The raw data`], `It is the front page of your work.`],
 ]
