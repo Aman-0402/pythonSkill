@@ -15,9 +15,6 @@ export default [
   [`What do the keys of a dictionary become when it is turned into a Series?`, `The index`, [`The values`, `The name`, `Nothing`], `The dictionary values become the data.`],
   [`What does pd.Series({"apples": 30, "bananas": 12})["apples"] give?`, `30`, [`12`, `apples`, `An error`], `You pick a value by its label.`, `import pandas as pd
 print(pd.Series({"apples": 30, "bananas": 12})["apples"])`],
-  [`What does marks.iloc[0] give for a Series?`, `The first value, picked by position`, [`The value with label 0`, `The index`, `The last value`], `iloc always uses positions.`],
-  [`What is the difference between loc and iloc?`, `loc uses labels and iloc uses positions`, [`loc uses positions and iloc uses labels`, `They are the same`, `loc is for columns only`], `Remember: i for integer position.`],
-  [`Does a label slice like marks["Ankit":"Rohit"] include Rohit?`, `Yes, label slices include the end`, [`No, it stops before Rohit`, `Only if Rohit is first`, `It gives an error`], `This is different from a normal slice.`],
   [`What does marks[marks > 85] do?`, `Keeps only the values above 85`, [`Sets every value to 85`, `Sorts the values`, `Counts the values`], `A condition works as a filter, just like in NumPy.`],
   [`What does marks.idxmax() give?`, `The label of the biggest value`, [`The biggest value`, `The position of the biggest value`, `The sum`], `For example the name of the topper.`],
   [`What is the sum of the Series [85, 90, 78, 92]?`, `345`, [`86`, `92`, `335`], `85 + 90 + 78 + 92 is 345.`, `import pandas as pd
@@ -32,15 +29,11 @@ print(pd.DataFrame({"a": [1, 2, 3, 4], "b": [1, 2, 3, 4], "c": [1, 2, 3, 4]}).si
 print(list(pd.DataFrame({"name": ["Aman"], "maths": [85]}).columns))`],
   [`What does a missing value show as in a pandas table?`, `NaN`, [`0`, `Empty`, `None always`], `NaN means not a number, the sign of a gap.`],
   [`What happens when one dictionary in a list of dictionaries lacks a key?`, `That cell becomes NaN`, [`pandas raises an error`, `The row is dropped`, `The cell becomes 0`], `pandas fills the gap with NaN.`],
-  [`Which function reads a CSV file into a DataFrame?`, `pd.read_csv`, [`pd.open_csv`, `pd.load_table`, `pd.csv`], `read_csv("marks.csv") returns a DataFrame.`],
-  [`Which method writes a DataFrame to a CSV file?`, `to_csv`, [`write_csv`, `save_csv`, `csv_out`], `df.to_csv("marks.csv").`],
-  [`Why add index=False in df.to_csv("marks.csv", index=False)?`, `So the row numbers are not saved as an extra column`, [`To sort the file`, `To make the file smaller by half`, `To save only one column`], `Otherwise you read back an extra unnamed column.`],
   [`What does df.head(3) show?`, `The first 3 rows`, [`The last 3 rows`, `3 random rows`, `The 3rd row only`], `With no number, head shows 5 rows.`],
   [`What does df.describe() summarise?`, `Count, mean, std, min, quartiles and max of the number columns`, [`The column names only`, `The text columns`, `The row labels`], `It skips text columns by default.`],
   [`What does df["maths"] give?`, `A Series`, [`A DataFrame`, `A list`, `A number`], `One column name gives one Series.`],
   [`What does df[["name", "maths"]] give?`, `A DataFrame`, [`A Series`, `A list`, `An error`], `A list of names, so double brackets, gives a table.`],
   [`What error appears for df["Maths"] when the column is called maths?`, `KeyError`, [`NameError`, `ValueError`, `TypeError`], `Column names are case sensitive.`],
-  [`What does df.iloc[1:3] give?`, `Rows at positions 1 and 2`, [`Rows at positions 1, 2 and 3`, `Columns 1 and 2`, `Only row 3`], `iloc slices stop before the end.`],
   [`Which operators combine row conditions in pandas?`, `& for and, | for or, with each condition in brackets`, [`and, or`, `&& and ||`, `+ and -`], `The same rule as in NumPy.`],
   [`How many rows does the filter keep?
 

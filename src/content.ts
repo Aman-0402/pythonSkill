@@ -8517,37 +8517,6 @@ print(stock)`,
         id: 's18-series-access',
         title: 'Using a Series',
         blocks: [
-          { type: 'h3', text: 'Getting values' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-marks = pd.Series([85, 90, 78, 92],
-                  index=["Aman", "Ankit", "Neha", "Rohit"])
-
-print(marks["Neha"])
-print(marks.iloc[0])
-print(marks[["Aman", "Rohit"]])
-print(marks["Ankit":"Rohit"])`,
-          },
-          {
-            type: 'table',
-            head: ['Way', 'Meaning'],
-            rows: [
-              ['`marks["Neha"]`', 'by **label**'],
-              ['`marks.loc["Neha"]`', 'by label (the clear way)'],
-              ['`marks.iloc[2]`', 'by **position** (0, 1, 2 ...)'],
-              ['`marks[["Aman", "Rohit"]]`', 'several labels, in a list'],
-              ['`marks["Ankit":"Rohit"]`', 'a label slice: **includes** the last label'],
-            ],
-          },
-          {
-            type: 'note',
-            tone: 'warn',
-            title: 'Label slices include the end',
-            text: 'A normal slice like `a[1:3]` stops **before** 3. A **label** slice like `"Ankit":"Rohit"` **includes** `"Rohit"`.',
-          },
           { type: 'h3', text: 'Maths and filtering' },
           {
             type: 'p',
@@ -8684,47 +8653,6 @@ print(df)`,
         id: 's18-generate',
         title: 'Creating data with code',
         blocks: [
-          { type: 'h3', text: 'From CSV text' },
-          {
-            type: 'p',
-            text: 'Real data usually comes from a **CSV file**: `pd.read_csv("marks.csv")`. This box uses text that looks like a file.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-from io import StringIO
-
-text = """name,maths,science
-Aman,85,90
-Ankit,70,65
-Neha,92,88"""
-
-df = pd.read_csv(StringIO(text))
-print(df)
-print(df["maths"].mean())`,
-          },
-          {
-            type: 'p',
-            text: 'Next class we read real CSV files. Today, remember the **names**: `read_csv` to read, and `to_csv` to write.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({"name": ["Aman", "Neha"], "marks": [85, 92]})
-
-df.to_csv("marks.csv", index=False)
-print(open("marks.csv").read())
-
-back = pd.read_csv("marks.csv")
-print(back.equals(df))`,
-          },
-          {
-            type: 'p',
-            text: '`index=False` stops the row numbers being saved as an extra column.',
-          },
         ],
       },
       {
@@ -8794,35 +8722,6 @@ print(type(df[["name", "maths"]]).__name__)`,
               '`df[["name", "maths"]]` (a **list** of names, so **double brackets**) gives a **DataFrame**.',
               '`df.maths` also works, but only when the name has no spaces. Prefer `df["maths"]`.',
             ],
-          },
-          { type: 'h3', text: 'Rows with iloc and loc' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "maths":   [85, 70, 92, 55],
-    "science": [90, 65, 88, 60],
-}, index=["Aman", "Ankit", "Neha", "Rohit"])
-
-print(df.iloc[0])
-print(df.loc["Neha"])
-print(df.iloc[1:3])
-print(df.loc["Aman":"Neha", "maths"])
-print(df.iloc[2, 1])`,
-          },
-          {
-            type: 'table',
-            head: ['Tool', 'Selects by', 'Example'],
-            rows: [
-              ['`iloc`', '**position**', '`df.iloc[0]`, `df.iloc[1:3]`, `df.iloc[2, 1]`'],
-              ['`loc`', '**label**', '`df.loc["Neha"]`, `df.loc["Aman":"Neha", "maths"]`'],
-            ],
-          },
-          {
-            type: 'p',
-            text: 'Both take `[rows, columns]`, just like NumPy. `iloc` slices **stop before** the end; `loc` slices **include** the end.',
           },
           { type: 'h3', text: 'Filtering rows' },
           {
@@ -8984,7 +8883,6 @@ print(df.dropna())`,
               '**One bracket instead of two** when choosing several columns: `df["name", "maths"]` fails. Use `df[["name", "maths"]]`.',
               '**Lists of different lengths** when making a DataFrame from a dictionary.',
               '**Forgetting to save** the result of `drop`, `rename` or `sort_values`: `df = df.drop(...)`.',
-              '**Mixing up `loc` and `iloc`.** `loc` uses **labels** and includes the end; `iloc` uses **positions** and stops before the end.',
               '**Using `and` / `or`** instead of `&` / `|` when filtering rows.',
               '**Capital letters.** It is `DataFrame` and `Series`, not `Dataframe` or `series`.',
             ],
@@ -9054,9 +8952,9 @@ df = pd.DataFrame({
               'From it, print the students **older than 20**, then only the **name and marks** columns of those students.',
               'Add a column `result` that says "Pass" or "Fail" using `np.where`, then count how many of each.',
               'Create the same table from a **list of dictionaries**, then again from a **list of lists** with `columns=`.',
-              'Write your DataFrame to `students.csv` with `to_csv`, then read it back with `read_csv` and check with `equals`.',
+              'Make a DataFrame of 5 students and print only the students who **passed** (maths above 40).',
               'Make a table with one **missing value**, find it with `isna`, then fix it with `fillna`.',
-              'Revise: **Series**, **DataFrame**, `index`, `columns`, `loc`, `iloc`, `head`, `describe`, `NaN`.',
+              'Revise: **Series**, **DataFrame**, `index`, `columns`, `head`, `describe`, `NaN`.',
             ],
           },
           {
