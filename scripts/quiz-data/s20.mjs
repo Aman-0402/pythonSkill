@@ -15,6 +15,4 @@ export default [
 print(pd.Series(["20", "22"]).sum())`],
   [`Why does astype(int) fail on a column with NaN?`, `NaN cannot be stored as a whole number`, [`NaN is text`, `int only works on strings`, `It never fails`], `Fill the blanks first or use astype(float).`],
   [`What does .str.strip() do?`, `Removes spaces at both ends`, [`Removes all letters`, `Splits the text`, `Changes capitals`], `It does not touch spaces in the middle.`],
-  [`What does expand=True do in str.split?`, `Returns the pieces as separate columns`, [`Makes the text longer`, `Adds more rows`, `Sorts the pieces`], `Without it you get lists.`],
-  [`What does clip(lower=0, upper=100) do?`, `Squeezes values into the range 0 to 100`, [`Removes rows outside the range`, `Rounds the values`, `Counts the values`], `-5 becomes 0 and 120 becomes 100.`],
 ]

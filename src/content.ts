@@ -10088,10 +10088,9 @@ df = pd.DataFrame({
             rows: [
               ['Missing values', '`NaN` in a marks column', '`fillna`, `dropna`'],
               ['Duplicates', 'the same student twice', '`drop_duplicates`'],
-              ['Wrong types', 'age stored as `"20"`', '`astype`, `to_numeric`'],
+              ['Wrong types', 'age stored as `"20"`', '`astype`'],
               ['Bad names', 'columns like `Student Name `', '`rename`, `.str.strip()`'],
               ['Messy text', '`" delhi"`, `"DELHI"`', '`.str.strip()`, `.str.title()`'],
-              ['Wild values', 'age 250', 'filter or `clip`'],
             ],
           },
           {
@@ -10244,25 +10243,6 @@ print(temp.interpolate())`,
             title: 'Filling is a decision',
             text: 'Filling hides a gap with a guess. Filling a missing marks with `0` makes the average smaller; filling with the mean keeps it. Think about what the blank **means** before you choose, and tell people what you did.',
           },
-          { type: 'h3', text: 'Fill a whole table, or one column at a time' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-import pandas as pd
-
-df = pd.DataFrame({
-    "maths":   [85, np.nan, 78],
-    "science": [np.nan, 88, 70],
-    "city":    ["Delhi", None, "Pune"],
-})
-
-print(df.fillna({"maths": 0, "science": df["science"].mean(), "city": "Unknown"}))`,
-          },
-          {
-            type: 'p',
-            text: 'A **dictionary** in `fillna` gives each column its own fill value.',
-          },
         ],
       },
       {
@@ -10377,58 +10357,6 @@ print(df["age"].mean())`,
             type: 'p',
             text: 'The sum of the text `"20" "22" "21"` is the text `"202221"`. After `astype(int)` the sum is a real 63.',
           },
-          { type: 'h3', text: 'to_numeric: for messy numbers' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-fee = pd.Series(["1,000", "1,500", "N/A", "1,200"])
-
-clean = fee.str.replace(",", "")
-print(pd.to_numeric(clean, errors="coerce"))`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`astype(int)` crashes if any value cannot be converted (like `"N/A"`).',
-              '`pd.to_numeric(col, errors="coerce")` turns the bad ones into `NaN` instead, so you can fix or drop them afterwards.',
-              'Remove symbols first: `.str.replace(",", "")`, `.str.replace("Rs", "")`.',
-            ],
-          },
-          { type: 'h3', text: 'Other types' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "joined": ["2024-01-15", "2023-11-30", "2024-03-02"],
-    "paid":   ["yes", "no", "yes"],
-    "grade":  ["B", "A", "B"],
-})
-
-df["joined"] = pd.to_datetime(df["joined"])
-df["paid"] = df["paid"].map({"yes": True, "no": False})
-df["grade"] = df["grade"].astype("category")
-
-print(df.dtypes)
-print()
-print(df["joined"].dt.month_name())
-print(df["paid"].sum())`,
-          },
-          {
-            type: 'table',
-            head: ['Type', 'Meaning', 'Convert with'],
-            rows: [
-              ['`int64`', 'whole numbers', '`astype(int)`'],
-              ['`float64`', 'decimal numbers (also used when `NaN` is present)', '`astype(float)`'],
-              ['`object`', 'text (pandas older than 3) ', '`astype(str)`'],
-              ['`bool`', 'True / False', '`.map({"yes": True, ...})`'],
-              ['`datetime64`', 'dates and times', '`pd.to_datetime`'],
-              ['`category`', 'a few repeating labels, saves memory', '`astype("category")`'],
-            ],
-          },
         ],
       },
       {
@@ -10503,140 +10431,6 @@ print(city.str.strip().str.title().value_counts())`,
               ['`.str.split(" ")`', 'splits into a list'],
               ['`.str.len()`', 'length of each text'],
               ['`.str.extract(r"(\\d+)")`', 'pulls out the first number'],
-            ],
-          },
-          { type: 'h3', text: 'Split into parts' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({"full": ["Aman Kumar", "Neha Singh", "Rohit Verma"]})
-
-parts = df["full"].str.split(" ", expand=True)
-print(parts)
-
-df["first"] = parts[0]
-df["last"] = parts[1]
-print(df)`,
-          },
-          {
-            type: 'p',
-            text: '`expand=True` returns the pieces as separate columns (numbered 0, 1, ...), which we copied into `first` and `last`.',
-          },
-          { type: 'h3', text: 'Fix wrong spellings' },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-city = pd.Series(["Bombay", "Mumbai", "Delhi", "New Delhi", "Bombay"])
-
-fixed = city.replace({"Bombay": "Mumbai", "New Delhi": "Delhi"})
-print(fixed)
-print()
-print(fixed.value_counts())`,
-          },
-          {
-            type: 'p',
-            text: '`replace` with a dictionary swaps whole values. Always check with `value_counts()` afterwards to see that the categories look right.',
-          },
-        ],
-      },
-      {
-        id: 's21-outliers',
-        title: 'Wild values (outliers)',
-        blocks: [
-          {
-            type: 'p',
-            text: 'An **outlier** is a value far away from the rest: an age of 250, marks of -5, a typing slip. First **look** (`describe`), then decide.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import pandas as pd
-
-df = pd.DataFrame({
-    "name":  ["Aman", "Ankit", "Neha", "Rohit", "Priya"],
-    "age":   [20, 22, 250, 23, 21],
-    "marks": [85, 90, 78, -5, 66],
-})
-
-print(df.describe().loc[["min", "max"]])
-print()
-print(df[(df["age"] > 100) | (df["marks"] < 0)])
-print()
-ok = df[(df["age"] <= 100) & (df["marks"] >= 0)]
-print(ok)
-print()
-print(df["marks"].clip(lower=0, upper=100))`,
-          },
-          {
-            type: 'ul',
-            items: [
-              '`describe` shows `min` and `max`: an age of 250 and marks of -5 stand out at once.',
-              '**Filter** them out when the row is clearly wrong.',
-              '`clip(lower=0, upper=100)` squeezes values into a range instead of removing the row.',
-              'Or treat them as missing: `df.loc[df["age"] > 100, "age"] = np.nan`, then fill.',
-            ],
-          },
-        ],
-      },
-      {
-        id: 's21-pipeline',
-        title: 'Example: clean the whole table',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Now we clean the messy table from the start of the lesson, one step at a time, printing the shape as we go.',
-          },
-          {
-            type: 'code',
-            runnable: true,
-            code: raw`import numpy as np
-import pandas as pd
-
-df = pd.DataFrame({
-    "Student Name": ["Aman", "ankit ", "Neha", "Aman", "ROHIT", "Priya", "Sana", "Neha"],
-    "City":   [" delhi", "Mumbai", "DELHI", " delhi", "pune", "Mumbai", None, "DELHI"],
-    "Age":    ["20", "22", "21", "20", "23", "20", "22", "21"],
-    "Maths":  [85, 90, np.nan, 85, 92, 66, np.nan, np.nan],
-    "Science": [78, 88, 70, 78, 95, 70, 81, 70],
-})
-
-clean = df.copy()
-print("start:", clean.shape)
-
-# 1. tidy column names
-clean.columns = clean.columns.str.strip().str.lower().str.replace(" ", "_")
-
-# 2. clean the text
-clean["student_name"] = clean["student_name"].str.strip().str.title()
-clean["city"] = clean["city"].str.strip().str.title()
-
-# 3. fix the type
-clean["age"] = clean["age"].astype(int)
-
-# 4. drop duplicate rows
-clean = clean.drop_duplicates()
-print("after duplicates:", clean.shape)
-
-# 5. missing values
-clean["city"] = clean["city"].fillna("Unknown")
-clean["maths"] = clean["maths"].fillna(clean["maths"].median())
-
-print()
-print(clean)
-print()
-clean.info()`,
-          },
-          {
-            type: 'ul',
-            items: [
-              'Order matters: **clean the text first**, so that `" delhi"` and `"DELHI"` become `"Delhi"`, and only then look for duplicates.',
-              'Neha\'s two rows became identical after cleaning, so one was dropped (8 rows to 6).',
-              'The median of the known maths marks filled the blanks.',
-              '`info()` at the end confirms: no missing values, `age` is `int64`.',
             ],
           },
         ],
@@ -10735,9 +10529,8 @@ df = pd.DataFrame({"First Name": ["Aman"], " Total Marks ": [85], "CITY": ["Delh
               'Print `info()` and `isna().sum()` before cleaning.',
               'Clean it: tidy the column names, strip and title-case the text, convert the types, drop duplicates, fill or drop the blanks.',
               'Print `info()` again and compare with the start.',
-              'Add one impossible value (age 300) and find it with `describe`, then remove it.',
               'Write the cleaned table to `clean.csv` with `index=False`.',
-              'Revise: `isna`, `fillna`, `dropna`, `duplicated`, `drop_duplicates`, `astype`, `to_numeric`, `to_datetime`, `rename`, `.str.strip`, `.str.title`, `clip`.',
+              'Revise: `isna`, `fillna`, `dropna`, `duplicated`, `drop_duplicates`, `astype`, `rename`, `.str.strip`, `.str.title`.',
             ],
           },
           {

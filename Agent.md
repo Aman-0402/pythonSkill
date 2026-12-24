@@ -469,6 +469,8 @@ The code font (JetBrains Mono) turns `>=`, `!=` and `==` into single symbols. Le
 125. Pandas Introduction (session 17): fixed Common mistakes (no loc/iloc line), homework (no to_csv/read_csv task) and the revise line, because those slides were removed.
 126. **Loading and Inspecting Data (session 18)**, rule "after NumPy basics remove extra and hard": removed header/names, index_col, na_values, parse_dates, writing and reading an Excel file, two sheets, sample, text columns and rounding, single statistics, duplicate rows, the first-look example. 28 slides became 17. Mistakes, practice (semicolon box now has a title line), homework and revise line no longer use removed options. Quiz `s18.mjs`: 13 questions (3 removed). PDF and CSV not regenerated.
 127. **Selecting and Filtering (session 19)**, rule "remove extra and hard": removed names as row labels, loc versus iloc, str methods, query, np.select, the whole map/apply/astype section, rename/drop and updating rows, and the sales report. 26 slides became 15. Mistakes and homework no longer use the removed topics. Quiz `s19.mjs`: 14 questions (2 removed). PDF and CSV not regenerated.
+128. **Data Cleaning (session 20)**, rule "remove extra and hard": removed fill a whole table, to_numeric, other types, split into parts, fix wrong spellings, outliers, and the clean-the-whole-table example. 18 slides became 11. Homework and revise line updated. Quiz `s20.mjs`: 12 questions (2 removed). PDF and CSV not regenerated.
+129. Data Cleaning (session 20): the "why clean" table no longer lists to_numeric or wild values.
 
 ## Gotchas and lessons learned
 
