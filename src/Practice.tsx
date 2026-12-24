@@ -12,6 +12,7 @@ const groupNotes: Record<string, string> = {
   Charts: 'Ready-made data for your Matplotlib and Seaborn charts.',
   'File handling': 'Plain text and CSV files to open with Python.',
   Programs: 'Scripts that use input() or several files, so they run on your computer instead of in the browser.',
+  'Kaggle datasets': 'Five Kaggle-style data sets with a task list for each. Pick one and work through it, one step after each session.',
   Capstone: 'A project folder ready to use: the shop data, a starter notebook and a README.',
 }
 

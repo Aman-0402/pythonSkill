@@ -182,7 +182,11 @@ for path, session, label, what in [
     ('session-13/todo.py', 13, 'todo.py', 'a to-do list saved in todo.txt'),
     ('session-14/safe_input.py', 14, 'safe_input.py', 'input() made safe with try and except'),
 ]:
-    write(f'programs/{path}', program(session, label))
+    try:
+        text = program(session, label)
+    except StopIteration:  # the slide with this program was cut from the lesson: keep the copy already published
+        text = subprocess.run(['git', 'show', f'HEAD:public/practice-files/programs/{path}'], cwd=ROOT, capture_output=True, encoding='utf-8', check=True).stdout
+    write(f'programs/{path}', text)
     add('Programs', f'programs/{path}', str(session), what)
 write('programs/session-12/my_project/tools/__init__.py', '')
 write('programs/session-12/my_project/tools/maths.py', 'def double(x):\n    return x * 2\n')
@@ -233,6 +237,179 @@ notebook = {
 }
 write('capstone/notebook.ipynb', json.dumps(notebook, indent=1) + '\n')
 add('Capstone', 'capstone/notebook.ipynb', '26 to 28', 'a starter notebook in the layout from session 28')
+
+# ---------- Kaggle-style datasets (made up, seeded, so everyone gets the same file) ----------
+def kg_students():
+    rng = np.random.default_rng(101)
+    n = 1000
+    prep = rng.choice(['completed', 'none'], n, p=[0.36, 0.64])
+    base = rng.normal(66, 14, n) + np.where(prep == 'completed', 5, 0)
+    lunch = rng.choice(['standard', 'free/reduced'], n, p=[0.65, 0.35])
+    base = base - np.where(lunch == 'free/reduced', 6, 0)
+    df = pd.DataFrame({
+        'student_id': np.arange(1, n + 1),
+        'gender': rng.choice(['female', 'male'], n),
+        'group': rng.choice(list('ABCDE'), n, p=[0.09, 0.19, 0.32, 0.26, 0.14]),
+        'parent_education': rng.choice(["high school", "some college", "associate's degree", "bachelor's degree", "master's degree"], n, p=[0.2, 0.23, 0.22, 0.23, 0.12]),
+        'lunch': lunch, 'test_prep': prep,
+        'math': np.clip(base + rng.normal(0, 6, n), 0, 100).round(),
+        'reading': np.clip(base + 4 + rng.normal(0, 7, n), 0, 100).round(),
+        'writing': np.clip(base + 3 + rng.normal(0, 7, n), 0, 100).round(),
+    })
+    for col in ['math', 'reading', 'writing']:
+        df.loc[rng.choice(n, 12, replace=False), col] = np.nan
+    df = pd.concat([df, df.sample(6, random_state=1)], ignore_index=True)  # 6 repeated rows
+    return df
+
+
+def kg_superstore():
+    rng = np.random.default_rng(102)
+    n = 1500
+    cats = {'Furniture': ['Chairs', 'Tables', 'Bookcases'], 'Technology': ['Phones', 'Accessories', 'Printers'], 'Office Supplies': ['Paper', 'Binders', 'Pens']}
+    cat = rng.choice(list(cats), n, p=[0.25, 0.3, 0.45])
+    sub = [rng.choice(cats[c]) for c in cat]
+    region_city = {'North': ['Delhi', 'Chandigarh', 'Jaipur'], 'South': ['Chennai', 'Bengaluru', 'Hyderabad'], 'East': ['Kolkata', 'Patna', 'Bhubaneswar'], 'West': ['Mumbai', 'Pune', 'Ahmedabad']}
+    region = rng.choice(list(region_city), n)
+    city = [rng.choice(region_city[r]) for r in region]
+    price = {'Furniture': 9000, 'Technology': 14000, 'Office Supplies': 600}
+    qty = rng.integers(1, 8, n)
+    disc = rng.choice([0, 0, 0, 0.05, 0.1, 0.2, 0.3], n)
+    sales = np.array([price[c] for c in cat]) * qty * (1 - disc) * rng.uniform(0.6, 1.4, n)
+    margin = rng.normal(0.14, 0.12, n) - disc * 0.5
+    df = pd.DataFrame({
+        'order_id': [f'ORD-{i:05d}' for i in range(1, n + 1)],
+        'order_date': (pd.Timestamp('2025-01-01') + pd.to_timedelta(rng.integers(0, 365, n), unit='D')).strftime('%Y-%m-%d'),
+        'ship_mode': rng.choice(['Standard', 'Second Class', 'First Class', 'Same Day'], n, p=[0.6, 0.2, 0.15, 0.05]),
+        'segment': rng.choice(['Consumer', 'Corporate', 'Home Office'], n, p=[0.52, 0.30, 0.18]),
+        'region': region, 'city': city, 'category': cat, 'sub_category': sub,
+        'sales': sales.round(2), 'quantity': qty, 'discount': disc, 'profit': (sales * margin).round(2),
+    })
+    df = df.sort_values('order_date', kind='stable').reset_index(drop=True)
+    df.loc[rng.choice(n, 20, replace=False), 'city'] = np.nan
+    df.loc[rng.choice(n, 15, replace=False), 'discount'] = np.nan
+    return df
+
+
+def kg_hr():
+    rng = np.random.default_rng(103)
+    n = 600
+    dept = rng.choice(['Sales', 'IT', 'HR', 'Finance', 'Operations'], n, p=[0.28, 0.27, 0.1, 0.12, 0.23])
+    level = rng.choice(['Junior', 'Mid', 'Senior', 'Manager'], n, p=[0.35, 0.35, 0.2, 0.1])
+    lv = pd.Series(level).map({'Junior': 0, 'Mid': 1, 'Senior': 2, 'Manager': 3}).to_numpy()
+    years = np.clip(rng.gamma(2.2, 2.0, n) + lv, 0, 25).round(1)
+    salary = (300000 + lv * 350000 + years * 25000 + pd.Series(dept).map({'IT': 150000, 'Finance': 80000, 'Sales': 0, 'HR': -30000, 'Operations': -20000}).to_numpy() + rng.normal(0, 60000, n)).round(-2)
+    rating = rng.choice([1, 2, 3, 4, 5], n, p=[0.05, 0.12, 0.38, 0.3, 0.15])
+    left = np.where(rng.random(n) < 0.08 + (rating <= 2) * 0.18 + (years < 1.5) * 0.08, 'Yes', 'No')
+    df = pd.DataFrame({
+        'emp_id': [f'E{i:04d}' for i in range(1, n + 1)], 'department': dept, 'job_level': level,
+        'gender': rng.choice(['Female', 'Male'], n, p=[0.44, 0.56]), 'age': np.clip(22 + years + rng.normal(4, 4, n), 21, 60).round().astype(int),
+        'city': rng.choice(['Delhi', 'Mumbai', 'Bengaluru', 'Pune', 'Chennai'], n), 'years_at_company': years,
+        'salary': salary, 'performance_rating': rating, 'left_company': left,
+    })
+    df.loc[rng.choice(n, 18, replace=False), 'salary'] = np.nan
+    df.loc[rng.choice(n, 10, replace=False), 'performance_rating'] = np.nan
+    return df
+
+
+def kg_houses():
+    rng = np.random.default_rng(104)
+    n = 800
+    city = rng.choice(['Mumbai', 'Delhi', 'Bengaluru', 'Pune', 'Hyderabad', 'Chennai'], n)
+    per = pd.Series(city).map({'Mumbai': 16000, 'Delhi': 11000, 'Bengaluru': 8500, 'Pune': 7000, 'Hyderabad': 6500, 'Chennai': 6200}).to_numpy()
+    area = rng.integers(450, 2600, n)
+    bed = np.clip((area / 600 + rng.normal(0, 0.5, n)).round(), 1, 5).astype(int)
+    age = rng.integers(0, 30, n)
+    furn = rng.choice(['Unfurnished', 'Semi-furnished', 'Furnished'], n, p=[0.4, 0.4, 0.2])
+    price = area * per * (1 - age * 0.008) * pd.Series(furn).map({'Unfurnished': 1, 'Semi-furnished': 1.05, 'Furnished': 1.12}).to_numpy() * rng.normal(1, 0.08, n) / 100000
+    df = pd.DataFrame({'house_id': np.arange(1, n + 1), 'city': city, 'area_sqft': area, 'bedrooms': bed,
+                       'bathrooms': np.clip(bed - rng.integers(0, 2, n), 1, 5), 'age_years': age, 'furnishing': furn, 'price_lakh': price.round(1)})
+    df.loc[rng.choice(n, 14, replace=False), 'age_years'] = np.nan
+    return df
+
+
+def kg_movies():
+    rng = np.random.default_rng(105)
+    n = 700
+    genre = rng.choice(['Drama', 'Action', 'Comedy', 'Thriller', 'Romance', 'Horror'], n, p=[0.28, 0.2, 0.18, 0.14, 0.12, 0.08])
+    budget = np.clip(rng.lognormal(3.0, 0.8, n), 2, 400).round(1)
+    rating = np.clip(rng.normal(6.2, 1.0, n) + np.where(genre == 'Drama', 0.3, 0) - np.where(genre == 'Horror', 0.4, 0), 1.5, 9.5).round(1)
+    df = pd.DataFrame({
+        'movie_id': np.arange(1, n + 1), 'title': [f'Movie {i:03d}' for i in range(1, n + 1)], 'genre': genre,
+        'year': rng.integers(2005, 2026, n), 'runtime_min': np.clip(rng.normal(128, 22, n), 80, 210).round().astype(int),
+        'budget_crore': budget, 'rating': rating, 'votes': (rng.lognormal(8.5, 1.1, n) * (rating / 6)).round().astype(int),
+    })
+    df['box_office_crore'] = (budget * rng.lognormal(0.35, 0.7, n) * (rating / 6) ** 2).round(1)
+    df.loc[rng.choice(n, 25, replace=False), 'rating'] = np.nan
+    df.loc[rng.choice(n, 30, replace=False), 'budget_crore'] = np.nan
+    return df
+
+
+KAGGLE = [
+    ('students_performance', kg_students, 'Student exam scores (1006 rows, with blanks and 6 repeated rows)', 'A school wants to know what helps students score higher.',
+     [('18', 'Load the file. Print shape, info, head and describe. Which columns have blanks?'),
+      ('19', 'Filter: students with math above 90; female students with test_prep completed; the top 10 writing scores.'),
+      ('20', 'Clean: drop the repeated rows, fill each blank score with the column median, and check with isna().sum().'),
+      ('21', 'Group: average score by test_prep, by lunch and by parent_education. Which group scores highest?'),
+      ('23', 'Chart: a histogram of math scores and a bar chart of the average score by test_prep.'),
+      ('24', 'Seaborn: a box plot of math by group, and a heatmap of corr() for the three scores.'),
+      ('25', 'EDA: write 5 findings. Does test preparation help? Does lunch type matter?')]),
+    ('superstore_sales', kg_superstore, 'A shop\'s orders for one year (1500 rows, blank cities and discounts)', 'A shop owner wants to know where the money and the losses are.',
+     [('18', 'Load it with parse_dates=["order_date"]. Check info and the blanks.'),
+      ('19', 'Filter: Technology orders with a discount above 0.1; orders with a negative profit.'),
+      ('20', 'Clean: fill blank discounts with 0 and drop rows with no city. Add a "month" column.'),
+      ('21', 'Group: total sales and profit by category, by region and by month.'),
+      ('22', 'Make a small table of regions with a manager name and merge it onto the orders.'),
+      ('23', 'Chart: monthly sales as a line chart, and sales by category as a bar chart.'),
+      ('24', 'Seaborn: a scatter plot of discount against profit. Do bigger discounts lose money?'),
+      ('25', 'EDA: write 5 findings and 2 actions for the owner.')]),
+    ('employee_hr', kg_hr, 'Company staff records (600 rows, blank salaries and ratings)', 'HR wants to understand pay and why people leave.',
+     [('18', 'Load it and look: shape, info, describe. How many people left the company?'),
+      ('19', 'Filter: IT staff with salary above 1 million; Managers with a rating of 4 or more.'),
+      ('20', 'Clean: fill blank salaries with the median of the job_level, fill blank ratings with 3.'),
+      ('21', 'Group: average salary by department and job_level (pivot_table). Percentage who left by department.'),
+      ('23', 'Chart: a bar chart of average salary by department, and a histogram of age.'),
+      ('24', 'Seaborn: box plot of salary by job_level; scatter of years_at_company against salary.'),
+      ('25', 'EDA: which factors go with leaving? Write 5 findings.')]),
+    ('house_prices', kg_houses, 'House listings in six cities (800 rows, a few blank ages)', 'A buyer wants to know what makes a house expensive.',
+     [('18', 'Load it and look at shape, info and describe.'),
+      ('19', 'Filter: houses in Pune under 60 lakh; furnished houses with 3 or more bedrooms.'),
+      ('20', 'Clean: fill blank age_years with the median. Add price_per_sqft = price_lakh * 100000 / area_sqft.'),
+      ('21', 'Group: average price and price_per_sqft by city and by furnishing.'),
+      ('23', 'Chart: a scatter plot of area_sqft against price_lakh, and average price by city as a bar chart.'),
+      ('24', 'Seaborn: heatmap of corr(numeric_only=True). Which column links most with price?'),
+      ('25', 'EDA: write 5 findings. What would you tell a buyer on a budget?')]),
+    ('movies_ratings', kg_movies, 'Films with budget and earnings (700 rows, blank ratings and budgets)', 'A studio wants to know what makes a film rate well and earn well.',
+     [('18', 'Load it and look. How many films per genre (value_counts)?'),
+      ('19', 'Filter: Drama films after 2015 with a rating above 7; the 10 highest box_office_crore.'),
+      ('20', 'Clean: drop rows with no rating; fill blank budgets with the genre median.'),
+      ('21', 'Group: average rating and total box office by genre and by year.'),
+      ('23', 'Chart: films released per year (line), average rating by genre (bar).'),
+      ('24', 'Seaborn: scatter of budget against box office coloured by genre; box plot of rating by genre.'),
+      ('25', 'EDA: does a bigger budget mean a better film? Write 5 findings.')]),
+]
+
+KAGGLE_COLUMNS = {
+    'students_performance': {'student_id': 'running number', 'gender': 'female or male', 'group': 'ethnic group code A to E', 'parent_education': 'highest education of the parents', 'lunch': 'standard or free/reduced', 'test_prep': 'completed the preparation course or none', 'math, reading, writing': 'scores out of 100'},
+    'superstore_sales': {'order_id': 'order number', 'order_date': 'date of the order (2025)', 'ship_mode': 'delivery speed', 'segment': 'type of customer', 'region, city': 'where it was sent', 'category, sub_category': 'what was sold', 'sales': 'amount in rupees', 'quantity': 'units bought', 'discount': 'share taken off, 0.1 is 10 percent', 'profit': 'profit in rupees, negative is a loss'},
+    'employee_hr': {'emp_id': 'employee number', 'department, job_level, city': 'where and at what level they work', 'gender, age': 'about the person', 'years_at_company': 'years since joining', 'salary': 'yearly salary in rupees', 'performance_rating': '1 (poor) to 5 (excellent)', 'left_company': 'Yes if the person left'},
+    'house_prices': {'house_id': 'listing number', 'city': 'city of the house', 'area_sqft': 'size in square feet', 'bedrooms, bathrooms': 'counts', 'age_years': 'age of the building', 'furnishing': 'Unfurnished, Semi-furnished or Furnished', 'price_lakh': 'price in lakh rupees'},
+    'movies_ratings': {'movie_id, title': 'identifiers (titles are made up)', 'genre': 'main genre', 'year': 'release year', 'runtime_min': 'length in minutes', 'budget_crore': 'cost to make, in crore rupees', 'rating': 'audience rating out of 10', 'votes': 'number of ratings', 'box_office_crore': 'earnings in crore rupees'},
+}
+
+for name, make, title, story, steps in KAGGLE:
+    df = make()
+    csv(df, f'kaggle-datasets/{name}/{name}.csv')
+    cols = '\n'.join(f'- `{c}`: {d}' for c, d in KAGGLE_COLUMNS[name].items())
+    todo = '\n'.join(f'{i}. **Session {s}.** {t}' for i, (s, t) in enumerate(steps, 1))
+    write(f'kaggle-datasets/{name}/STEPS.md',
+          f'# {name}\n\n{title}.\n\n**Story:** {story}\n\n'
+          '> This is a practice dataset made up for this course, in the style of the data sets on Kaggle. The numbers are not real. '
+          'Real files from kaggle.com work exactly the same way.\n\n'
+          f'## What is in the file\n\n{cols}\n\n'
+          f'## Work step by step\n\nOpen a new notebook in the same folder as `{name}.csv`. Do one step after each session, and write one sentence under every result.\n\n{todo}\n\n'
+          '## Finish\n\nWrite a short report: the question, three findings with a chart each, the limits, and what you would do next (session 28).\n')
+    add('Kaggle datasets', f'kaggle-datasets/{name}/{name}.csv', '18 to 28', f'{title}. {story}')
+    add('Kaggle datasets', f'kaggle-datasets/{name}/STEPS.md', '18 to 28', f'the step-by-step tasks and the column list for {name}')
 
 # ---------- the guide, the website's list, and the zip ----------
 lines = ['PYTHON PRACTICE FILES', '=====================', '',

@@ -1,6 +1,6 @@
 {
  "zip": "python-practice-files.zip",
- "zipBytes": 28020,
+ "zipBytes": 104324,
  "files": [
   {
    "group": "Pandas",
@@ -351,6 +351,76 @@
    "sessions": "26 to 28",
    "what": "a starter notebook in the layout from session 28",
    "bytes": 4685
+  },
+  {
+   "group": "Kaggle datasets",
+   "path": "kaggle-datasets/students_performance/students_performance.csv",
+   "sessions": "18 to 28",
+   "what": "Student exam scores (1006 rows, with blanks and 6 repeated rows). A school wants to know what helps students score higher.",
+   "bytes": 60192
+  },
+  {
+   "group": "Kaggle datasets",
+   "path": "kaggle-datasets/students_performance/STEPS.md",
+   "sessions": "18 to 28",
+   "what": "the step-by-step tasks and the column list for students_performance",
+   "bytes": 1717
+  },
+  {
+   "group": "Kaggle datasets",
+   "path": "kaggle-datasets/superstore_sales/superstore_sales.csv",
+   "sessions": "18 to 28",
+   "what": "A shop's orders for one year (1500 rows, blank cities and discounts). A shop owner wants to know where the money and the losses are.",
+   "bytes": 146168
+  },
+  {
+   "group": "Kaggle datasets",
+   "path": "kaggle-datasets/superstore_sales/STEPS.md",
+   "sessions": "18 to 28",
+   "what": "the step-by-step tasks and the column list for superstore_sales",
+   "bytes": 1772
+  },
+  {
+   "group": "Kaggle datasets",
+   "path": "kaggle-datasets/employee_hr/employee_hr.csv",
+   "sessions": "18 to 28",
+   "what": "Company staff records (600 rows, blank salaries and ratings). HR wants to understand pay and why people leave.",
+   "bytes": 32786
+  },
+  {
+   "group": "Kaggle datasets",
+   "path": "kaggle-datasets/employee_hr/STEPS.md",
+   "sessions": "18 to 28",
+   "what": "the step-by-step tasks and the column list for employee_hr",
+   "bytes": 1627
+  },
+  {
+   "group": "Kaggle datasets",
+   "path": "kaggle-datasets/house_prices/house_prices.csv",
+   "sessions": "18 to 28",
+   "what": "House listings in six cities (800 rows, a few blank ages). A buyer wants to know what makes a house expensive.",
+   "bytes": 34787
+  },
+  {
+   "group": "Kaggle datasets",
+   "path": "kaggle-datasets/house_prices/STEPS.md",
+   "sessions": "18 to 28",
+   "what": "the step-by-step tasks and the column list for house_prices",
+   "bytes": 1556
+  },
+  {
+   "group": "Kaggle datasets",
+   "path": "kaggle-datasets/movies_ratings/movies_ratings.csv",
+   "sessions": "18 to 28",
+   "what": "Films with budget and earnings (700 rows, blank ratings and budgets). A studio wants to know what makes a film rate well and earn well.",
+   "bytes": 34123
+  },
+  {
+   "group": "Kaggle datasets",
+   "path": "kaggle-datasets/movies_ratings/STEPS.md",
+   "sessions": "18 to 28",
+   "what": "the step-by-step tasks and the column list for movies_ratings",
+   "bytes": 1608
   }
  ]
 }

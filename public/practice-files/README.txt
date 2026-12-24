@@ -61,3 +61,16 @@ capstone/data/clean/orders_clean.csv  (session 26 to 28): the same orders after 
 capstone/requirements.txt  (session 28): install everything with: pip install -r requirements.txt
 capstone/README.md  (session 28): a README template to fill in
 capstone/notebook.ipynb  (session 26 to 28): a starter notebook in the layout from session 28
+
+KAGGLE DATASETS
+---------------
+kaggle-datasets/students_performance/students_performance.csv  (session 18 to 28): Student exam scores (1006 rows, with blanks and 6 repeated rows). A school wants to know what helps students score higher.
+kaggle-datasets/students_performance/STEPS.md  (session 18 to 28): the step-by-step tasks and the column list for students_performance
+kaggle-datasets/superstore_sales/superstore_sales.csv  (session 18 to 28): A shop's orders for one year (1500 rows, blank cities and discounts). A shop owner wants to know where the money and the losses are.
+kaggle-datasets/superstore_sales/STEPS.md  (session 18 to 28): the step-by-step tasks and the column list for superstore_sales
+kaggle-datasets/employee_hr/employee_hr.csv  (session 18 to 28): Company staff records (600 rows, blank salaries and ratings). HR wants to understand pay and why people leave.
+kaggle-datasets/employee_hr/STEPS.md  (session 18 to 28): the step-by-step tasks and the column list for employee_hr
+kaggle-datasets/house_prices/house_prices.csv  (session 18 to 28): House listings in six cities (800 rows, a few blank ages). A buyer wants to know what makes a house expensive.
+kaggle-datasets/house_prices/STEPS.md  (session 18 to 28): the step-by-step tasks and the column list for house_prices
+kaggle-datasets/movies_ratings/movies_ratings.csv  (session 18 to 28): Films with budget and earnings (700 rows, blank ratings and budgets). A studio wants to know what makes a film rate well and earn well.
+kaggle-datasets/movies_ratings/STEPS.md  (session 18 to 28): the step-by-step tasks and the column list for movies_ratings
